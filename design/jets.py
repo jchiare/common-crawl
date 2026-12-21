@@ -5,11 +5,11 @@ import numpy as np
 
 # ---------------- layout (single source for the drawings and tables) ----------------
 TUB = dict(L=495, W=346, H=362, OL=581, OW=422, OH=371)
-PLATE = dict(R=125, d=20, well=80, n=6, x0=60, p=25, y=213, z=200)      # rim plane x0+k*p, faces +x
-BOWL  = dict(R=75, d=50, foot=35, n=6, x0=213, p=39, y=82, z=150)       # rim plane, opening faces -x
-CUP   = dict(R=45, Rb=34, h=100, nx=3, x0=240, p=92, ys=(205, 298), z=200)  # rim down, mean notch height
+PLATE = dict(R=125, d=20, well=80, n=6, x0=60, p=25, y=213, z=204)      # z: resting in 1/2 in notches. rim plane x0+k*p, faces +x
+BOWL  = dict(R=75, d=50, foot=35, n=6, x0=213, p=39, y=82, z=156)       # rim plane, opening faces -x
+CUP   = dict(R=45, Rb=34, h=100, nx=3, x0=240, p=92, ys=(213, 306), z=200)  # rim down, mean notch height
 CUT   = dict(rows=(25, 75), n=9, x0=46, p=17, z0=100, L=208)
-PIPES = dict(y=(51, 262), z=40, od=22.2, x0=18, x1=468)
+PIPES = dict(y=(51, 262), z=40, od=22.2, x0=18, x1=475)
 JET_D = 1.98; V0 = 4.6; G = 9.81
 STRIPE_R, FALL_W, TRACK = 22.0, 29.0, 40.0     # film model, see calc.py
 T = 12.7
@@ -20,14 +20,14 @@ RAILS = [ # name, x0,x1,y0,y1,z0,z1  (one rack; every part is 12.7 mm HDPE)
  ('cutlery floor 1', 20.7,207.7, 10,40, 97,109.7), ('cutlery floor 2', 20.7,207.7, 60,90, 97,109.7),
  ('cutlery top 1', 33.4,195, 10,40, 194,206.7), ('plate comb', 33.4,195, 60,95, 194,206.7),
  ('top bar A', 20.7,33.4, 10,97, 177,207), ('top bar M', 195,207.7, 10,97, 177,207), ('post M', 182.3,195, 40,60, 67,207),
- ('leg A1', 8,20.7, 6,36, 0,320), ('leg A2', 8,20.7, 300,330, 0,320),
- ('leg B1', 473.7,486.4, 6,36, 0,320), ('leg B2', 473.7,486.4, 300,330, 0,320),
- ('handle A', 20.7,33.4, 6,330, 290,320), ('handle B', 461,473.7, 6,330, 290,320),
+ ('leg A1', 8,20.7, 5,35, 0,320), ('leg A2', 8,20.7, 278,308, 0,320),      # legs hug the pipe fork: that fixes y
+ ('leg B1', 473.7,486.4, 5,35, 0,320), ('leg B2', 473.7,486.4, 278,308, 0,320),
+ ('handle A', 20.7,33.4, 5,329, 290,320), ('handle B', 461,473.7, 5,329, 290,320),
  ('bowl comb', 207.7,461, 151,170, 144,156.7),
- ('cup post M1', 207.7,237.7, 170,182.7, 67,171.3), ('cup post M2', 207.7,237.7, 300,312.7, 67,171.3),
- ('cup post B1', 431,461, 170,182.7, 67,171.3), ('cup post B2', 431,461, 300,312.7, 67,171.3),
- ('cup bar M', 207.7,237.7, 165,338, 171.3,184), ('cup bar B', 431,461, 165,338, 171.3,184),
-] + [(f'cup rail {i}', 194,473, y-T/2,y+T/2, 184,202 if i%2 else 214) for i,y in enumerate((180,230,273,323),1)]
+ ('cup post M1', 207.7,237.7, 170,182.7, 79,171.3), ('cup post M2', 207.7,237.7, 308,320.7, 79,171.3),
+ ('cup post B1', 431,461, 170,182.7, 79,171.3), ('cup post B2', 431,461, 308,320.7, 79,171.3),
+ ('cup bar M', 207.7,237.7, 173,346, 171.3,184), ('cup bar B', 431,461, 173,346, 171.3,184),
+] + [(f'cup rail {i}', 194,473, y-T/2,y+T/2, 184,202 if i%2 else 214) for i,y in enumerate((188,238,281,331),1)]
 SPOON,FORK,KNIFE=22,13.5,10
 def cutlery():
     """18 thin plates: row 1 = 6 spoons + 3 knives, row 2 = 6 forks + 3 knives. Heads up."""
@@ -37,8 +37,12 @@ def cutlery():
             hw=(KNIFE if i>5 else (SPOON,FORK)[j]); x=CUT['x0']+i*CUT['p']; z=CUT['z0']
             out+= [(f'cut{j+1}{i+1}',x-1,x+1,y-7,y+7,z,z+140),(f'cut{j+1}{i+1}',x-1,x+1,y-hw,y+hw,z+140,z+CUT['L'])]
     return out
-PUMP=('wash pump',355,429,151,225,0,111); HOSE=('hose',90,332,170,206,25,68); DRAIN=('drain pump',392,472,277,340,0,50)
-SOLIDS=RAILS+cutlery()+[PUMP,HOSE,DRAIN]
+PUMP=('wash pump',355,429,151,225,0,111); HOSE=('hose',90,332,171,205,43,73); DRAIN=('drain pump',392,472,277,340,0,50)
+# pipe feet: offcuts tied to the sides of the pipes. 'stop' stands taller: bar M rests against it, which fixes x.
+FEET=[('stop',208.2,248,273.2,285.9,0,78),
+ ('foot 2',171,231,62.1,74.8,0,40),('foot 3',75,135,62.1,74.8,0,40),('foot 4',75,135,238.2,250.9,0,40),
+ ('float foot',396,456,62.1,74.8,0,60),('float arm',411,441,62.1,107,60,72.7)]
+SOLIDS=RAILS+cutlery()+[PUMP,HOSE,DRAIN]+FEET
 
 class Rev:  # surface of revolution about an axis; d(r) is the axial offset
     def __init__(s, name, axis, c, rs, ds): s.name,s.axis,s.c,s.rs,s.ds=name,axis,np.array(c,float),rs,ds
@@ -141,10 +145,21 @@ def coverage(H):
             cov[n,f]|=covered(pts[n],s.axis,P,V)
     return hits,{k:float(v.mean()) for k,v in cov.items()}
 
+def sloppy(H,builds=60,seed=1):
+    """Same pattern, built by hand: rack off by up to 2 mm along x and 1.5 across, each hole off by about 1 mm, 2 deg of lean, 3 deg round the pipe."""
+    r=np.random.default_rng(seed); tot={}
+    for _ in range(builds):
+        dx,dy=r.uniform(-2,2),r.uniform(-1.5,1.5); y=PIPES['y']; PIPES['y']=(y[0]+dy,y[1]+dy)
+        _,c=coverage([dict(h,x=h['x']+dx+r.normal(0,.7),clock=h['clock']+r.normal(0,3),lean=h['lean']+r.normal(0,2)) for h in H])
+        PIPES['y']=y
+        for k,v in c.items(): tot.setdefault(k,[]).append(v)
+    return {k:float(np.mean(v)) for k,v in tot.items()}
+
 if __name__=='__main__':
-    H=holes(); hits,cov=coverage(H); print(len(H),'jets')
-    for h,t in zip(H,hits): print(h['set'],h['x'],'->',*t)
+    H=holes(); hits,cov=coverage(H); slop=sloppy(H); print(len(H),'jets')
+    for h,q in zip(H,hits): print(h['set'],h['x'],'->',*q)
     for f in ('front','back','inside','outside'):
-        for t in 'PBC':
-            v=[c for (n,g),c in cov.items() if n[0]==t and g==f]
-            if v: print(t,f,'direct coverage %.0f%% (min %.0f%%)'%(100*np.mean(v),100*min(v)))
+        for d in 'PBC':
+            for n,c in (('exact',cov),('by hand',slop)):
+                v=[c for (m,g),c in c.items() if m[0]==d and g==f]
+                if v: print(d,f,n,'%.0f%% (worst dish %.0f%%)'%(100*np.mean(v),100*min(v)))

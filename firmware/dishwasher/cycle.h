@@ -6,6 +6,7 @@
 //
 // There is no lid state: opening the lid cuts the 12 V supply to everything,
 // this controller included. When the lid closes it boots again, in IDLE.
+// That only works if the controller has no other power: never leave a laptop plugged in.
 #pragma once
 #include <stdint.h>
 
@@ -53,7 +54,7 @@ struct Cycle {
     else if (now - agreed >= 1000) { water = in.water; agreed = now; }
     in.water = water;
 
-    // --- button: tap = start, hold 3 s = drain and dry only (recovery) ---
+    // --- button: tap = start, hold 3 s = recover: drain, rinse from the jug, dry ---
     bool tap = false, hold = false;
     if (!in.button) {
       if (down && armed && now - pressed >= 50 && now - pressed < 3000) tap = true;
@@ -65,7 +66,7 @@ struct Cycle {
     switch (state) {
       case IDLE: case DONE: case FAULT:
         if (tap)  { fault = NONE; if (in.water) go(WASH, now); else fail(NO_WASH_WATER, now); }
-        if (hold) { fault = NONE; go(DRAIN2, now); }
+        if (hold) { fault = NONE; go(DRAIN1, now); }
         break;
       case WASH:   if (t >= WASH_S * 1000UL) go(CHECK, now); break;
       case CHECK:  if (t >= CHECK_S * 1000UL) { if (in.water) go(DRAIN1, now); else fail(WATER_LOST, now); } break;

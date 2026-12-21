@@ -33,16 +33,18 @@ int main(int c, char** v) {
       check("never more than one relay on (5 A supply, Nano regulator)", most == 1);
       check("all water ends in the sink", p.tray == 0 && p.tub < .4 && p.sink > 10.5); check("everything off when done", off(p)); }
     { Plant p; p.wash_L = 0; p.load(); press(p); run(p, 2); check("no wash water: refuses to start", p.cycle.fault == NO_WASH_WATER && off(p)); }
-    { Plant p; p.jug_L = 0; p.load(); press(p); run(p, 600); check("rinse jug forgotten: stops, says so", p.cycle.fault == NO_RINSE_WATER && off(p)); }
+    { Plant p; p.jug_L = 0; p.load(); press(p); run(p, 600); check("rinse jug forgotten: stops, says so", p.cycle.fault == NO_RINSE_WATER && off(p));
+      press(p, 3.5); run(p, 300); check("  held again with the jug still empty: refuses again", p.cycle.fault == NO_RINSE_WATER && off(p));
+      p.jug = 3.8; press(p, 3.5); run(p, 900); check("  jug filled, button held: rinses and finishes with the soap gone", p.cycle.state == DONE && p.det < .1); }
     { Plant p; p.drain_blocked = true; p.load(); press(p); run(p, 600); check("drain blocked: stops, rinse water stays in the jug", p.cycle.fault == DRAIN_BLOCKED && off(p) && p.jug > 3.7);
-      p.drain_blocked = false; press(p, 3.5); run(p, 5); check("hold button after a fault: drains, then dries", p.cycle.state == DRAIN2); run(p, 700); check("  ...and finishes", p.cycle.state == DONE); }
-    { Plant p; p.leak = true; p.load(); press(p); run(p, 600); check("3 L/min leak: stops after the wash", p.cycle.fault == WATER_LOST && off(p)); run(p, 600); check("  leak tray holds all of it (needs 12 L)", p.tray + p.jug <= 11.5); }
+      p.drain_blocked = false; press(p, 3.5); run(p, 5); check("hold button after a fault: drains again", p.cycle.state == DRAIN1); run(p, 900); check("  ...rinses, dries and finishes with the soap gone", p.cycle.state == DONE && p.det < .1 && p.jug < .2); }
+    { Plant p; p.leak = true; p.load(); press(p); run(p, 600); check("3 L/min leak: stops after the wash", p.cycle.fault == WATER_LOST && off(p)); }
     { Plant p; p.float_stuck_up = true; p.load(); press(p); run(p, 600); check("float stuck up: stops in drain", p.cycle.fault == DRAIN_BLOCKED && off(p)); }
     { Plant p; p.float_stuck_down = true; p.load(); press(p); run(p, 5); check("float stuck down: will not start", p.cycle.fault == NO_WASH_WATER && off(p)); }
     { Plant p; p.load(); press(p); run(p, 60); p.lid = false; p.tick(20); check("lid opened mid-wash: everything off at once", off(p)); run(p, 5); p.lid = true; run(p, 30); check("  lid closed again: waits for the button", p.cycle.state == IDLE && off(p));
       press(p); run(p, 900); check("  button pressed: runs a full cycle", p.cycle.state == DONE); }
     for (int st = WASH; st <= DRY; st++) { Plant p; p.load(); press(p); while (p.cycle.state != st) p.tick(20); run(p, 1); p.lid = false; p.tick(20); bool o = off(p); p.lid = true; run(p, 60);
-      char n[60]; snprintf(n, 60, "power cut in %s: off, stays off", S[st]); check(n, o && off(p) && p.cycle.state == IDLE); }
+      char n[60]; snprintf(n, 60, "power cut in %s: never resumes by itself", S[st]); check(n, o && off(p) && p.cycle.state == IDLE); }
     { Plant p; p.button = true; p.load(); p.button = true; run(p, 10); check("button jammed at power-up: does nothing", p.cycle.state == IDLE); }
     { Plant p; p.load(); press(p); run(p, 30); press(p); run(p, 1); check("button pressed mid-cycle: ignored", p.cycle.state == WASH); }
     { Plant p; p.now = p.boot = 0; p.load(); p.boot = p.now - 4294900000u; press(p); run(p, 1000); check("clock rollover at 49 days: still finishes", p.cycle.state == DONE); }

@@ -15,7 +15,7 @@ const uint8_t PIN_LED    = LED_BUILTIN;
 const bool RELAY_ON_IS_LOW = true;
 
 // Bench test without waiting: open Serial Monitor at 115200 and type a letter:
-// w d f a = run wash, drain, fill, fan (air) for 5 s each.
+// w d f a = run wash, drain, fill, fan (air) for 5 s each. Pumps must not run dry: unplug them or add water.
 Cycle cycle;
 State lastState = FAULT;
 

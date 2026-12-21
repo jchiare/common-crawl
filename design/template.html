@@ -47,9 +47,9 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;p
 <nav aria-label="Sections"><a href="#answers">Answers</a><a href="#design">Design</a><a href="#assumptions">Assumptions</a><a href="#drawings">Drawings</a><a href="#parts">Parts</a><a href="#electronics">Electronics</a><a href="#maths">Maths</a><a href="#review">Review</a><a href="#build">Build order</a><a href="#tools">Tools and v2</a></nav>
 
 <section class="band" id="answers"><h2>The hard answers first</h2><div class="ans">
-<div><strong>$100: no</strong><p>It comes to about ${{total}} at US retail, before tax and shipping. The hot-water-rated pump and a safe 12 V supply alone cost $74. The cheapest version that still works is about $300: one rack at first, and one fan. If you already own a UL-listed 12 V 5 A supply, wire and a food box, it is about $265.</p></div>
-<div><strong>Clean and dry in 15 min: probably not quite</strong><p>The cycle runs 14 min 40 s. I expect the dishes to be dry except for a few grams of drops on rims and cup bases, which need another 5 to 15 minutes in the rack. A towel is optional, because the rack is the cupboard. Week 1 tests this for free.</p></div>
-<div><strong>Two full units: no</strong><p>A second unit adds roughly $280. You don't need it: a load takes 15 minutes, and two racks already give you one clean and one dirty.</p></div>
+<div><strong>$100: no</strong><p>It comes to about ${{total}} at US retail, before tax and shipping. The hot-water-rated pump and a safe 12 V supply alone cost $74. The cheapest version that still works is about $313: one rack at first, and one fan. If you already own a UL-listed 12 V 5 A supply, wire and a food box, it is about $278.</p></div>
+<div><strong>Clean and dry in 15 min: washed yes, fully dry no</strong><p>The cycle runs about 14 min 40 s. I expect 3 to 6 g of drops to remain on rims and cup bases, about a teaspoon over 36 pieces. Those need roughly 20 to 75 minutes more in the rack. A towel is optional, because the rack is the cupboard. Week 1 tests this before you buy any machine parts.</p></div>
+<div><strong>Two full units: no</strong><p>A second unit adds roughly $290. You don't need it: a load takes 15 minutes, and two racks already give you one clean and one dirty.</p></div>
 <div><strong>Heater: no</strong><p>Hot tap water works if you wash with 2 gallons, not 1. A 60 W heater on this 12 V supply would add half a degree.</p></div>
 <div><strong>Buying one costs less</strong><p>Finished 6-place countertop dishwashers were listed at about <a href="https://www.walmart.com/ip/seort/15904623005">$210</a> to $280 when I searched, with heaters. Build this because you want to build it, or because the rack-is-the-cupboard idea is worth proving.</p></div>
 <div><strong>One dish set is enough</strong><p>You take from the clean rack and return to the dirty one, so the same 36 pieces move back and forth. The set is about $34 at IKEA. Buy one or two spares of each.</p></div>
@@ -57,17 +57,18 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;p
 
 <section class="band soft" id="design"><h2>How it works</h2>
 <p>It is a normal dishwasher with the hard parts removed. Same wash pump, drain pump, float and door switch. No spray arms, no heater, no water valve, no plumbing.</p>
-<p><b>You:</b> drop the full rack in, pour in two jugs of hot tap water with 10 g of dishwasher powder, refill the jug and stand it beside the machine with the small pump in it, shut the lid, press the button.</p>
-<p><b>It:</b> washes 4 min, drains to the sink, pumps the jug in, rinses 1 min, drains, blows air for 7 min, beeps.</p>
+<p><b>You:</b> clamp the drain hose in the sink. Lower the full rack in and push it toward the pump end until it stops. Pour in two jugs of hot tap water with 10 g of dishwasher powder. Refill the jug, put the small pump in it and stand it at the back, out of a child's reach. Shut the lid and press the button.</p>
+<p><b>It:</b> washes 4 min, drains to the sink, pumps the jug in, rinses 1 min, drains, blows air for 7 min, beeps. Then look in the tray: a slow leak shows up there and nowhere else.</p>
 <h3>Why this and not something else</h3>
 <div class="two">
 <p><b>Nothing pierces the tub below 330 mm.</b> The pumps sit in the water and hoses leave through the wall just under the lid. I rejected a pump under the floor: it drains better, but its seal is the classic leak.</p>
 <p><b>{{n}} fixed holes in two pipes.</b> They are cheap, never jam, and can be re-drilled for $5. The cost is that jets only hit where they point, so the lid has to act as a second nozzle and shower water back down.</p>
 <p><b>Bilge pump, 12 V.</b> It moves dishwasher-like flow and tolerates crumbs. I rejected cheaper bilge pumps because Seaflo rates its water at 43 °C maximum. This one is rated 54 °C.</p>
-<p><b>The rinse water is a jug, not a valve.</b> Total water is only what you poured in, so nothing can flood. Cheap 12 V valves often need mains pressure to open.</p>
+<p><b>The rinse water is a jug, not a valve.</b> The most that can ever spill is the 11.4 L you poured in, because nothing is connected to the mains water. Cheap 12 V valves often need mains pressure to open.</p>
 <p><b>The rack is sawn from a cutting board.</b> Drill a row of holes, saw through the row, and you get two matching combs. I rejected bent steel rod: it costs more, has sharp ends, and welding rod isn't sold for food use.</p>
-<p><b>Opening the lid cuts all 12 V power.</b> A magnet switch drives one car relay that feeds everything, controller included. The code can't get this wrong because the code isn't running. I rejected a bare microswitch: its 15 A rating is for AC.</p>
+<p><b>Opening the lid cuts all 12 V power.</b> A magnet switch drives one car relay that feeds everything, controller included. The code can't get this wrong because the code isn't running. The lid is hinged at the plate end, so it can only open at the switch end. I rejected a bare microswitch: its 15 A rating is for AC.</p>
 <p><b>One float, no other sensors.</b> It proves there is wash water, that draining worked and that rinse water arrived. I left out a thermometer, leak probe and Wi-Fi. A kitchen thermometer does the first job, and the tray does the second.</p>
+<p><b>The rack aims the dishes.</b> A jet that is 4 mm off misses the inside of a bowl. So the rack's legs hug the pipes, and one bar rests against a stop tied to a pipe. I rejected locating it on the tub, whose walls slope and flex.</p>
 <p><b>Room air, fast.</b> One fan in, one fan out. Hot dishes supply the heat to dry themselves, so the fans only carry the steam away.</p>
 </div></section>
 
@@ -76,12 +77,12 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;p
 <tr><td>Where do you live?</td><td>US, 120 V, inch-size parts, prices in USD</td><td>Swap the supply and pipe sizes</td></tr>
 <tr><td>Which dishes?</td><td>IKEA OFTAST plate 250 mm and bowl 150 x 50, POKAL glass, MOPSIG cutlery</td><td>Re-space the notches</td></tr>
 <tr><td>How wide is a POKAL glass?</td><td>90 mm or less. Sources say 83 to 95</td><td>Over 92 won't fit. Measure one first</td></tr>
-<tr><td>How hot is your tap?</td><td>49 °C (120 °F)</td><td>Below 45, grease stays. Above 54, it exceeds the pump rating</td></tr>
+<tr><td>How hot is your tap?</td><td>49 °C (120 °F)</td><td>Below 48, grease stays. Above 54, it exceeds the pump rating and scalds</td></tr>
 <tr><td>Is there space?</td><td>Tray 743 x 464 mm, 400 mm tall, plus a jug beside it</td><td>Slide it out from under cabinets to lift the lid</td></tr>
 <tr><td>Is the sink lower than the counter and within 1.5 m?</td><td>Yes</td><td>Longer hose; still fine if level</td></tr>
 <tr><td>Which detergent?</td><td>Automatic dishwasher powder with enzymes, 10 g, plus rinse aid</td><td>Never hand soap. It foams over</td></tr>
 <tr><td>What does clean mean?</td><td>Looks and feels clean, like hand washing. Not sanitised</td><td>Sanitising needs a real heater</td></tr>
-<tr><td>What does dry mean?</td><td>Under 3 g of water on the whole load</td><td>Set your own limit in week 1</td></tr>
+<tr><td>What does dry mean?</td><td>Under 3 g of water on the whole load. The machine probably won't reach that in 15 min</td><td>Set your own limit in week 1</td></tr>
 <tr><td>Are there large scraps?</td><td>Scraped off first</td><td>The filter clogs</td></tr>
 <tr><td>Does $100 include consumables?</td><td>No. Detergent and rinse aid are about $12 more</td><td></td></tr>
 </tbody></table></section>
@@ -89,33 +90,48 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;p
 <section class="band soft" id="drawings"><h2>Drawings</h2>
 <p>All sizes are millimetres. Everything is measured from the tub floor's inside corner at the plate end: x along, y across, z up. The bin's upper wall slope is an estimate, so <b>cut a 480 x 330 cardboard rectangle and try it in the bin before you buy or cut anything.</b></p>
 <figure>{{side}}<figcaption><b>Side.</b> Pumps sit under the cups, where there is height to spare.</figcaption></figure>
-<div class="figs"><figure>{{end}}<figcaption><b>End, through the plates.</b> Each plate rests in two notches and a side comb keeps it upright.</figcaption></figure>
-<figure>{{floor}}<figcaption><b>Tub floor.</b> The pipes are one fork: two elbows, one tee, two caps. Glue the fork but leave the caps dry so you can flush it.</figcaption></figure></div>
+<div class="figs"><figure>{{end}}<figcaption><b>End, through the plates.</b> Each plate rests in two notches and a side comb keeps it upright. The legs hug the pipes, which fixes the rack sideways.</figcaption></figure>
+<figure>{{floor}}<figcaption><b>Tub floor.</b> The pipes are one fork: two elbows, one tee, two caps. Glue the fork but leave the caps dry so you can flush it. Bar M of the rack rests against the tall stop.</figcaption></figure></div>
 <figure class="big">{{plan}}<figcaption><b>Rack from above.</b> Build two the same.</figcaption></figure>
 <h3>Rack: what to cut</h3>
 <div class="scroll">{{cut}}</div>
 <div class="figs"><figure>{{board}}<figcaption><b>One rack from one 24 x 18 in board.</b> Use a jigsaw if you can. It is about 9 m of sawing per rack.</figcaption></figure>
 <figure>{{strips}}<figcaption><b>Drill, then saw the red line.</b> Numbers are millimetres from the end nearest the plates. Drill before trimming to length: the first bowl notch breaks out of the end.</figcaption></figure></div>
-<p><b>Assemble:</b> pre-drill every screw 1/8 in. Screw the rails between bars A, M and B so their tops sit 97 up. Add legs, then the cutlery floors on top of the bars. Add top bars, post M, the plate comb and the spoon strip at 194. Add cup posts, cup bars and cup rails, with the 18 mm rails at y 180 and 273 and the 30 mm rails at y 230 and 323. That leans the cups 13° so their bases drain. Handles go last, 290 up. Round every edge with sandpaper.</p>
+<p><b>Before sawing a notched strip,</b> write PLATE END on both sides of the line at the same end. After sawing, both marks go toward the plates. If you turn one half round instead of rolling it over, the notches won't line up. <b>Try one cutlery slot in scrap first</b> with your real knife and fork.</p>
+<h3>Rack: where each part goes</h3>
+<div class="scroll">{{place}}</div>
+<p style="margin-top:14px">Sizes are from the tub floor's inside corner at the plate end. Use 1 in flat-head screws, or 3/4 in where the last column has a *, because a longer screw would come out the far side. Drill 1/8 in first and countersink every head flush.</p>
+<ol><li>Frame: lay bars A, M and B upside down and screw the plate and bowl rails between them.</li>
+<li>Turn it over. Add the cutlery floors, post M and top bar M.</li>
+<li>Screw the plate comb and spoon strip between the two top bars.</li>
+<li>Add the legs. Leg A1 also holds top bar A.</li>
+<li>Screw the four cup rails to the two cup bars from below, as a separate tray. The 18 mm rails are 1 and 3.</li>
+<li>Screw the bowl comb to cup posts M1 and B1, add all four posts, then set the cup tray on top.</li>
+<li>Handles last. Round every edge with sandpaper.</li></ol>
+<p>The cups lean 13° so their bases drain. Load plates and bowls first, then the end cups, then the middle cups. Take cups out before bowls.</p>
 <h3>Jet pipes: where to drill</h3>
-<figure>{{pipes}}<figcaption><b>Both pipes unrolled.</b> Black: straight. Red: leans 10°. Blue: leans 20°. Hollow leans toward the plate end, solid toward the pump end.</figcaption></figure>
-<p>All {{n}} holes are 5/64 in (1.98 mm). Draw a line along the top of each pipe. "Round pipe" is the distance from that line in mm, positive toward larger y. x is measured from the tub wall, so mark the pipes with the fork standing in the tub. To lean a hole, start it straight, then tilt the drill along the pipe to match a card triangle.</p>
+<figure>{{pipes}}<figcaption><b>Both pipes unrolled.</b> Black: straight. Red: leans 10°. Blue: leans 20°. Hollow leans toward the plate end, solid toward the pump end. The drain hole under each pipe is not shown.</figcaption></figure>
+<p>All {{n}} holes are 5/64 in (1.98 mm). Draw a line along the top of each pipe. "Round pipe" is the distance from that line in mm, positive toward larger y. x is measured from the tub wall at the plate end, which is 18 mm before the centre of the header pipe. <b>Check before drilling:</b> set the rack over the fork, touching its stop, and see that every mark for plate 3 sits beside plate 3's notch, and so on. If your fittings differ, shift every mark by the same amount. To lean a hole, start it straight, then tilt the drill along the pipe to match a card triangle. The last hole in each pipe points straight down, so dirty water can't stay trapped inside.</p>
+<p><b>Pipe lengths:</b> two of 443 mm, header pieces of 109 and 46 mm, and a 25 mm stub from the tee. These assume 14 mm from each fitting's centre to its stop, so measure your fittings first. What matters is 211 mm between the two pipes, centre to centre.</p>
 <details><summary>Drill table, all {{n}} holes</summary><div class="scroll">{{holes}}</div></details>
-<div class="figs"><figure>{{lid}}<figcaption><b>Lid.</b> Fan one blows in and fan two sucks out. Splash plates come from the tray's spare lid, hung on 20 mm pipe offcuts. Fit finger guards on top.</figcaption></figure>
+<div class="figs"><figure>{{lid}}<figcaption><b>Lid.</b> Tie the lid to the tub rim at the plate end with three loose cable ties. That is the hinge. Fan one blows in and fan two sucks out. Splash plates come from the tray's spare lid, hung on 20 mm pipe offcuts. Fit finger guards on top.</figcaption></figure>
 <div><h3>Tub</h3><p>Drill three holes in the pump-end wall, 335 up: two 5/8 in for the drain and rinse hoses, one 1/2 in for wires. Nothing lower. Between the legs there is room for the hoses to climb.</p>
 <p>Inside, at the top of the drain hose, drill one 1/8 in hole facing down into the tub. It lets air in so the sink can't siphon the machine, or the reverse.</p>
+<p><b>Cut the rinse hose off just inside the wall, at the top.</b> It must never reach the water, or it will siphon back into the jug.</p>
 <p>Run each thin hose in one unbroken piece from pump to outlet. Any joint sits inside the tub.</p>
-<p>Fold splatter-screen mesh into a cylinder 100 across and 70 tall round the pump, notched for the hose. Rest the tub on two 12.7 mm shims at the plate end, inside the tray.</p></div></div>
+<p>Fold splatter-screen mesh into a cylinder 100 across and 70 tall round the pump, notched for the hose. Raise the plate end 25 mm, inside the tray: two offcuts stacked under each corner, four in total.</p></div></div>
 <h3>What holds each part</h3>
 <table class="stack"><thead><tr><th>Part</th><th>Held by</th></tr></thead><tbody>
-<tr><td>Jet pipes</td><td>Four 29 mm board offcuts under the two pipes, one near each end, tied on with cable ties. The rack's legs stop the fork sliding. No screws into the tub</td></tr>
-<tr><td>Wash pump</td><td>Sits on the floor on its own strainer base, held down by its hose and the filter cylinder</td></tr>
-<tr><td>Drain pump</td><td>Its suction cups, at the low end of the tub</td></tr>
-<tr><td>Float switch</td><td>An L made of two board offcuts, tied to jet pipe 2's saddle. Slide it until it clicks at 28 mm of water, then tighten</td></tr>
+<tr><td>Jet pipes</td><td>Four offcuts tied to the sides of the pipes with two cable ties each, through 1/8 in holes. No screws into the tub. Sizes are below</td></tr>
+<tr><td>Rack</td><td>Its legs fit just outside the pipes. Bar M rests against the stop when you push the rack toward the pump</td></tr>
+<tr><td>Wash pump</td><td>Sits on its own strainer base, held down by its hose and the filter</td></tr>
+<tr><td>Drain pump</td><td>Its suction cups, in the low corner, with the inlet facing the pump-end wall</td></tr>
+<tr><td>Float switch</td><td>Hangs through a hole in the float arm, which is screwed on top of the float foot. Pour 2.6 L into the tilted tub and adjust its nut until it just clicks</td></tr>
 <tr><td>Rinse pump</td><td>Stands in the jug. Its hose hangs over the jug's rim</td></tr>
-<tr><td>Lid switch</td><td>Switch half on the outside of the tub rim, magnet half on the lid edge, both screwed through offcuts and level with each other. They must part when the lid lifts 20 mm</td></tr>
-<tr><td>Electronics box</td><td>On the wall side of the machine, above counter level, never in the tray. Cables enter from below</td></tr>
-</tbody></table></section>
+<tr><td>Lid switch</td><td>At the pump end, away from the hinge. Switch on the tub rim, magnet on the lid, bolted through. It must cut out before a 20 mm gap appears at any edge</td></tr>
+<tr><td>Electronics box</td><td>On the counter on the side away from the sink, outside the tray, raised on an offcut. Wires enter from below. Every wire joint is in this box, never in the tub</td></tr>
+</tbody></table>
+<div class="scroll" style="margin-top:18px">{{feet}}</div></section>
 
 <section class="band" id="parts"><h2>Parts: ${{total}} against a budget of $100</h2>
 <p>Excludes tax, shipping, dishes, tools and detergent. Many shops blocked me, so the last column says how I got each price. Check each one before you buy, and match the "check" notes rather than the exact listing.</p>
@@ -123,7 +139,7 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;p
 <h3>Dishes, about $34 a set</h3><p>6 <a href="https://www.ikea.com/us/en/p/oftast-plate-white-30258913/">OFTAST plates</a>, 6 <a href="https://www.ikea.com/us/en/p/oftast-bowl-white-80258915/">OFTAST bowls</a>, 6 <a href="https://www.ikea.com/us/en/p/pokal-glass-clear-glass-80621816/">POKAL glasses</a> at about $1 each, and 2 <a href="https://www.ikea.com/us/en/p/mopsig-16-piece-flatware-set-20578217/">MOPSIG cutlery sets</a> at $7.99. Tempered glass holds more heat than plastic, so it dries better.</p></section>
 
 <section class="band soft" id="electronics"><h2>Electronics and firmware</h2>
-<figure>{{wiring}}<figcaption><b>Wiring.</b> Red is +12 V, black is −, blue is signal. All screw terminals. Fit a diode across each motor and across the car relay coil, stripe to +. Only one relay is ever on, so 5 A is enough and the Nano can power the relay coils itself.</figcaption></figure>
+<figure>{{wiring}}<figcaption><b>Wiring.</b> Red is +12 V, black is −, blue is signal. All screw terminals. Fit a diode across each motor and across the car relay coil, stripe to +. Only one relay is ever on, so 5 A is enough. The USB converter fills the Nano's only socket, so nothing else can power it with the lid open. <b>If the car relay has a fifth wire, 87a, cut it short and tape it: it is live when the lid is open.</b></figcaption></figure>
 <h3>The cycle</h3>
 <table class="stack"><thead><tr><th>State</th><th>On</th><th>Leaves when</th><th>Stops with a fault when</th></tr></thead><tbody>
 <tr><td>IDLE</td><td>nothing</td><td>button tapped</td><td>1 beep: no wash water</td></tr>
@@ -134,58 +150,71 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;p
 <tr><td>RINSE</td><td>wash pump</td><td>60 s</td><td></td></tr>
 <tr><td>DRAIN2</td><td>drain pump</td><td>30 s after the float drops</td><td>3 beeps</td></tr>
 <tr><td>DRY</td><td>both fans</td><td>425 s</td><td></td></tr>
-<tr><td>DONE</td><td>one long beep</td><td>lid opened</td><td></td></tr>
+<tr><td>DONE</td><td>one long beep</td><td>lid opened, or button</td><td></td></tr>
+<tr><td>FAULT</td><td>nothing. Beeps for 1 minute, light keeps flashing</td><td>button held or tapped</td><td></td></tr>
 </tbody></table>
-<p>Hold the button 3 seconds to drain and dry only. Use that after a fault. Opening the lid at any point ends the cycle, and it never restarts by itself.</p>
+<p>After a fault or an opened lid, fix the cause, <b>refill the jug, and hold the button 3 seconds</b>. It drains, rinses, drains and dries, so soap never dries on the dishes. Opening the lid at any point ends the cycle, and it never restarts by itself.</p>
 <details open><summary>cycle.h: all the logic</summary><button class="copy" data-for="c1">Copy</button><pre id="c1">{{cycle}}</pre></details>
 <details><summary>dishwasher.ino: pins only</summary><button class="copy" data-for="c2">Copy</button><pre id="c2">{{ino}}</pre></details>
-<p>I compiled this for an Arduino Nano. It uses about 13% of its memory and no libraries. In the Arduino IDE, choose "ATmega328P (Old Bootloader)" if the upload fails.</p>
+<p><b>To load it:</b> open <code>firmware/dishwasher/dishwasher.ino</code> from the repository in the Arduino IDE. Or make a new sketch, paste the .ino, add a tab named exactly <code>cycle.h</code> and paste the other file there. Choose Board: Arduino Nano, choose your port, and press Upload. If that fails, choose "ATmega328P (Old Bootloader)". It compiles for the Nano, uses about 13% of its memory and needs no libraries.</p>
 <h3>Simulator</h3>
-<p>The picture at the top is the simulator: it runs <code>cycle.h</code> itself, compiled for the browser. On a computer, <code>g++ -std=c++17 -O2 sim/main.cpp -o washsim</code> and then <code>./washsim test</code> runs the fault tests: leaks, stuck float, blocked drain, power cut in every state. Edit a time in <code>cycle.h</code>, run <code>sim/build.sh</code>, and this page updates too.</p></section>
+<p>The picture at the top is the simulator: it runs <code>cycle.h</code> itself, compiled for the browser. On a computer, <code>g++ -std=c++17 -O2 sim/main.cpp -o washsim</code> and then <code>./washsim test</code> runs the fault tests: leaks, stuck float, blocked drain, forgotten jug, power cut in every state. Edit a time in <code>cycle.h</code> and run <code>sim/build.sh</code>: the simulator and the code above update, but the table and the progress bar don't. It tests the code, not the lid switch, which only a real test can prove.</p></section>
 
 <section class="band" id="maths"><h2>The maths</h2>
 <div class="two">
-<div><h3>Water: 11.4 L</h3><p>Two 3.8 L jugs wash, one rinses. While spraying, about 1 L is in the air, on dishes and in pipes. That leaves water 52 mm deep at the pump in the wash and 31 mm in the rinse. The pump's intake slots are about 19 mm tall.</p>
-<p>About 0.35 L can't be drained, so 0.35 / 4.15 = 8% of the detergent strength is left in the rinse.</p></div>
-<div><h3>Heat: tap water is enough, just</h3><p>The dishes weigh 5.9 kg and soak up 4.7 kJ per °C, like 1.1 L of water. The tub takes 1.9 more. Water arrives at 47.5 °C, dishes at 21.</p>
-<p>(7.6 x 4.15 x 47.5 + 6.6 x 21) / (31.5 + 6.6) = <b>42.9 °C</b>. Steam and tub walls take it to 41.5 by the end. With one jug it would be 37.5, too cool for grease. Beef fat may still smear at 42.</p></div>
-<div><h3>Pump and jets: {{flow}} L/min, 0.11 bar</h3><p>The maker's curve is for 13.6 V. At 12 V, flow falls to 88% and pressure to 78%. {{n}} holes of 1.98 mm balance it at {{flow}} L/min and {{head}} m of head: 0.61 L/min and 4.8 m/s per jet.</p>
-<p>A home dishwasher I found data for runs 45 to 65 L/min at 0.3 bar. We have about a third of the pressure. Ours never sweeps away, though, so each spot gets the full 4 minutes and the water passes the jets 18 times.</p></div>
+<div><h3>Water: 11.4 L</h3><p>Two 3.8 L jugs wash, one rinses. While spraying, about 1 L is in the air, on dishes and in pipes. That leaves water 46 mm deep at the pump in the wash and 26 mm in the rinse. The pump's intake slots are about 19 mm tall, so the rinse has only 7 mm to spare.</p>
+<p>I assumed the drain pump leaves 0.35 L behind. Then 0.35 / 4.15 = 8% of the detergent strength stays in the rinse. A pump that stops at 1.3 L leaves 25%, so week 3 measures it.</p></div>
+<div><h3>Heat: tap water is enough, just</h3><p>The dishes weigh 5.9 kg and soak up 4.7 kJ per °C, like 1.1 L of water. The tub takes 1.9 more and the plastic rack 4.5. Water arrives at 47.5 °C, everything else at 21.</p>
+<p>(7.6 x 4.15 x 47.5 + 11.1 x 21) / (31.5 + 11.1) = <b>40.6 °C</b>. Steam and tub walls take it to 39.4 by the end. With one jug it would end at 35, too cool for grease. Butter melts at about 35, but beef fat needs more and will probably smear. Rinsing the loaded rack under the hot tap first wins back a degree or two.</p></div>
+<div><h3>Pump and jets: {{flow}} L/min, 0.10 bar</h3><p>The maker's curve is for 13.6 V. At 12 V, flow falls to 88% and pressure to 78%. {{n}} holes of 1.98 mm balance it at {{flow}} L/min and {{head}} m of head: {{each}} L/min and {{speed}} m/s per jet.</p>
+<p>A home dishwasher I found data for runs 45 to 65 L/min at 0.3 bar. We have about a third of the pressure. Ours never sweeps away, though, so each spot gets the full 4 minutes and the water passes the jets 19 times.</p></div>
 <div><h3>Drying: a race against cooling</h3><p>After a minute of dripping, a film about 10 µm thick remains: 14 g over 1.4 m². Drops on rims add to that. I assumed 12 g of film and 10 g of drops.</p>
-<p>Drying 22 g takes 53 kJ. The dishes hold about 94 kJ between 44 and 24 °C, so heat isn't the limit at first. The film goes in about 2 minutes. Then the dishes are cool and drops shrink slowly: <b>about 3 g left at 7 minutes, dry at about 21.</b> With 5 g of drops it is dry in 5. That is why the drops matter most.</p></div></div>
+<p>Drying 22 g takes 53 kJ. The dishes hold about 85 kJ between 42 and 24 °C, so heat isn't the limit at first. The film goes in about 2 minutes. Then the dishes are cool and drops shrink slowly: <b>3 to 6 g left at 7 minutes, and dry somewhere between 20 and 75 minutes.</b> The range is wide because I had to guess how well the air stirs. With 5 g of drops instead of 10 it is dry in about 8 minutes. That is why drops matter most, and why rinse aid is not optional.</p></div></div>
 <h3>What the jets actually hit</h3>
-<p>I traced all {{n}} jets past every rail, plate and pump, then spread each hit using a published formula for water jets on walls (<a href="https://arxiv.org/pdf/2407.14555">Aouad et al. 2016</a>). Here each jet wets a band about 58 mm wide.</p>
+<p>I traced all {{n}} jets past every rail, plate and pump, then spread each hit using a published formula for water jets on walls (<a href="https://arxiv.org/pdf/2407.14555">Aouad et al. 2016</a>). Here each jet wets a band about 56 mm wide.</p>
+<p>"Built by hand" repeats the trace on 60 imaginary builds. In each one the rack sits up to 2 mm off, and every hole is off by about 1 mm and 2 to 3 degrees. Trust that column.</p>
 <div class="scroll">{{coverage}}</div>
-<p style="margin-top:14px"><b>So no, jets do not directly hit every surface.</b> The rest relies on six jets aimed at the lid, water thrown off the top of plates, and runoff. Cup insides are better than they look: the jet hits the closed base and drains down all the walls. The weak spots are cutlery, cup outsides and the back of the first plate. Real dishwashers sweep their arms for exactly this reason. Week 2 and week 7 test it with ketchup. If a stripe stays dirty, drill another hole there.</p>
+<p style="margin-top:14px"><b>So no, jets do not directly hit every surface.</b> The rest relies on jets aimed at the lid, water thrown off the top of plates, and runoff. Cup insides are better than they look: the jet hits the closed base and drains down all the walls. The weak spots are cutlery, cup outsides, bowl outsides and plate backs. Real dishwashers sweep their arms for exactly this reason. Week 2 and week 7 test it with ketchup. If a stripe stays dirty, drill another hole there.</p>
 <details><summary>Every number, from design/calc.py</summary><pre>{{calc}}</pre></details></section>
 
 <section class="band soft" id="review"><h2>I reviewed my own design</h2>
 <table class="stack"><thead><tr><th>Problem found</th><th>What I changed</th></tr></thead><tbody>
-<tr><td>One jug of wash water ends at 37.5 °C and starves the pump</td><td>Two jugs</td></tr>
+<tr><td>One jug of wash water ends at 35 °C and starves the pump</td><td>Two jugs</td></tr>
+<tr><td>A 4 mm slip of the rack took bowl insides from 82% hit to 0%</td><td>Legs hug the pipes, a stop sets the length, and the holes were re-aimed to tolerate sloppy drilling</td></tr>
+<tr><td>Cutlery slots nearly cut their own strip in two</td><td>Two holes per slot, not three</td></tr>
+<tr><td>The heat sum forgot the 2.4 kg rack</td><td>Added it. The wash is 2 °C cooler than I first thought</td></tr>
+<tr><td>The lid could tip open next to its own switch</td><td>Hinge at the far end from the switch</td></tr>
+<tr><td>Recovering from a fault dried soap onto the dishes</td><td>Recovery now always rinses</td></tr>
+<tr><td>A laptop or phone charger on the Nano would keep it running with the lid open</td><td>A converter behind the lid relay fills its only socket</td></tr>
+<tr><td>Wash water stayed trapped in the sloping pipes</td><td>One drain hole under each</td></tr>
 <tr><td>The first rack had legs through the pipe elbows and a post through the pump</td><td>Moved them. A script now checks every part for overlap</td></tr>
-<tr><td>A drain hose to a lower sink siphons on its own</td><td>Air hole at its highest point, inside the tub</td></tr>
-<tr><td>A hose popping off outside the tub floods the counter, not the tray</td><td>One-piece hoses, joints only inside. Clamp the drain hose to the sink</td></tr>
+<tr><td>A drain hose to a lower sink siphons on its own</td><td>Air hole at its highest point, inside the tub. The rinse hose ends above the water</td></tr>
+<tr><td>A hose popping off outside the tub floods the counter, not the tray</td><td>One-piece hoses, joints only inside. Clamp the drain hose in the sink every time: if it falls out, up to 11 L goes on the floor and the machine can't tell</td></tr>
 <tr><td>Tub cracks</td><td>The tray and tub together hold all 11.4 L about 45 mm deep, and the tray wall is 130 mm</td></tr>
-<tr><td>A pump relay welds shut</td><td>The separate lid relay still cuts it. Test monthly: open the lid mid-wash, everything must stop</td></tr>
-<tr><td>Code freezes with something on</td><td>Any single stuck output is harmless: water is limited, and the lid still cuts power</td></tr>
+<tr><td>A pump relay welds shut</td><td>The separate lid relay still cuts it. Test monthly: open the lid mid-wash and everything must stop. Shut it, don't press the button, and everything must stay silent</td></tr>
+<tr><td>Code freezes with something on</td><td>It can't flood the kitchen, but a stuck pump runs dry and may overheat. If you hear a pump while it dries or after the long beep, open the lid and unplug</td></tr>
 <tr><td>Power blips mid-cycle</td><td>It wakes up idle and waits for the button</td></tr>
-<tr><td>Barrel plugs overheat above about 5 A</td><td>5 A supply, one load at a time, 5 A fuse</td></tr>
+<tr><td>Barrel plugs overheat above about 5 A</td><td>5 A supply, one load at a time, 5 A fuse. The wash pump draws about 3.4 A at most</td></tr>
 <tr><td>Splash reaches the fans</td><td>Splash plates and IP67 fans. All 12 V</td></tr>
 <tr><td>Crumbs block the holes</td><td>Mesh finer than the holes, unglued caps for flushing</td></tr>
 <tr><td>Kids: hot water, fingers, detergent, forks</td><td>Keep the tap at 49 °C or less and have an adult pour. Finger guards on both fans. Lock the detergent away. Knives go blade down</td></tr>
 <tr><td>Mains near water</td><td>Only the sealed supply touches mains. Use a GFCI outlet, keep the supply off the counter's wet side, and leave a dip in each cable so drips fall off</td></tr>
 </tbody></table>
 <div class="two"><div class="stop"><h3>Risks that remain</h3><ul>
-<li>The pump and bin are not sold as food-contact parts. Flush new parts with three hot cycles before use, and rinse every load.</li>
-<li>42 °C cleans but does not kill germs. Don't use it for raw meat, baby bottles or a sick household.</li>
-<li>About 0.35 L stays in the tub. Prop the lid open after unloading and wipe the tub weekly.</li>
+<li>None of the pumps, the bin, the float, the pump hose or the vinyl tube is confirmed food-safe. Flush new parts with three hot cycles before use, and rinse every load.</li>
+<li>40 °C cleans but does not kill germs. Don't use it for raw meat, baby bottles or a sick household.</li>
+<li>About a third of a litre or more stays in the tub. Prop the lid open after unloading and wipe the tub weekly.</li>
 <li>Someone should be home while it runs, and unplug it afterwards.</li>
-<li>The rinse jug stands outside the tray. Push it against the wall.</li></ul></div>
+<li>The rinse jug is 3.8 L of 49 °C water standing outside the tray. Keep it at the back.</li>
+<li>A leak slower than about 1 L a minute raises no alarm. Look in the tray after every load.</li>
+<li>If the small pumps are weak, the cycle passes 15 minutes. At half strength it takes 15 min 20 s.</li></ul></div>
 <div class="stop"><h3>What I could not verify</h3><ul>
 <li>Nothing here has been built. All results are calculated.</li>
-<li>Whether 0.11 bar jets remove egg and starch.</li>
+<li>Whether 0.10 bar jets remove egg and starch.</li>
 <li>How many grams of water stay on your dishes. I found no published figure.</li>
-<li>Flow, shutoff depth and heat rating of the generic small pumps.</li>
+<li>Flow, heat rating and leftover depth of the generic small pumps. Heat rating of the pump hose.</li>
+<li>Whether the lid switch opens soon enough. Test every edge and corner.</li>
+<li>How well the fans stir the air among the dishes.</li>
 <li>How accurately a hand-drilled leaning hole aims.</li>
 <li>Real sizes of the glass, cutlery handles, bin corners and wall slope.</li>
 <li>Whether the bin lid drips at the rim under spray. If it does, add foam tape.</li>
@@ -194,22 +223,22 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;p
 
 <section class="band" id="build"><h2>Eight weeks, riskiest question first</h2>
 <div class="weeks">
-<div><b>Week 1<br>$0</b><section><p><b>Will it dry?</b> Buy the dishes. Weigh six pieces dry on a kitchen scale. Dip them in 49 °C water with a drop of rinse aid, stand them up for 60 s, weigh, blow a desk fan on them for 7 min, weigh again.</p><p>Multiply up to 36 pieces by weight. Under 3 g left: on plan. 3 to 10 g: accept that the rack finishes the job. Over 10 g: stop and rethink before spending. Also measure every dish and your tap, and try the cardboard rectangle in the bin at the shop.</p></section></div>
-<div><b>Week 2<br>about $127</b><section><p><b>Will it clean?</b> Buy the bin, wash pump, supply, pipe, fittings and hose. Push-fit one pipe and drill only plate 3's holes. Spread ketchup, egg yolk, butter and rice on a plate and leave it 45 min. Run 4 min with 7.6 L at 43 °C. Time how long the pump takes to fill the jug.</p><p>If the eating side isn't clean, add holes, or try the <a href="https://www.academy.com/p/attwood-tsunami-mk2-800-12v-manual-bilge-pump">Attwood T800</a> (about $50). It pushes harder but has no published heat limit. If neither works, stop here.</p></section></div>
-<div><b>Week 3</b><section><p>Drill and glue the full pipe fork. Add the drain pump, rinse pump, hoses, filter and float. Set the float to trip at 28 mm. Leave 8 L in the tub overnight on dry paper. Pass: paper dry, drain under 70 s.</p></section></div>
-<div><b>Week 4</b><section><p>Cut and build rack one. Load it, lift it, tilt it, shake it. Nothing may touch or fall.</p></section></div>
-<div><b>Week 5</b><section><p>Wire everything on a table with no water. Check each output by typing w, d, f or a in the Serial Monitor. Lift the float by hand and walk through a whole cycle. Open the lid switch in every step. Feel the Nano: warm is fine, too hot to hold means power it from a 5 V USB charger lead instead.</p></section></div>
-<div><b>Week 6</b><section><p>Fit the fans and lid. Run five cold cycles with clean dishes, then three hot. Block the drain, skip the jug, open the lid. Check the tray for drips after each run.</p></section></div>
+<div><b>Week 1<br>about $45</b><section><p><b>Will it dry?</b> Buy the dishes and a 0.1 g pocket scale. Dip all 36 pieces in 49 °C water with rinse aid, stand them up for 60 s, then run a desk fan across the room for 7 min. Wipe everything left into one dry paper towel and weigh the towel before and after.</p><p>Under 6 g: on plan. 6 to 15 g: accept that the rack finishes the job. Over 15 g: stop and rethink before spending. Also measure every dish and your tap, and try the cardboard rectangle in the bin at the shop.</p></section></div>
+<div><b>Week 2<br>about $165</b><section><p><b>Will it clean?</b> Buy the bin, wash pump, supply, pipe, fittings, hose, one board and screws. Push-fit the whole fork without glue and drill all the holes. Fewer holes would spray harder than the real machine and flatter it. Cut bars A and M and the two plate rails, screw them together, and prop them so the bars' undersides are 67 above the floor.</p><p>Spread ketchup, egg yolk, butter and rice on three plates and leave them 45 min. Wash 4 min with 7.6 L at <b>40 °C</b>, which is what the full machine will reach. Wedge the bin lid on, and unplug before you lift it.</p><p>If the eating sides aren't clean, add holes, or try the <a href="https://www.academy.com/p/attwood-tsunami-mk2-800-12v-manual-bilge-pump">Attwood T800</a> (about $50). It pushes harder but has no published heat limit. If neither works, stop here.</p></section></div>
+<div><b>Week 3</b><section><p>Glue the fork, except the caps. Add the drain pump, rinse pump, hoses, filter and float. Check the float with a meter: float up must beep, float down must be silent. If it is the other way round, turn the float over on its stem.</p><p>Leave 8 L in the tub overnight on dry paper. Pass: paper dry, drain under 70 s, and under 0.6 L left behind when you sponge it out and weigh it. Run the rinse with one jug and listen: if the pump gulps air, use half a jug more.</p></section></div>
+<div><b>Week 4</b><section><p>Finish rack one. Load it, lift it, tilt it, shake it. Nothing may touch or fall. Lower it over the pipes ten times: it must land against the stop every time.</p></section></div>
+<div><b>Week 5</b><section><p>Wire everything on a table, <b>with the three pumps disconnected</b>, because running dry ruins them. Before the Nano goes in, check the lid relay with a meter: lid open 0 V, lid shut 12 V.</p><p>Upload over USB and type w, d, f or a in the Serial Monitor: listen for each relay click. Then unplug the laptop and plug in the converter. Lift the float by hand and walk through a whole cycle. Open the lid switch in every step: the light must go out and stay out until you press the button.</p></section></div>
+<div><b>Week 6</b><section><p>Fit the fans, lid and hinge, and connect the pumps. Run five cold cycles with clean dishes, then three hot. Block the drain, skip the jug, and lift the lid by every edge and corner. Check the tray for drips after each run.</p></section></div>
 <div><b>Week 7</b><section><p>Ten real loads at your own place. After each, note tap temperature, dirty spots, grams of water left and time. Re-drill holes where stripes stay.</p></section></div>
-<div><b>Week 8</b><section><p>Build rack two. Move in with your family. Stay for the first three loads and leave a one-page card: water limit, powder amount, beeps, "unplug it if anything looks wrong". They text you a photo of every bad dish.</p></section></div>
+<div><b>Week 8</b><section><p>Build rack two. Move in with your family. Stay for the first three loads and leave a one-page card: clamp the drain hose, water limit, powder amount, beeps, look in the tray, "if you hear a pump after the long beep, open the lid and unplug it". They text you a photo of every bad dish.</p></section></div>
 </div></section>
 
 <section class="band soft" id="tools"><h2>Tools, and is a 3D printer worth it?</h2><div class="two">
 <div><h3>Worth buying</h3><table><tbody>
 <tr><td>Jigsaw, basic corded. Turns a weekend of rack sawing into an afternoon</td><td>about $25</td></tr>
-<tr><td><a href="https://www.homedepot.com/p/Drill-America-m35-Cobalt-Jobber-Drill-Bit-Set-13-Pieces-DWD13J-CO-SET/308110492">Drill bits, 1/16 to 1/4 in</a>, plus single 3/8, 1/2 and 5/8 in bits</td><td>$17 + about $12</td></tr>
+<tr><td><a href="https://www.homedepot.com/p/Drill-America-m35-Cobalt-Jobber-Drill-Bit-Set-13-Pieces-DWD13J-CO-SET/308110492">Drill bits, 1/16 to 1/4 in</a>, plus single 3/8, 1/2 and 5/8 in bits and a countersink</td><td>$17 + about $16</td></tr>
 <tr><td><a href="https://www.walmart.com/ip/47770751">Hacksaw</a>, for pipe</td><td>$6</td></tr>
-<tr><td>Multimeter, to check the reed switch and polarity before power</td><td>about $10</td></tr></tbody></table><p>Jigsaw, large bits and multimeter prices are my guesses. Borrow a kitchen scale and thermometer.</p></div>
+<tr><td>Multimeter, to check the reed switch and polarity before power</td><td>about $10</td></tr></tbody></table><p>Jigsaw, large bits and multimeter prices are my guesses. Borrow a thermometer. A pocket scale is about $10.</p></div>
 <div><h3>What a printer would improve</h3><p>Mostly the jets. Printed clip-on nozzles could throw a flat fan of water, covering a whole plate face with one jet. That is the biggest weakness of this version. It would also make cutlery slots that truly match each handle, and tidy fan ducts.</p><p>It would not help the rack much. Printed layers trap food, and common PLA softens near 55 °C, so you would need PETG and it still isn't clearly food-safe. <b>Wait until week 7.</b> If dirty stripes are your main complaint, a printer is worth it. If drying is, spend on a stronger blower.</p></div></div></section>
 
 <script type="application/json" id="jets">{{jets}}</script><script id="wasm" type="text/plain">{{wasm}}</script>
@@ -228,7 +257,7 @@ s+=R(-80,436,890,104,'#d9c7a3')+R(810,436,150,90,'#aab4c0')+R(822,436,126,78,'#e
 s+=`<path d="M-62 300V434H585V300" fill="#dfe8f0" fill-opacity=".5" stroke="#8b99a8" stroke-width="3"/><path id="tray" fill="#4a9be0"/>`;
 s+=`<path d="M-20 58L0 420H495L515 58Z" fill="#eef6fc" stroke="#142136" stroke-width="4"/>`;
 s+='<g id="rack">'+['8 320 0 13','473.7 320 0 13'].map(q=>{const[x,t,b,w]=q.split(' ').map(Number);return R(x,Y(t),w,t-b,'#ffd42e')}).join('')+R(20,Y(97),454,30,'#ffd42e')+R(33,Y(207),165,13,'#ffd42e')+R(194,Y(214),279,30,'#ffd42e')+R(208,Y(184),30,87,'#f0c000')+R(431,Y(184),30,87,'#f0c000')+R(20,Y(320),13,30,'#f0c000')+R(461,Y(320),13,30,'#f0c000');
-for(let k=0;k<6;k++){const x=60+25*k,b=213+39*k;s+=P(`M${x} ${Y(75)}L${x-19} ${Y(118)}V${Y(282)}L${x} ${Y(325)}`,'#5d6b7d',5)+P(`M${b} ${Y(75)}L${b+46} ${Y(115)}V${Y(185)}L${b} ${Y(225)}`,'#7a8899',4.5)}
+for(let k=0;k<6;k++){const x=60+25*k,b=213+39*k;s+=P(`M${x} ${Y(79)}L${x-19} ${Y(122)}V${Y(286)}L${x} ${Y(329)}`,'#5d6b7d',5)+P(`M${b} ${Y(81)}L${b+46} ${Y(121)}V${Y(191)}L${b} ${Y(231)}`,'#7a8899',4.5)}
 for(let i=0;i<3;i++){const x=240+92*i;s+=P(`M${x-44} ${Y(200)}L${x-34} ${Y(300)}H${x+34}L${x+44} ${Y(200)}`,'#6aa9d8',4.5)}
 s+='<g id="dirt">';for(let k=0;k<6;k++)for(let j=0;j<4;j++)s+=`<ellipse cx="${60+25*k-14}" cy="${Y(140+j*38+(k*13)%20)}" rx="5" ry="${9+(j*k)%5}" fill="${['#c4381d','#8a5a1e','#d98a1f'][(j+k)%3]}"/>`+(j<2?`<ellipse cx="${213+39*k+39}" cy="${Y(135+j*30)}" rx="5" ry="8" fill="${['#b5651d','#c4381d'][j]}"/>`:'');
 s+='</g><g id="drops" fill="#2f86d6">';const D=[];for(let i=0;i<44;i++){const k=i%6,t=(i*37)%100;D.push(i%3?[60+25*k-(i%2?19:16),90+t*2.1]:[240+92*(k%3)+(i%2?38:-38),215+t*.8])}s+=D.map(d=>`<circle cx="${d[0]}" cy="${Y(d[1])}" r="3.6"/>`).join('')+'</g></g>';

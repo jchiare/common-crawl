@@ -16,14 +16,15 @@ struct Plant {
   // things you can change
   double wash_L = 7.6, jug_L = 3.8, tap_C = 49, room_C = 21, rh = .5;
   double film_g = 12, bead_g = 10;     // ASSUMED water left on the dishes after draining. Weigh yours in week 1.
-  double drain_lpm = 9.1, fill_lpm = 9.4, h_air = 13, cfm = 65;   // ASSUMED
+  double drain_lpm = 9.1, fill_lpm = 9.4, h_air = 8, cfm = 65;   // ASSUMED
   bool drain_blocked = false, leak = false, wash_pump_dead = false, float_stuck_up = false, float_stuck_down = false, fan_dead = false;
   bool lid = true, button = false;
   // state
   Cycle cycle; Outputs out = {}; uint32_t boot = 0, now = 0;
   double tub = 0, jug = 0, Tw = 21, Td = 21, soil = 100, det = 0, film = 0, bead = 0, tray = 0, sink = 0; bool was_wet = false, wet = false;
 
-  static constexpr double C_dish = 4.70, C_tub = 1.94, CW = 4.15, FLOOR = .17127, AREA = 1.41, IN_AIR = .95, HEEL = .35;
+  static constexpr double C_dish = 4.70, C_tub = 6.44, CW = 4.15, FLOOR = .17127, AREA = 1.41, IN_AIR = .95;     // C_tub = tub + rack
+  double HEEL = .35;                   // ASSUMED litres the drain pump cannot reach
   double depth() const { double v = tub - (out.wash && !wash_pump_dead ? IN_AIR : 0); return v <= .05 ? 0 : v / FLOOR + 12.7; }   // mm, deep end
   void load() { cycle = Cycle(); boot = now; out = Outputs(); soil = 100; film = bead = 0; tray = sink = 0; wet = was_wet = false;
     tub = wash_L; jug = jug_L; det = wash_L > 0 ? 1 : 0; double Tj = tap_C - 1.5;
