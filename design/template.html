@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Countertop dishwasher MVP</title>
+<meta name="claude:search" content="A build plan for a small 12 V countertop dishwasher made with a drill and hand tools. It has an animated cutaway that runs the real Arduino firmware, dimensioned drawings, a drill table, parts with prices, wiring, code, the maths and a week-by-week build order. Yellow and navy engineering document, also a DIY dishwasher guide or simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111a28);--ink:light-dark(#142136,#edf1f7);--soft:light-dark(#f4f1e4,#1a2537);--rule:light-dark(#cfd3da,#34435b);--sun:#ffd42e;--navy:#142136;--blue:light-dark(#1766b5,#77b7f5);--red:light-dark(#b8321c,#ff8f78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+h1,h2,h3{font-family:"Familjen Grotesk",Figtree,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:18px}h3{font-size:20px;margin:30px 0 8px}
+p,li{max-width:70ch}p{margin:0 0 14px}a{color:var(--blue)}small{display:block;font-size:14px;opacity:.8}
+.hero{background:var(--sun);color:var(--navy)}.hero>p{font-size:19px;margin-top:12px}
+.sim{background:#fff;color:var(--navy);padding:clamp(10px,2vw,22px);border-radius:14px;color-scheme:light}
+.sim svg{display:block;width:100%;height:auto}.sim text{font:600 17px Figtree,sans-serif;fill:var(--navy)}
+.steps{display:flex;gap:3px;margin:10px 0}.steps div{height:30px;background:#e6e9ee;font-size:13px;font-weight:600;padding:5px 6px;overflow:hidden;white-space:nowrap;position:relative}.steps i{position:absolute;inset:0 auto 0 0;background:var(--sun);width:0}.steps span{position:relative}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px 18px;margin:12px 0}.read div{font-size:14px}.read b{display:block;font:700 24px "Familjen Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+#say{font-weight:700;font-size:18px;min-height:1.6em;margin:6px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.ctl label{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:15px}
+button,select{font:600 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--navy);border-radius:9px;background:#fff;color:var(--navy);cursor:pointer}button.go{background:var(--navy);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy)}input[type=range]{accent-color:var(--navy);width:130px}
+nav{position:sticky;top:0;z-index:2;background:var(--navy);display:flex;gap:22px;overflow-x:auto;padding:0 max(5vw,16px)}nav a{flex:none;color:#fff;text-decoration:none;padding:12px 0;font-weight:600;font-size:15px}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px 40px}.ans h3{margin:0 0 6px}.ans strong{font:700 34px "Familjen Grotesk",sans-serif;display:block;line-height:1.1}
+.soft{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:700;border-bottom:2px solid var(--ink)}
+.num{font-variant-numeric:tabular-nums;font-size:14.5px}.num td{padding:4px 14px 4px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:30px 44px}
+.figs figure,.big{max-width:940px}.scroll,pre{overflow-x:auto}pre{background:var(--navy);color:#f1f4f9;padding:16px;border-radius:10px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:560px;overflow:auto;margin:0 0 14px}
+code{overflow-wrap:anywhere;font-size:.92em}figure{margin:0 0 34px}figcaption{margin-top:8px;max-width:75ch}figcaption b{font-family:"Familjen Grotesk",sans-serif;font-size:18px}
+.bar{display:inline-block;width:min(38vw,220px);height:12px;margin-right:10px;background:linear-gradient(90deg,var(--blue) var(--v),var(--rule) var(--v))}
+details{margin:0 0 14px}summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:10px}
+.stop{border-top:3px solid var(--red);padding-top:12px}.weeks{display:grid;gap:0}.weeks div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--rule)}.weeks b{font-family:"Familjen Grotesk",sans-serif;font-size:20px}.weeks p{margin:0 0 6px}
+@media(max-width:600px){.steps .sm span{display:none}.weeks div{grid-template-columns:1fr;gap:4px}.sim text{font-size:24px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;font-weight:600}.stack td:empty{display:none}}
+{{css}}
+</style></head><body>
+<header class="band hero"><h1>A dishwasher you can build with a drill</h1>
+<p>One storage bin, three small pumps, two fans, no arms and no heater. Load a rack, pour in hot water, press the button. This picture runs the real firmware.</p>
+<div class="sim"><svg id="scene" viewBox="-80 -75 1080 615" role="img" aria-label="Cutaway of the dishwasher running a cycle"></svg>
+<div class="steps" id="steps"></div><div id="say" aria-live="polite">Loading the simulator</div>
+<div class="read" id="read"></div>
+<div class="ctl"><button class="go" id="start">Start</button><button id="lid">Open lid</button><button id="again">Load dirty rack</button>
+<label for="speed">Speed <select id="speed"><option value="1">1x</option><option value="10">10x</option><option value="30" selected>30x</option><option value="100">100x</option></select></label></div>
+<div class="ctl"><b>Break something:</b><label><input type="checkbox" id="f0">No wash water</label><label><input type="checkbox" id="f1">Forgot the rinse jug</label><label><input type="checkbox" id="f6">Drain blocked</label><label><input type="checkbox" id="f7">Tub leaks</label><label><input type="checkbox" id="f8">Float stuck up</label><label><input type="checkbox" id="f9">Fans dead</label></div>
+<div class="ctl"><label for="tap">Tap <input type="range" id="tap" min="35" max="54" value="49"><output id="tapv">49 °C</output></label><label for="bead">Drops left on dishes <input type="range" id="bead" min="1" max="40" value="10"><output id="beadv">10 g</output></label></div></div></header>
+<nav aria-label="Sections"><a href="#answers">Answers</a><a href="#design">Design</a><a href="#assumptions">Assumptions</a><a href="#drawings">Drawings</a><a href="#parts">Parts</a><a href="#electronics">Electronics</a><a href="#maths">Maths</a><a href="#review">Review</a><a href="#build">Build order</a><a href="#tools">Tools and v2</a></nav>
+
+<section class="band" id="answers"><h2>The hard answers first</h2><div class="ans">
+<div><strong>$100: no</strong><p>It comes to about ${{total}} at US retail, before tax and shipping. The hot-water-rated pump and a safe 12 V supply alone cost $74. The cheapest version that still works is about $300: one rack at first, and one fan. If you already own a UL-listed 12 V 5 A supply, wire and a food box, it is about $265.</p></div>
+<div><strong>Clean and dry in 15 min: probably not quite</strong><p>The cycle runs 14 min 40 s. I expect the dishes to be dry except for a few grams of drops on rims and cup bases, which need another 5 to 15 minutes in the rack. A towel is optional, because the rack is the cupboard. Week 1 tests this for free.</p></div>
+<div><strong>Two full units: no</strong><p>A second unit adds roughly $280. You don't need it: a load takes 15 minutes, and two racks already give you one clean and one dirty.</p></div>
+<div><strong>Heater: no</strong><p>Hot tap water works if you wash with 2 gallons, not 1. A 60 W heater on this 12 V supply would add half a degree.</p></div>
+<div><strong>Buying one costs less</strong><p>Finished 6-place countertop dishwashers were listed at about <a href="https://www.walmart.com/ip/seort/15904623005">$210</a> to $280 when I searched, with heaters. Build this because you want to build it, or because the rack-is-the-cupboard idea is worth proving.</p></div>
+<div><strong>One dish set is enough</strong><p>You take from the clean rack and return to the dirty one, so the same 36 pieces move back and forth. The set is about $34 at IKEA. Buy one or two spares of each.</p></div>
+</div></section>
+
+<section class="band soft" id="design"><h2>How it works</h2>
+<p>It is a normal dishwasher with the hard parts removed. Same wash pump, drain pump, float and door switch. No spray arms, no heater, no water valve, no plumbing.</p>
+<p><b>You:</b> drop the full rack in, pour in two jugs of hot tap water with 10 g of dishwasher powder, refill the jug and stand it beside the machine with the small pump in it, shut the lid, press the button.</p>
+<p><b>It:</b> washes 4 min, drains to the sink, pumps the jug in, rinses 1 min, drains, blows air for 7 min, beeps.</p>
+<h3>Why this and not something else</h3>
+<div class="two">
+<p><b>Nothing pierces the tub below 330 mm.</b> The pumps sit in the water and hoses leave through the wall just under the lid. I rejected a pump under the floor: it drains better, but its seal is the classic leak.</p>
+<p><b>{{n}} fixed holes in two pipes.</b> They are cheap, never jam, and can be re-drilled for $5. The cost is that jets only hit where they point, so the lid has to act as a second nozzle and shower water back down.</p>
+<p><b>Bilge pump, 12 V.</b> It moves dishwasher-like flow and tolerates crumbs. I rejected cheaper bilge pumps because Seaflo rates its water at 43 °C maximum. This one is rated 54 °C.</p>
+<p><b>The rinse water is a jug, not a valve.</b> Total water is only what you poured in, so nothing can flood. Cheap 12 V valves often need mains pressure to open.</p>
+<p><b>The rack is sawn from a cutting board.</b> Drill a row of holes, saw through the row, and you get two matching combs. I rejected bent steel rod: it costs more, has sharp ends, and welding rod isn't sold for food use.</p>
+<p><b>Opening the lid cuts all 12 V power.</b> A magnet switch drives one car relay that feeds everything, controller included. The code can't get this wrong because the code isn't running. I rejected a bare microswitch: its 15 A rating is for AC.</p>
+<p><b>One float, no other sensors.</b> It proves there is wash water, that draining worked and that rinse water arrived. I left out a thermometer, leak probe and Wi-Fi. A kitchen thermometer does the first job, and the tray does the second.</p>
+<p><b>Room air, fast.</b> One fan in, one fan out. Hot dishes supply the heat to dry themselves, so the fans only carry the steam away.</p>
+</div></section>
+
+<section class="band" id="assumptions"><h2>Questions I answered for you</h2>
+<table class="stack"><thead><tr><th>Question</th><th>My answer</th><th>If that is wrong</th></tr></thead><tbody>
+<tr><td>Where do you live?</td><td>US, 120 V, inch-size parts, prices in USD</td><td>Swap the supply and pipe sizes</td></tr>
+<tr><td>Which dishes?</td><td>IKEA OFTAST plate 250 mm and bowl 150 x 50, POKAL glass, MOPSIG cutlery</td><td>Re-space the notches</td></tr>
+<tr><td>How wide is a POKAL glass?</td><td>90 mm or less. Sources say 83 to 95</td><td>Over 92 won't fit. Measure one first</td></tr>
+<tr><td>How hot is your tap?</td><td>49 °C (120 °F)</td><td>Below 45, grease stays. Above 54, it exceeds the pump rating</td></tr>
+<tr><td>Is there space?</td><td>Tray 743 x 464 mm, 400 mm tall, plus a jug beside it</td><td>Slide it out from under cabinets to lift the lid</td></tr>
+<tr><td>Is the sink lower than the counter and within 1.5 m?</td><td>Yes</td><td>Longer hose; still fine if level</td></tr>
+<tr><td>Which detergent?</td><td>Automatic dishwasher powder with enzymes, 10 g, plus rinse aid</td><td>Never hand soap. It foams over</td></tr>
+<tr><td>What does clean mean?</td><td>Looks and feels clean, like hand washing. Not sanitised</td><td>Sanitising needs a real heater</td></tr>
+<tr><td>What does dry mean?</td><td>Under 3 g of water on the whole load</td><td>Set your own limit in week 1</td></tr>
+<tr><td>Are there large scraps?</td><td>Scraped off first</td><td>The filter clogs</td></tr>
+<tr><td>Does $100 include consumables?</td><td>No. Detergent and rinse aid are about $12 more</td><td></td></tr>
+</tbody></table></section>
+
+<section class="band soft" id="drawings"><h2>Drawings</h2>
+<p>All sizes are millimetres. Everything is measured from the tub floor's inside corner at the plate end: x along, y across, z up. The bin's upper wall slope is an estimate, so <b>cut a 480 x 330 cardboard rectangle and try it in the bin before you buy or cut anything.</b></p>
+<figure>{{side}}<figcaption><b>Side.</b> Pumps sit under the cups, where there is height to spare.</figcaption></figure>
+<div class="figs"><figure>{{end}}<figcaption><b>End, through the plates.</b> Each plate rests in two notches and a side comb keeps it upright.</figcaption></figure>
+<figure>{{floor}}<figcaption><b>Tub floor.</b> The pipes are one fork: two elbows, one tee, two caps. Glue the fork but leave the caps dry so you can flush it.</figcaption></figure></div>
+<figure class="big">{{plan}}<figcaption><b>Rack from above.</b> Build two the same.</figcaption></figure>
+<h3>Rack: what to cut</h3>
+<div class="scroll">{{cut}}</div>
+<div class="figs"><figure>{{board}}<figcaption><b>One rack from one 24 x 18 in board.</b> Use a jigsaw if you can. It is about 9 m of sawing per rack.</figcaption></figure>
+<figure>{{strips}}<figcaption><b>Drill, then saw the red line.</b> Numbers are millimetres from the end nearest the plates. Drill before trimming to length: the first bowl notch breaks out of the end.</figcaption></figure></div>
+<p><b>Assemble:</b> pre-drill every screw 1/8 in. Screw the rails between bars A, M and B so their tops sit 97 up. Add legs, then the cutlery floors on top of the bars. Add top bars, post M, the plate comb and the spoon strip at 194. Add cup posts, cup bars and cup rails, with the 18 mm rails at y 180 and 273 and the 30 mm rails at y 230 and 323. That leans the cups 13° so their bases drain. Handles go last, 290 up. Round every edge with sandpaper.</p>
+<h3>Jet pipes: where to drill</h3>
+<figure>{{pipes}}<figcaption><b>Both pipes unrolled.</b> Black: straight. Red: leans 10°. Blue: leans 20°. Hollow leans toward the plate end, solid toward the pump end.</figcaption></figure>
+<p>All {{n}} holes are 5/64 in (1.98 mm). Draw a line along the top of each pipe. "Round pipe" is the distance from that line in mm, positive toward larger y. x is measured from the tub wall, so mark the pipes with the fork standing in the tub. To lean a hole, start it straight, then tilt the drill along the pipe to match a card triangle.</p>
+<details><summary>Drill table, all {{n}} holes</summary><div class="scroll">{{holes}}</div></details>
+<div class="figs"><figure>{{lid}}<figcaption><b>Lid.</b> Fan one blows in and fan two sucks out. Splash plates come from the tray's spare lid, hung on 20 mm pipe offcuts. Fit finger guards on top.</figcaption></figure>
+<div><h3>Tub</h3><p>Drill three holes in the pump-end wall, 335 up: two 5/8 in for the drain and rinse hoses, one 1/2 in for wires. Nothing lower. Between the legs there is room for the hoses to climb.</p>
+<p>Inside, at the top of the drain hose, drill one 1/8 in hole facing down into the tub. It lets air in so the sink can't siphon the machine, or the reverse.</p>
+<p>Run each thin hose in one unbroken piece from pump to outlet. Any joint sits inside the tub.</p>
+<p>Fold splatter-screen mesh into a cylinder 100 across and 70 tall round the pump, notched for the hose. Rest the tub on two 12.7 mm shims at the plate end, inside the tray.</p></div></div>
+<h3>What holds each part</h3>
+<table class="stack"><thead><tr><th>Part</th><th>Held by</th></tr></thead><tbody>
+<tr><td>Jet pipes</td><td>Four 29 mm board offcuts under the two pipes, one near each end, tied on with cable ties. The rack's legs stop the fork sliding. No screws into the tub</td></tr>
+<tr><td>Wash pump</td><td>Sits on the floor on its own strainer base, held down by its hose and the filter cylinder</td></tr>
+<tr><td>Drain pump</td><td>Its suction cups, at the low end of the tub</td></tr>
+<tr><td>Float switch</td><td>An L made of two board offcuts, tied to jet pipe 2's saddle. Slide it until it clicks at 28 mm of water, then tighten</td></tr>
+<tr><td>Rinse pump</td><td>Stands in the jug. Its hose hangs over the jug's rim</td></tr>
+<tr><td>Lid switch</td><td>Switch half on the outside of the tub rim, magnet half on the lid edge, both screwed through offcuts and level with each other. They must part when the lid lifts 20 mm</td></tr>
+<tr><td>Electronics box</td><td>On the wall side of the machine, above counter level, never in the tray. Cables enter from below</td></tr>
+</tbody></table></section>
+
+<section class="band" id="parts"><h2>Parts: ${{total}} against a budget of $100</h2>
+<p>Excludes tax, shipping, dishes, tools and detergent. Many shops blocked me, so the last column says how I got each price. Check each one before you buy, and match the "check" notes rather than the exact listing.</p>
+{{parts}}
+<h3>Dishes, about $34 a set</h3><p>6 <a href="https://www.ikea.com/us/en/p/oftast-plate-white-30258913/">OFTAST plates</a>, 6 <a href="https://www.ikea.com/us/en/p/oftast-bowl-white-80258915/">OFTAST bowls</a>, 6 <a href="https://www.ikea.com/us/en/p/pokal-glass-clear-glass-80621816/">POKAL glasses</a> at about $1 each, and 2 <a href="https://www.ikea.com/us/en/p/mopsig-16-piece-flatware-set-20578217/">MOPSIG cutlery sets</a> at $7.99. Tempered glass holds more heat than plastic, so it dries better.</p></section>
+
+<section class="band soft" id="electronics"><h2>Electronics and firmware</h2>
+<figure>{{wiring}}<figcaption><b>Wiring.</b> Red is +12 V, black is −, blue is signal. All screw terminals. Fit a diode across each motor and across the car relay coil, stripe to +. Only one relay is ever on, so 5 A is enough and the Nano can power the relay coils itself.</figcaption></figure>
+<h3>The cycle</h3>
+<table class="stack"><thead><tr><th>State</th><th>On</th><th>Leaves when</th><th>Stops with a fault when</th></tr></thead><tbody>
+<tr><td>IDLE</td><td>nothing</td><td>button tapped</td><td>1 beep: no wash water</td></tr>
+<tr><td>WASH</td><td>wash pump</td><td>240 s</td><td></td></tr>
+<tr><td>CHECK</td><td>nothing</td><td>5 s</td><td>2 beeps: water has gone</td></tr>
+<tr><td>DRAIN1</td><td>drain pump</td><td>30 s after the float drops</td><td>3 beeps: float still up after 120 s</td></tr>
+<tr><td>FILL</td><td>rinse pump</td><td>45 s</td><td>4 beeps: no rinse water arrived</td></tr>
+<tr><td>RINSE</td><td>wash pump</td><td>60 s</td><td></td></tr>
+<tr><td>DRAIN2</td><td>drain pump</td><td>30 s after the float drops</td><td>3 beeps</td></tr>
+<tr><td>DRY</td><td>both fans</td><td>425 s</td><td></td></tr>
+<tr><td>DONE</td><td>one long beep</td><td>lid opened</td><td></td></tr>
+</tbody></table>
+<p>Hold the button 3 seconds to drain and dry only. Use that after a fault. Opening the lid at any point ends the cycle, and it never restarts by itself.</p>
+<details open><summary>cycle.h: all the logic</summary><button class="copy" data-for="c1">Copy</button><pre id="c1">{{cycle}}</pre></details>
+<details><summary>dishwasher.ino: pins only</summary><button class="copy" data-for="c2">Copy</button><pre id="c2">{{ino}}</pre></details>
+<p>I compiled this for an Arduino Nano. It uses about 13% of its memory and no libraries. In the Arduino IDE, choose "ATmega328P (Old Bootloader)" if the upload fails.</p>
+<h3>Simulator</h3>
+<p>The picture at the top is the simulator: it runs <code>cycle.h</code> itself, compiled for the browser. On a computer, <code>g++ -std=c++17 -O2 sim/main.cpp -o washsim</code> and then <code>./washsim test</code> runs the fault tests: leaks, stuck float, blocked drain, power cut in every state. Edit a time in <code>cycle.h</code>, run <code>sim/build.sh</code>, and this page updates too.</p></section>
+
+<section class="band" id="maths"><h2>The maths</h2>
+<div class="two">
+<div><h3>Water: 11.4 L</h3><p>Two 3.8 L jugs wash, one rinses. While spraying, about 1 L is in the air, on dishes and in pipes. That leaves water 52 mm deep at the pump in the wash and 31 mm in the rinse. The pump's intake slots are about 19 mm tall.</p>
+<p>About 0.35 L can't be drained, so 0.35 / 4.15 = 8% of the detergent strength is left in the rinse.</p></div>
+<div><h3>Heat: tap water is enough, just</h3><p>The dishes weigh 5.9 kg and soak up 4.7 kJ per °C, like 1.1 L of water. The tub takes 1.9 more. Water arrives at 47.5 °C, dishes at 21.</p>
+<p>(7.6 x 4.15 x 47.5 + 6.6 x 21) / (31.5 + 6.6) = <b>42.9 °C</b>. Steam and tub walls take it to 41.5 by the end. With one jug it would be 37.5, too cool for grease. Beef fat may still smear at 42.</p></div>
+<div><h3>Pump and jets: {{flow}} L/min, 0.11 bar</h3><p>The maker's curve is for 13.6 V. At 12 V, flow falls to 88% and pressure to 78%. {{n}} holes of 1.98 mm balance it at {{flow}} L/min and {{head}} m of head: 0.61 L/min and 4.8 m/s per jet.</p>
+<p>A home dishwasher I found data for runs 45 to 65 L/min at 0.3 bar. We have about a third of the pressure. Ours never sweeps away, though, so each spot gets the full 4 minutes and the water passes the jets 18 times.</p></div>
+<div><h3>Drying: a race against cooling</h3><p>After a minute of dripping, a film about 10 µm thick remains: 14 g over 1.4 m². Drops on rims add to that. I assumed 12 g of film and 10 g of drops.</p>
+<p>Drying 22 g takes 53 kJ. The dishes hold about 94 kJ between 44 and 24 °C, so heat isn't the limit at first. The film goes in about 2 minutes. Then the dishes are cool and drops shrink slowly: <b>about 3 g left at 7 minutes, dry at about 21.</b> With 5 g of drops it is dry in 5. That is why the drops matter most.</p></div></div>
+<h3>What the jets actually hit</h3>
+<p>I traced all {{n}} jets past every rail, plate and pump, then spread each hit using a published formula for water jets on walls (<a href="https://arxiv.org/pdf/2407.14555">Aouad et al. 2016</a>). Here each jet wets a band about 58 mm wide.</p>
+<div class="scroll">{{coverage}}</div>
+<p style="margin-top:14px"><b>So no, jets do not directly hit every surface.</b> The rest relies on six jets aimed at the lid, water thrown off the top of plates, and runoff. Cup insides are better than they look: the jet hits the closed base and drains down all the walls. The weak spots are cutlery, cup outsides and the back of the first plate. Real dishwashers sweep their arms for exactly this reason. Week 2 and week 7 test it with ketchup. If a stripe stays dirty, drill another hole there.</p>
+<details><summary>Every number, from design/calc.py</summary><pre>{{calc}}</pre></details></section>
+
+<section class="band soft" id="review"><h2>I reviewed my own design</h2>
+<table class="stack"><thead><tr><th>Problem found</th><th>What I changed</th></tr></thead><tbody>
+<tr><td>One jug of wash water ends at 37.5 °C and starves the pump</td><td>Two jugs</td></tr>
+<tr><td>The first rack had legs through the pipe elbows and a post through the pump</td><td>Moved them. A script now checks every part for overlap</td></tr>
+<tr><td>A drain hose to a lower sink siphons on its own</td><td>Air hole at its highest point, inside the tub</td></tr>
+<tr><td>A hose popping off outside the tub floods the counter, not the tray</td><td>One-piece hoses, joints only inside. Clamp the drain hose to the sink</td></tr>
+<tr><td>Tub cracks</td><td>The tray and tub together hold all 11.4 L about 45 mm deep, and the tray wall is 130 mm</td></tr>
+<tr><td>A pump relay welds shut</td><td>The separate lid relay still cuts it. Test monthly: open the lid mid-wash, everything must stop</td></tr>
+<tr><td>Code freezes with something on</td><td>Any single stuck output is harmless: water is limited, and the lid still cuts power</td></tr>
+<tr><td>Power blips mid-cycle</td><td>It wakes up idle and waits for the button</td></tr>
+<tr><td>Barrel plugs overheat above about 5 A</td><td>5 A supply, one load at a time, 5 A fuse</td></tr>
+<tr><td>Splash reaches the fans</td><td>Splash plates and IP67 fans. All 12 V</td></tr>
+<tr><td>Crumbs block the holes</td><td>Mesh finer than the holes, unglued caps for flushing</td></tr>
+<tr><td>Kids: hot water, fingers, detergent, forks</td><td>Keep the tap at 49 °C or less and have an adult pour. Finger guards on both fans. Lock the detergent away. Knives go blade down</td></tr>
+<tr><td>Mains near water</td><td>Only the sealed supply touches mains. Use a GFCI outlet, keep the supply off the counter's wet side, and leave a dip in each cable so drips fall off</td></tr>
+</tbody></table>
+<div class="two"><div class="stop"><h3>Risks that remain</h3><ul>
+<li>The pump and bin are not sold as food-contact parts. Flush new parts with three hot cycles before use, and rinse every load.</li>
+<li>42 °C cleans but does not kill germs. Don't use it for raw meat, baby bottles or a sick household.</li>
+<li>About 0.35 L stays in the tub. Prop the lid open after unloading and wipe the tub weekly.</li>
+<li>Someone should be home while it runs, and unplug it afterwards.</li>
+<li>The rinse jug stands outside the tray. Push it against the wall.</li></ul></div>
+<div class="stop"><h3>What I could not verify</h3><ul>
+<li>Nothing here has been built. All results are calculated.</li>
+<li>Whether 0.11 bar jets remove egg and starch.</li>
+<li>How many grams of water stay on your dishes. I found no published figure.</li>
+<li>Flow, shutoff depth and heat rating of the generic small pumps.</li>
+<li>How accurately a hand-drilled leaning hole aims.</li>
+<li>Real sizes of the glass, cutlery handles, bin corners and wall slope.</li>
+<li>Whether the bin lid drips at the rim under spray. If it does, add foam tape.</li>
+<li>How the plastics hold up to months of detergent.</li>
+<li>Most prices and all stock levels.</li></ul></div></div></section>
+
+<section class="band" id="build"><h2>Eight weeks, riskiest question first</h2>
+<div class="weeks">
+<div><b>Week 1<br>$0</b><section><p><b>Will it dry?</b> Buy the dishes. Weigh six pieces dry on a kitchen scale. Dip them in 49 °C water with a drop of rinse aid, stand them up for 60 s, weigh, blow a desk fan on them for 7 min, weigh again.</p><p>Multiply up to 36 pieces by weight. Under 3 g left: on plan. 3 to 10 g: accept that the rack finishes the job. Over 10 g: stop and rethink before spending. Also measure every dish and your tap, and try the cardboard rectangle in the bin at the shop.</p></section></div>
+<div><b>Week 2<br>about $127</b><section><p><b>Will it clean?</b> Buy the bin, wash pump, supply, pipe, fittings and hose. Push-fit one pipe and drill only plate 3's holes. Spread ketchup, egg yolk, butter and rice on a plate and leave it 45 min. Run 4 min with 7.6 L at 43 °C. Time how long the pump takes to fill the jug.</p><p>If the eating side isn't clean, add holes, or try the <a href="https://www.academy.com/p/attwood-tsunami-mk2-800-12v-manual-bilge-pump">Attwood T800</a> (about $50). It pushes harder but has no published heat limit. If neither works, stop here.</p></section></div>
+<div><b>Week 3</b><section><p>Drill and glue the full pipe fork. Add the drain pump, rinse pump, hoses, filter and float. Set the float to trip at 28 mm. Leave 8 L in the tub overnight on dry paper. Pass: paper dry, drain under 70 s.</p></section></div>
+<div><b>Week 4</b><section><p>Cut and build rack one. Load it, lift it, tilt it, shake it. Nothing may touch or fall.</p></section></div>
+<div><b>Week 5</b><section><p>Wire everything on a table with no water. Check each output by typing w, d, f or a in the Serial Monitor. Lift the float by hand and walk through a whole cycle. Open the lid switch in every step. Feel the Nano: warm is fine, too hot to hold means power it from a 5 V USB charger lead instead.</p></section></div>
+<div><b>Week 6</b><section><p>Fit the fans and lid. Run five cold cycles with clean dishes, then three hot. Block the drain, skip the jug, open the lid. Check the tray for drips after each run.</p></section></div>
+<div><b>Week 7</b><section><p>Ten real loads at your own place. After each, note tap temperature, dirty spots, grams of water left and time. Re-drill holes where stripes stay.</p></section></div>
+<div><b>Week 8</b><section><p>Build rack two. Move in with your family. Stay for the first three loads and leave a one-page card: water limit, powder amount, beeps, "unplug it if anything looks wrong". They text you a photo of every bad dish.</p></section></div>
+</div></section>
+
+<section class="band soft" id="tools"><h2>Tools, and is a 3D printer worth it?</h2><div class="two">
+<div><h3>Worth buying</h3><table><tbody>
+<tr><td>Jigsaw, basic corded. Turns a weekend of rack sawing into an afternoon</td><td>about $25</td></tr>
+<tr><td><a href="https://www.homedepot.com/p/Drill-America-m35-Cobalt-Jobber-Drill-Bit-Set-13-Pieces-DWD13J-CO-SET/308110492">Drill bits, 1/16 to 1/4 in</a>, plus single 3/8, 1/2 and 5/8 in bits</td><td>$17 + about $12</td></tr>
+<tr><td><a href="https://www.walmart.com/ip/47770751">Hacksaw</a>, for pipe</td><td>$6</td></tr>
+<tr><td>Multimeter, to check the reed switch and polarity before power</td><td>about $10</td></tr></tbody></table><p>Jigsaw, large bits and multimeter prices are my guesses. Borrow a kitchen scale and thermometer.</p></div>
+<div><h3>What a printer would improve</h3><p>Mostly the jets. Printed clip-on nozzles could throw a flat fan of water, covering a whole plate face with one jet. That is the biggest weakness of this version. It would also make cutlery slots that truly match each handle, and tidy fan ducts.</p><p>It would not help the rack much. Printed layers trap food, and common PLA softens near 55 °C, so you would need PETG and it still isn't clearly food-safe. <b>Wait until week 7.</b> If dirty stripes are your main complaint, a printer is worth it. If drying is, spend on a stronger blower.</p></div></div></section>
+
+<script type="application/json" id="jets">{{jets}}</script><script id="wasm" type="text/plain">{{wasm}}</script>
+<script>
+
+{for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||'';
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(document.getElementById(b.dataset.for).textContent);b.textContent='Copied'}catch{b.textContent='Select and copy by hand'}});
+const $=i=>document.getElementById(i),NS=['Ready','Wash','Check','Drain','Fill','Rinse','Drain','Dry','Done','Stopped'],DUR=[0,240,5,63,45,60,39,425];
+const WHY=['','No wash water. Pour in two jugs. (1 beep)','The wash water has gone. Look in the tray. (2 beeps)','It will not drain. Check the hose and filter. (3 beeps)','No rinse water. Fill the jug. (4 beeps)'];
+const TELL=['Shut the lid and press Start.','Jets spray hot water up; the lid showers it back down.','Pumps off. Is the water still there?','Dirty water goes to the sink.','Clean hot water comes from the jug.','Rinsing.','Rinse water goes to the sink.','Warm dishes and moving air dry the film.','Done. Lift out the clean rack and swap in the dirty one.'];
+$('steps').innerHTML=DUR.map((d,i)=>i?`<div class="${d<100?'sm':''}" style="flex:${Math.max(d,34)} 1 0" title="${NS[i]}, ${d} s"><i></i><span>${d>30?NS[i]:''}</span></div>`:'').join('');
+const Y=z=>420-z,L=JSON.parse($('jets').textContent);let s='';
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const P=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+s+=R(-80,436,890,104,'#d9c7a3')+R(810,436,150,90,'#aab4c0')+R(822,436,126,78,'#e4e9ee')+R(960,436,60,104,'#d9c7a3');
+s+=`<path d="M-62 300V434H585V300" fill="#dfe8f0" fill-opacity=".5" stroke="#8b99a8" stroke-width="3"/><path id="tray" fill="#4a9be0"/>`;
+s+=`<path d="M-20 58L0 420H495L515 58Z" fill="#eef6fc" stroke="#142136" stroke-width="4"/>`;
+s+='<g id="rack">'+['8 320 0 13','473.7 320 0 13'].map(q=>{const[x,t,b,w]=q.split(' ').map(Number);return R(x,Y(t),w,t-b,'#ffd42e')}).join('')+R(20,Y(97),454,30,'#ffd42e')+R(33,Y(207),165,13,'#ffd42e')+R(194,Y(214),279,30,'#ffd42e')+R(208,Y(184),30,87,'#f0c000')+R(431,Y(184),30,87,'#f0c000')+R(20,Y(320),13,30,'#f0c000')+R(461,Y(320),13,30,'#f0c000');
+for(let k=0;k<6;k++){const x=60+25*k,b=213+39*k;s+=P(`M${x} ${Y(75)}L${x-19} ${Y(118)}V${Y(282)}L${x} ${Y(325)}`,'#5d6b7d',5)+P(`M${b} ${Y(75)}L${b+46} ${Y(115)}V${Y(185)}L${b} ${Y(225)}`,'#7a8899',4.5)}
+for(let i=0;i<3;i++){const x=240+92*i;s+=P(`M${x-44} ${Y(200)}L${x-34} ${Y(300)}H${x+34}L${x+44} ${Y(200)}`,'#6aa9d8',4.5)}
+s+='<g id="dirt">';for(let k=0;k<6;k++)for(let j=0;j<4;j++)s+=`<ellipse cx="${60+25*k-14}" cy="${Y(140+j*38+(k*13)%20)}" rx="5" ry="${9+(j*k)%5}" fill="${['#c4381d','#8a5a1e','#d98a1f'][(j+k)%3]}"/>`+(j<2?`<ellipse cx="${213+39*k+39}" cy="${Y(135+j*30)}" rx="5" ry="8" fill="${['#b5651d','#c4381d'][j]}"/>`:'');
+s+='</g><g id="drops" fill="#2f86d6">';const D=[];for(let i=0;i<44;i++){const k=i%6,t=(i*37)%100;D.push(i%3?[60+25*k-(i%2?19:16),90+t*2.1]:[240+92*(k%3)+(i%2?38:-38),215+t*.8])}s+=D.map(d=>`<circle cx="${d[0]}" cy="${Y(d[1])}" r="3.6"/>`).join('')+'</g></g>';
+s+='<path id="water" fill="#4a9be0" fill-opacity=".55"/>'+R(18,Y(51),455,22,'#1766b5','rx="8"')+R(355,Y(111),74,111,'#3a4a60','rx="8"')+R(436,Y(50),36,48,'#3a4a60','rx="6"');
+s+='<g id="jetg">'+L.map(j=>P('M'+j.map(q=>q[0]+' '+Y(q[1])).join('L'),'#2f86d6',2.4,'stroke-dasharray="16 9"')).join('')+'<g id="rain">'+Array.from({length:26},(_,i)=>P(`M${8+i*19} ${Y(355)}v14`,'#6bb0ea',2.2)).join('')+'</g></g>';
+s+='<g id="lidg">'+R(-34,44,565,14,'#142136','rx="6"')+[115,350].map((x,i)=>R(x-60,18,120,26,'#3a4a60','rx="4"')+`<g class="fan">${P(`M${x-46} 31H${x+46}`,'#ffd42e',7)}</g>`+R(x-80,76,160,4,'#142136')+`<g class="air">${P(i?`M${x} 14V-14M${x-9} -5l9 -9 9 9`:`M${x} -14V12M${x-9} 3l9 9 9 -9`,'#c4381d',4)}</g>`).join('')+'</g>';
+s+=P(`M455 ${Y(50)}C455 200 505 200 500 88H560C600 88 610 430 700 425H850V446`,'#8b99a8',10)+'<g id="dr">'+P(`M455 ${Y(50)}C455 200 505 200 500 88H560C600 88 610 430 700 425H850V500`,'#2f86d6',5,'stroke-dasharray="14 12"')+'</g>';
+s+='<rect x="632" y="180" width="120" height="252" rx="8" fill="#eef6fc" stroke="#142136" stroke-width="3"/><rect id="jug" x="636" width="112" fill="#4a9be0" fill-opacity=".55"/>'+R(668,388,46,40,'#3a4a60','rx="5"')+P('M690 388V110C690 70 560 66 520 74H492V96','#8b99a8',10)+'<g id="fl">'+P('M690 388V110C690 70 560 66 520 74H492V400','#2f86d6',5,'stroke-dasharray="14 12"')+'</g><text x="764" y="230">rinse jug</text><text x="885" y="425" text-anchor="middle">sink</text>';
+$('scene').innerHTML=s;
+const G=['rack','dirt','drops','water','jetg','rain','lidg','jug','tray','dr','fl'].reduce((o,i)=>(o[i]=$(i),o),{}),dots=[...G.drops.children],fans=[...document.querySelectorAll('.fan')],air=[...document.querySelectorAll('.air')],bars=[...document.querySelectorAll('#steps i')];
+let w;try{const b=Uint8Array.from(atob($('wasm').textContent),c=>c.charCodeAt(0));w=new WebAssembly.Instance(new WebAssembly.Module(b)).exports}catch(e){$('say').textContent='This browser blocked the simulator. Run sim/main.cpp on a computer instead.'}
+if(w){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let lid=true,press=0,drop=1,lift=0,last=0,ph=0,auto=calm?0:1.2,ran=0;
+const load=()=>{w.set(0,$('f0').checked?0:7.6);w.set(1,$('f1').checked?0:3.8);w.set(2,+$('tap').value);w.set(3,+$('bead').value);lid=true;w.set(4,1);w.set(5,0);w.load();drop=calm?0:1;press=0;lift=0;ran=0};
+const pressIt=()=>{if(!lid)return;for(let i=0;i<75;i++)w.tick(20);w.set(5,1);for(let i=0;i<10;i++)w.tick(20);w.set(5,0);w.tick(20);lift=0;ran=1};
+load();
+$('start').onclick=()=>{auto=0;const st=w.get(0);if(st==8){load();auto=1.2;return}pressIt()};
+$('again').onclick=()=>{load();auto=0};
+$('lid').onclick=()=>{auto=0;lid=!lid;w.set(4,lid?1:0);w.tick(20)};
+for(const i of[6,7,8,9])$('f'+i).onchange=e=>w.set(i,e.target.checked?1:0);
+$('f0').onchange=$('f1').onchange=()=>{load();auto=0};
+$('tap').oninput=e=>{$('tapv').textContent=e.target.value+' °C';w.set(2,+e.target.value);if(!w.get(0))load()};$('bead').oninput=e=>{$('beadv').textContent=e.target.value+' g';w.set(3,+e.target.value)};
+const frame=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;const sp=+$('speed').value;if(!calm||sp<=1)ph+=dt;
+if(drop>0)drop=Math.max(0,drop-dt/1);else if(auto>0){auto-=dt;if(auto<=0)pressIt()}
+let n=Math.round(dt*sp*50);while(n-->0)w.tick(20);
+const st=w.get(0),o=w.get(11),tub=w.get(3),jug=w.get(4),wet=w.get(8),into=w.get(13);
+if(st==8&&!calm)lift=Math.min(1,lift+dt/2.5);
+const up=drop*330+(st==8?Math.max(0,lift-.35)*120:0),lu=(drop>0||!lid||(st==8&&lift>.1))?46:0;
+G.rack.setAttribute('transform',`translate(0 ${-up})`);G.lidg.setAttribute('transform',lu?`translate(0 -18) rotate(${drop>0||!lid?-9:-5} -34 44)`:'');
+G.dirt.style.opacity=w.get(7)/100;dots.forEach((d,i)=>d.style.opacity=i<Math.min(44,wet*.75)?.9:0);
+const h=tub>.05?(tub-(o&1?.95:0))/.171:0;G.water.setAttribute('d',h>0?`M1 ${Y(Math.max(1,h-12.7))}L496 ${Y(h+12.7)}L494 418H2Z`:'');
+const tr=w.get(9)*7;G.tray.setAttribute('d',tr>0?`M-60 ${433-tr}H0V433H-60ZM495 ${433-tr}H583V433H495Z`:'');
+G.jug.setAttribute('height',jug*58);G.jug.setAttribute('y',430-jug*58);
+G.jetg.style.display=o&1?'':'none';G.dr.style.display=o&2?'':'none';G.fl.style.display=o&4?'':'none';
+const off=-(ph*240%25);if(o&1){G.jetg.style.strokeDashoffset=off;G.rain.setAttribute('transform',`translate(0 ${ph*420%150})`)}G.dr.style.strokeDashoffset=G.fl.style.strokeDashoffset=-(ph*160%26);
+const spin=o&8&&!$('f9').checked;fans.forEach((f,i)=>{const x=i?350:115,c=spin?Math.cos(ph*22):1;f.setAttribute('transform',`translate(${x*(1-c)} 0) scale(${c||.01} 1)`)});air.forEach(a=>a.style.opacity=spin?.5+.5*Math.sin(ph*7):0);
+bars.forEach((b,i)=>b.style.width=(st==9||st==0)?'0':i+1<st?'100%':i+1==st?Math.min(100,100*into/DUR[i+1])+'%':'0');
+const sec=Math.max(0,w.get(2)-2),m=Math.floor(sec/60);
+$('say').textContent=!lid?'Lid open. Everything is off, controller included.':st==9?WHY[w.get(1)]:drop>0?'Load the dirty rack and pour in two jugs of hot water.':TELL[st];
+if(!(frame.k=(frame.k||0)+1)||frame.k%6==1)$('read').innerHTML=[[NS[st],'step'],[ran&&st?`${m}:${String(Math.floor(sec%60)).padStart(2,'0')}`:'0:00',st>7?'since power-up':'cycle time'],[w.get(5).toFixed(0)+' °C','water'],[w.get(6).toFixed(0)+' °C','dishes'],[w.get(7).toFixed(0)+'%','dirt left (a guess)'],[wet.toFixed(1)+' g','water on dishes']].map(q=>`<div><b>${q[0]}</b>${q[1]}</div>`).join('');
+$('start').textContent=st==8?'Run again':st>0&&st<8?'Running':'Start';$('start').disabled=st>0&&st<8;$('lid').textContent=lid?'Open lid':'Close lid';
+requestAnimationFrame(frame)};requestAnimationFrame(frame)}}
+</script></body></html>

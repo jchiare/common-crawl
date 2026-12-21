@@ -1,0 +1,18 @@
+[
+ ["plate front, upper", 5, 88, 25, 0, 35, -10],
+ ["plate front, lower", 5, 83, 25, 0, 50, -10],
+ ["plate front, inner", 5, 79, 25, 1, -25, -10],
+ ["last plate front", 1, 222, 0, 1, -20, -10],
+ ["last plate front", 1, 219, 0, 1, 10, -10],
+ ["plate back, outer", 4, 69, 25, 0, 35, 10],
+ ["plate back, inner", 5, 60, 25, 1, -20, 10],
+ ["cutlery", 4, 54, 34, 0, 0, 0],
+ ["first bowl inside", 1, 207, 0, 0, -5, 10],
+ ["first bowl inside", 1, 207, 0, 0, 20, 10],
+ ["bowl inside, right", 5, 237, 39, 0, 25, 20],
+ ["bowl inside, left", 5, 240, 39, 0, 8, 20],
+ ["bowl outside", 6, 257, 39, 0, -5, -10],
+ ["cup inside, near row", 3, 250, 82, 1, -16, 0],
+ ["cup inside, far row", 3, 256, 82, 1, 9, 0],
+ ["lid shower", 2, 286, 92, 1, -4, 0]
+]
