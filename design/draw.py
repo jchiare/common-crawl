@@ -78,7 +78,7 @@ def floor():
     d.hdim(0,18,362,'18',300); d.hdim(18,479,362,'461 to cap end'); d.hdim(0,392,-24,'392 pump centre',0); d.hdim(0,495,-46,'495',0)
     d.vdim(0,51,-14,'51',18); d.vdim(51,262,-14,'211',18); d.vdim(0,188,-34,'188 tee',18); d.vdim(0,346,-54,'346',0)
     d.note(426,100,530,125,'float switch on its foot'); d.note(442,68,530,92,'float foot'); d.note(470,51,530,60,'cap: do not glue'); d.note(480,20,530,28,'rack leg: hugs the pipe'); d.note(430,215,530,215,'mesh filter, 100 dia.'); d.note(230,280,530,320,'stop, 78 tall'); d.note(105,68,530,-6,'plain foot, 40 tall (3)'); d.note(270,188,530,160,'1-1/8 in hose')
-    d.text(60,100,'plate end: raise the tub 25','nt','start'); d.text(392,250,'low end','nt')
+    d.text(60,100,'plate end: raise the tub 25','nt','start'); d.text(300,232,'low end','nt')
     return d.svg()
 def plan():
     d=D(-50,-40,620,400,'Plan of the rack with dishes in place'); d.box(0,495,0,346,'tub',24)
@@ -113,18 +113,18 @@ def rows():
 # ---- rack parts: name, how many per rack, length, width, holes ----
 def f(v): return f'{v:.0f}'
 def cut():
-    pl=[J.PLATE['x0']+k*25-33.4 for k in range(6)]; bl=[213+39*k-207.7 for k in range(6)]
-    dx=math.sqrt(45**2-25**2); cu=sorted(240+92*i+s*dx-194 for i in range(3) for s in(-1,1)); cl=[46+17*i-33.4 for i in range(9)]
+    pl=[J.PLATE['x0']+k*25-33.4 for k in range(6)]; pc=[x+12.7 for x in pl]; bl=[213+39*k-207.7 for k in range(6)]
+    dx=math.sqrt(45**2-25**2); cu=sorted(240+92*i+s*dx-194 for i in range(3) for s in(-1,1)); cl=[46+17*i-20.7 for i in range(9)]
     return [('Plate rails',1,162,62,'pair',pl,'1/2 in holes on the centre line, then saw along it: 2 rails, 30 tall'),
      ('Bowl rails',1,253,62,'pair',bl,'same'),
      ('Cup rails',2,279,50,'cup',cu,'1/2 in holes 30 from one edge, saw along the line: one rail 30 tall, one 18 tall'),
-     ('Plate comb + fork slots',1,162,43,'comb',pl,'1/2 in holes 35 from one edge, saw along the line, keep the 35 side. Fork slots: 2 touching 3/8 in holes each, centred 14 from that edge'),
+     ('Plate comb + fork slots',1,187,43,'comb',pc,'1/2 in holes 35 from one edge, saw along the line, keep the 35 side. Fork slots: 2 touching 3/8 in holes each, centred 14 from that edge, then file out the points between them until a handle drops through, about 5 wide'),
      ('Bowl comb',1,253,27,'comb19',bl,'1/2 in holes 19 from one edge, saw along the line'),
-     ('Spoon strip',1,162,30,'slots',cl,'9 slots, 2 touching 3/8 in holes each, side by side across the strip'),
+     ('Spoon strip',1,187,30,'slots',cl,'9 slots, 2 touching 3/8 in holes each, side by side across the strip. File out the points as above'),
      ('Cutlery floors',2,187,30,'',[25+17*i for i in range(9)],'3/8 in dimples 4 deep under each slot, 1/8 in drain hole in each'),
      ('Bars A, M, B',3,326,30,'',[],'M only: notch 45 long x 12 deep in the lower edge, 155 to 200 from its cutlery end (y 10), for the hose'),
      ('Legs',4,320,30,'',[],'round the feet'),('Handles',2,324,30,'',[],'round every edge'),
-     ('Top bars',2,87,30,'',[],''),('Post M',1,140,20,'',[],''),('Cup posts',4,92,30,'',[],''),('Cup bars',2,173,30,'',[],'')]
+     ('Top bars',2,87,30,'',[],''),('Post M',1,127,20,'',[],''),('Cup posts M',2,92,30,'',[],''),('Cup posts B',2,92,20,'',[],''),('Cup bars',2,186,30,'',[],'')]
 def strips():
     d=D(0,0,640,330,'Hole positions along the notched strips',flip=False); y=22
     for n,q,L,W,k,xs,_ in cut():
@@ -132,7 +132,7 @@ def strips():
         yy={'pair':W/2,'cup':30,'comb':35,'comb19':19,'slots':0}[k]*.62; h=W*.62
         d.o.append(f'<rect x="150" y="{y}" width="{L*1.6:.0f}" height="{h:.0f}" class="rk"/>'+('' if k=='slots' else f'<path d="M144 {y+yy:.1f}H{156+L*1.6:.0f}" class="sw"/>'))
         if k in('comb','slots'):                       # cutlery slots, drawn to the same scale
-            c=(14 if k=='comb' else 15)*.62; sx=[J.CUT['x0']+17*i-33.4 for i in range(9)]
+            c=(14 if k=='comb' else 15)*.62; sx=[J.CUT['x0']+17*i-20.7 for i in range(9)]
             for x in sx: d.o.append(f'<rect x="{150+x*1.6-5:.1f}" y="{y+c-5.9:.1f}" width="10" height="11.8" rx="4" class="th"/>'+(f'<text x="{150+x*1.6:.1f}" y="{y-4 if k=="comb" else y+h+11:.1f}" class="dt" text-anchor="middle">{x:.0f}</text>'))
             if k=='slots': xs=[]
         for x in xs: d.o.append(f'<circle cx="{150+x*1.6:.1f}" cy="{y+yy:.1f}" r="5" class="th"/><text x="{150+x*1.6:.1f}" y="{y+h+11:.1f}" class="dt" text-anchor="middle">{x:.0f}</text>')
@@ -163,7 +163,7 @@ def lid():
     return d.svg()
 def place():
     """where every rack part goes, from the same list as the fit check"""
-    to={'bar A':'the frame','bar M':'the frame','bar B':'the frame','plate rail':'ends, through bars A and M','bowl rail':'ends, through bars M and B','cutlery floor':'down into bars A and M','cutlery top':'ends, through top bars A and M','plate comb':'ends, through top bars A and M','top bar A':'leg A1 *','top bar M':'post M *','post M':'bar M *','leg A':'bar A *','leg B':'bar B *','handle A':'legs A *','handle B':'legs B *','bowl comb':'its edge, through cup posts M1 and B1','cup post M':'its edge, through bar M','cup post B':'its edge, through bar B','cup bar':'down into its two cup posts','cup rail':'up, through the cup bars'}
+    to={'bar A':'the frame','bar M':'the frame','bar B':'the frame','plate rail':'ends, through bars A and M','bowl rail':'ends, through bars M and B','cutlery floor':'down into bars A and M','cutlery top':'down into top bars A and M','plate comb':'down into top bars A and M','top bar A':'leg A1 *','top bar M':'post M *','post M':'bar M *','leg A':'bar A *','leg B':'bar B *','handle A':'legs A *','handle B':'legs B *','bowl comb':'its edge, through cup posts M1 and B1','cup post M':'its edge, through bar M','cup post B':'its edge, through bar B','cup bar':'down into its two cup posts','cup rail':'up, through the cup bars'}
     f=lambda v:f'{v:g}'; nm=lambda n:{'cutlery top 1':'Spoon strip'}.get(n,n[0].upper()+n[1:])
     return [(nm(n),f'{f(a)} to {f(b)}',f'{f(c)} to {f(d)}',f'{f(e)} to {f(g)}',next(v for k,v in to.items() if n.startswith(k))) for n,a,b,c,d,e,g in J.RAILS]
 def feet():

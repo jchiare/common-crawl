@@ -85,7 +85,7 @@ struct Cycle {
     o.fan   = state == DRY;
     t = now - since;
     if (state == DONE)  o.beep = t < 1000;                                   // one long beep
-    if (state == FAULT) o.beep = t < 60000 && (t % 4000) < fault * 500UL && (t % 500) < 200;
+    if (state == FAULT) o.beep = (t % 4000) < fault * 500UL && (t % 500) < 200;   // until someone comes
     o.led = state == IDLE ? false : state == DONE ? true
           : state == FAULT ? (t % 300) < 150 : (t % 2000) < 1000;            // slow blink = running
     return o;

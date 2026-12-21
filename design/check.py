@@ -20,6 +20,12 @@ for s,P in S.items():
 for s,t in itertools.combinations(S,2):
     P,Q=S[s][::2],S[t][::2]; d=np.sqrt(((P[:,None]-Q[None])**2).sum(-1)).min()
     if d<3.5: bad.append((s,t,'gap %.1f'%d))
+# lower the rack straight down, 0 to 8 mm toward the plate end, as a hurried person would
+fixed={n:a for n,a in box.items() if n not in {q[0] for q in J.RAILS}}
+for dx in range(-8,1):
+    for n,x0,x1,y0,y1,z0,z1 in J.RAILS:
+        for m,b in fixed.items():
+            if {n,m}!={'bar M','hose'} and min(x1+dx,b[1])-max(x0+dx,b[0])>.3 and min(y1,b[3])-max(y0,b[2])>.3 and z0<b[5]-.3: bad.append((n,m,f'hit while lowering, {dx} mm along'))
 if __name__=='__main__':
     for b in bad: print('TOUCH',*b)
     print(len(bad),'contacts (dishes resting in their notches are expected)')

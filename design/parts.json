@@ -12,17 +12,17 @@
 ["Water", "1/2 in vinyl tube, 10 ft", 1, 6.87, "search", "https://www.homedepot.com/p/Everbilt-1-2-in-I-D-x-5-8-in-O-D-x-10-ft-Clear-Vinyl-Tubing-T10006010/304185142", "Rated to 65 C. Buy after the small pumps arrive"],
 ["Water", "Stainless splatter screen (cut into the pump filter)", 1, 8.99, "search", "https://www.walmart.com/c/kp/spatter", "Category page: pick any all-stainless one"],
 ["Rack", "HDPE cutting board, 24 x 18 x 1/2 in, white (one per rack)", 2, 14.99, "page", "https://www.webstaurantstore.com/choice-24-x-18-x-1-2-white-polyethylene-cutting-board/40724185WH.html", "Shipping not included. Try a local restaurant store"],
-["Rack", "Stainless flat-head screws, #8: about 80 x 1 in, 40 x 3/4 in, 8 x 1-1/4 in", 1, 22.0, "guess", "https://www.zoro.com/zoro-select-wood-screw-8-1-14-in-plain-18-8-stainless-steel-round-head-phillips-drive-100-pk-u518660160125/i/G2814071/", "For two racks. The link is only a price guide; buy flat heads"],
+["Rack", "Stainless flat-head screws, #8: about 90 x 1 in and 50 x 3/4 in", 1, 22.0, "guess", "https://www.zoro.com/zoro-select-wood-screw-8-1-14-in-plain-18-8-stainless-steel-round-head-phillips-drive-100-pk-u518660160125/i/G2814071/", "For two racks. The link is only a price guide; buy flat heads"],
 ["Electric", "12 V 5 A power supply, UL (Adafruit 352)", 1, 24.95, "page", "https://www.adafruit.com/product/352", "The only thing that touches mains"],
 ["Electric", "Barrel jack to screw terminals", 1, 3.75, "page", "https://www.sparkfun.com/dc-barrel-jack-adapter-female.html", "Must be rated 5 A or more"],
 ["Electric", "Arduino Nano clone, pins fitted, with screw-terminal shield", 1, 12.0, "guess", "https://www.amazon.com/clp/B0DZBSPF1L", ""],
 ["Electric", "12 V to 5 V USB converter, wire in, USB plug out, 2 A or more", 1, 8.0, "guess", "", "Sold for dash cams. Must match the Nano's USB socket"],
-["Electric", "4-relay board, 5 V, with optocouplers", 1, 6.21, "search", "https://www.amazon.com/clp/B07QH9JX7Y", ""],
+["Electric", "4-relay board, 5 V, with optocouplers", 1, 6.21, "search", "https://www.amazon.com/clp/B07QH9JX7Y", "Low-level trigger, or H/L jumpers set to L"],
 ["Electric", "12 V 40 A car relay with wired socket", 1, 8.92, "search", "https://www.ebay.com/itm/204539007066", "The lid cut-off. 4-pin is best. If it has a fifth wire (87a), tape it off"],
 ["Electric", "Magnetic door switch (reed), closes near magnet", 1, 4.5, "page", "https://www.sparkfun.com/magnetic-door-switch-set.html", ""],
 ["Electric", "Float switch, vertical", 1, 7.74, "search", "https://www.ebay.com/itm/393313368745", "Check: 60 C, polypropylene, about 50 mm long, contacts CLOSE when the float rises"],
 ["Electric", "2 x 120 mm 12 V fans, IP67 (sold as a pair)", 1, 17.99, "search", "https://business.walmart.com/ip/12V-DC-IP67-Waterproof-Fan-120mmx25mm-4-72inch-2-Pack-High-Speed-12-Volt-Dual-Ball-Bearing-2-Wire-3Pin-Exhaust-Cooling-Fan-3000RPM/7606568366", "88 CFM each, plus finger guards if not included"],
 ["Electric", "18 AWG red/black wire, 25 ft", 1, 9.98, "search", "https://www.parts-express.com/Consolidated-25-ft.-18-AWG-Power-Speaker-Wire-Red-Black-101-781", ""],
 ["Electric", "Fuse holder + 5 A fuse, button, 5 V buzzer, 12-way terminal strip, 1N4007 diodes", 1, 15.0, "guess", "https://www.taydaelectronics.com/12-way-10a-380v-barrier-screw-terminal-block-wire-connector-strip.html", "Fuse holder from a car-parts store"],
-["Electric", "Lidded food box for the electronics, M4 bolts for the fans, cable ties", 1, 9.0, "guess", "", ""]
+["Electric", "Clear lidded food box for the electronics, M4 bolts for the fans, cable ties", 1, 9.0, "guess", "", "Clear, so you can see the Nano's light"]
 ]

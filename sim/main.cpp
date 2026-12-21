@@ -34,6 +34,7 @@ int main(int c, char** v) {
       check("all water ends in the sink", p.tray == 0 && p.tub < .4 && p.sink > 10.5); check("everything off when done", off(p)); }
     { Plant p; p.wash_L = 0; p.load(); press(p); run(p, 2); check("no wash water: refuses to start", p.cycle.fault == NO_WASH_WATER && off(p)); }
     { Plant p; p.jug_L = 0; p.load(); press(p); run(p, 600); check("rinse jug forgotten: stops, says so", p.cycle.fault == NO_RINSE_WATER && off(p));
+      int beeps = 0; run(p, 3600, [&] { beeps = p.out.beep ? 0 : beeps + 1; }); check("  still beeping an hour later (dishes are soapy)", beeps < 250);
       press(p, 3.5); run(p, 300); check("  held again with the jug still empty: refuses again", p.cycle.fault == NO_RINSE_WATER && off(p));
       p.jug = 3.8; press(p, 3.5); run(p, 900); check("  jug filled, button held: rinses and finishes with the soap gone", p.cycle.state == DONE && p.det < .1); }
     { Plant p; p.drain_blocked = true; p.load(); press(p); run(p, 600); check("drain blocked: stops, rinse water stays in the jug", p.cycle.fault == DRAIN_BLOCKED && off(p) && p.jug > 3.7);
