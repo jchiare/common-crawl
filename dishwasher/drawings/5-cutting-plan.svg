@@ -1,29 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 918" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Cutting plan for one 24 x 18 in board"><title>Cutting plan for one 24 x 18 in board</title><rect width="100%" height="100%" fill="#fff"/><rect x="34.0" y="73.1" width="1037.00" height="776.90" rx="0.0" fill="#faf8f1" stroke="#1c2733" stroke-width="1.5"/>
-<rect x="34.0" y="73.1" width="909.50" height="215.90" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="488.75" y="186.15" font-size="13" fill="#1c2733" text-anchor="middle">A  535 x 127</text>
-<rect x="34.0" y="294.1" width="909.50" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="488.75" y="341.7" font-size="13" fill="#1c2733" text-anchor="middle">B  535 x 50</text>
-<rect x="34.0" y="384.2" width="605.20" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="336.6" y="431.8" font-size="13" fill="#1c2733" text-anchor="middle">C  356 x 50</text>
-<rect x="644.3" y="384.2" width="408.00" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="848.3" y="431.8" font-size="13" fill="#1c2733" text-anchor="middle">spare</text>
-<rect x="34.0" y="474.3" width="605.20" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="336.6" y="521.9" font-size="13" fill="#1c2733" text-anchor="middle">D  356 x 50</text>
-<rect x="644.3" y="474.3" width="408.00" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="848.3" y="521.9" font-size="13" fill="#1c2733" text-anchor="middle">spare</text>
-<rect x="34.0" y="564.4" width="326.40" height="34.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="197.2" y="586.5" font-size="13" fill="#1c2733" text-anchor="middle">tie 1  192 x 20</text>
-<rect x="365.5" y="564.4" width="510.00" height="34.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="620.5" y="586.5" font-size="13" fill="#1c2733" text-anchor="middle">spare</text>
-<rect x="34.0" y="603.5" width="578.00" height="34.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="323.0" y="625.6" font-size="13" fill="#1c2733" text-anchor="middle">tie 2  340 x 20</text>
-<rect x="34.0" y="642.6" width="578.00" height="34.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="323.0" y="664.7" font-size="13" fill="#1c2733" text-anchor="middle">tie 3  340 x 20</text>
-<rect x="34.0" y="681.7" width="450.50" height="74.80" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="259.25" y="724.2" font-size="13" fill="#1c2733" text-anchor="middle">floor strip  265 x 44</text>
-<rect x="489.6" y="681.7" width="450.50" height="74.80" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
-<text x="714.85" y="724.2" font-size="13" fill="#1c2733" text-anchor="middle">floor strip  265 x 44</text>
-<text x="552.5" y="805.8" font-size="13" fill="#1c2733" text-anchor="middle">spare: pump bracket, pads, switch fingers</text>
+<rect x="34.0" y="634.1" width="909.50" height="215.90" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="488.75" y="747.15" font-size="13" fill="#1c2733" text-anchor="middle">A  535 x 127</text>
+<rect x="34.0" y="549.1" width="909.50" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="488.75" y="596.7" font-size="13" fill="#1c2733" text-anchor="middle">B  535 x 50</text>
+<rect x="34.0" y="459.0" width="605.20" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="336.6" y="506.6" font-size="13" fill="#1c2733" text-anchor="middle">C  356 x 50</text>
+<rect x="34.0" y="368.9" width="605.20" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="336.6" y="416.5" font-size="13" fill="#1c2733" text-anchor="middle">D  356 x 50</text>
+<rect x="644.3" y="459.0" width="425.00" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="856.8" y="506.6" font-size="13" fill="#1c2733" text-anchor="middle">floor strip  250 x 50</text>
+<rect x="644.3" y="368.9" width="425.00" height="85.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="856.8" y="416.5" font-size="13" fill="#1c2733" text-anchor="middle">spare  250 x 50</text>
+<rect x="34.0" y="329.8" width="433.50" height="34.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="250.75" y="351.9" font-size="13" fill="#1c2733" text-anchor="middle">tie  255 x 20</text>
+<rect x="472.6" y="329.8" width="433.50" height="34.00" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="689.35" y="351.9" font-size="13" fill="#1c2733" text-anchor="middle">tie  255 x 20</text>
+<rect x="34.0" y="280.5" width="340.00" height="44.20" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="204.0" y="307.7" font-size="13" fill="#1c2733" text-anchor="middle">rail  200 x 26</text>
+<rect x="379.1" y="280.5" width="340.00" height="44.20" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="549.1" y="307.7" font-size="13" fill="#1c2733" text-anchor="middle">rail  200 x 26</text>
+<rect x="34.0" y="255.0" width="605.20" height="20.40" rx="0.0" fill="#e9e4d6" stroke="#1c2733" stroke-width="1.5"/>
+<text x="336.6" y="270.3" font-size="10" fill="#1c2733" text-anchor="middle">cutlery floor  356 x 12</text>
+<text x="552.5" y="170.0" font-size="13" fill="#1c2733" text-anchor="middle">spare: switch blocks, switch fingers, spacers</text>
+<text x="552.5" y="204.0" font-size="13" fill="#1c2733" text-anchor="middle">Floor strips: one from each board. Rails: both from the first board.</text>
 <line x1="30.6" y1="51.0" x2="37.4" y2="44.2" stroke="#b3401f" stroke-width="1.2"/>
 <line x1="1067.6" y1="51.0" x2="1074.4" y2="44.2" stroke="#b3401f" stroke-width="1.2"/>
 <line x1="34.0" y1="47.6" x2="1071.0" y2="47.6" stroke="#b3401f" stroke-width="0.9"/>
@@ -32,4 +31,4 @@
 <line x1="1088.0" y1="76.5" x2="1094.8" y2="69.7" stroke="#b3401f" stroke-width="1.2"/>
 <line x1="1091.4" y1="850.0" x2="1091.4" y2="73.1" stroke="#b3401f" stroke-width="0.9"/>
 <text x="1088.0" y="461.55" font-size="12.5" fill="#b3401f" text-anchor="middle" transform="rotate(-90 1088.0 461.55)">457 (18 in)</text>
-<text x="552.5" y="897.6" font-size="14" fill="#1c2733" text-anchor="middle" font-weight="600">CUTTING PLAN, one HDPE cutting board per rack. 3 mm allowed per saw cut.</text></svg>
+<text x="552.5" y="897.6" font-size="14" fill="#1c2733" text-anchor="middle" font-weight="600">CUTTING PLAN, one HDPE cutting board per rack. 3 mm allowed per saw cut, except between A and B.</text></svg>

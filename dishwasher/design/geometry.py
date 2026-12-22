@@ -9,7 +9,7 @@ import numpy as np
 
 P = dict(
     # bought parts (measure yours, then correct these)
-    tub_L=556, tub_W=410, tub_H=308, tub_y0=-7, tilt=5.1, tilt_y=2.6, fill_L=5.0,           # Sterilite 80 qt gasket box 3938, inside at the bottom
+    tub_L=556, tub_W=410, tub_H=308, tub_y0=-16, tilt=5.1, tilt_y=2.6, fill_L=5.0,           # Sterilite 80 qt gasket box 3938, inside at the bottom
     plate_d=216, plate_h=19, glass_t=2.5,       # Corelle 8.5 in
     bowl_d=159, bowl_h=51,                      # Corelle 18 oz
     cup_open=76, cup_max=84, cup_h=96, cup_base=58,   # 10 oz steel cup (base is my guess)
@@ -19,13 +19,14 @@ P = dict(
     rack_x0=-265, rack_x1=270, board_top=90,                   # height of the board's top face above the tub floor
     gapA=-55, gapB=55,                          # plates and bowls straddle this gap between the boards
     boardA=(-182, -55), boardB=(55, 105), cutlery_bar=(108, 158),
-    plate_x0=-212, plate_pitch=31, plate_lean=8,
-    bowl_x0=-24, bowl_pitch=46, bowl_lean=20,
+    plate_x0=-212, plate_pitch=31, plate_lean=10.5, plate_rim=(-18.5, 178.2),      # where the rim's centre rests: x from the slot, height
+    bowl_x0=-24, bowl_pitch=46, bowl_lean=16, bowl_rim=(0, 140.7),
+    notch_d=10.3, plate_notch=-2, bowl_notch=18,        # 13/32 in half holes in the inner edges of boards A and B; every rim drops into a pair
     cup_x0=-224, cup_pitch=88, cup_y=-147, cup_lift=13,
     cut_x0=-68.4, cut_pitch=17.4, cut_y=133, cut_yaw=30, cut_foot=39, cut_bar_top=140,
-    pin_up=87,                                  # tall pin height above the board
+    pin_L=121,                                  # every pin is this long and shows 108 mm above the board
     # pipes (axis positions)
-    F_y=-208, R_y=185, F_y0=-199, FR_z=280, B_z=49, B_ys=(-147, -32, 32),
+    F_y=-208, R_y=176, FR_z=280, B_z=49, B_ys=(-147, -32, 32),
 )
 
 def cut_xs(p=None):
@@ -84,33 +85,12 @@ def shell(kind, i, prof, t, R, origin):
     pout = revolve(out, -1, R, origin)
     return Piece(kind, i, {'in': pin, 'out': pout})
 
-def rim_centre_z(p, d):
-    """Disc of diameter d straddling the gap between boards: height of its centre."""
-    s = (p['gapB'] - p['gapA'])/2
-    return p['board_top'] + np.sqrt((d/2)**2 - s**2)
-
-def plates(p):
-    out = []
-    y0 = (p['gapA']+p['gapB'])/2
-    zc = rim_centre_z(p, p['plate_d'])
-    for i in range(6):
-        # eating side faces -X (the pump end) and looks slightly down
-        R = rot('z', 180) @ rot('y', 90 + p['plate_lean'])
-        org = np.array([p['plate_x0'] + i*p['plate_pitch'], y0, zc])
-        out.append(shell('plate', i, plate_profile(p), p['glass_t'], R, org))
-    return out
-
-def bowls(p):
-    out = []
-    y0 = (p['gapA']+p['gapB'])/2
-    lam = p['bowl_lean']; h = p['bowl_h'] - p['glass_t']
-    rimz = p['board_top'] + (rim_centre_z(p, p['bowl_d']) - p['board_top'])*np.cos(np.radians(lam))
-    for i in range(6):
-        R = rot('z', 180) @ rot('y', 90 + lam)   # opening faces -X and down
-        rimc = np.array([p['bowl_x0'] + i*p['bowl_pitch'], y0, rimz])
-        org = rimc - R @ np.array([0, 0, h])
-        out.append(shell('bowl', i, bowl_profile(p), p['glass_t'], R, org))
-    return out
+def leaning(p, kind, prof, t):
+    """Six plates or bowls, rims in their notches, eating side facing -X (the pump end) and down."""
+    dx, z = p[kind+'_rim']; R = rot('z', 180) @ rot('y', 90 + p[kind+'_lean']); h = np.array([0, 0, prof[-1][0]])
+    return [shell(kind, i, prof, t, R, np.array([p[kind+'_x0'] + i*p[kind+'_pitch'] + dx, (p['gapA']+p['gapB'])/2, z]) - R @ h) for i in range(6)]
+def plates(p): return leaning(p, 'plate', plate_profile(p), p['glass_t'])
+def bowls(p): return leaning(p, 'bowl', bowl_profile(p), p['glass_t'])
 
 def cups(p):
     out = []

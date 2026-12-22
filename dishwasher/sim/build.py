@@ -21,7 +21,7 @@ for q in S.pcs:
     p = q.points(); scene['pieces'].append(dict(k=q.kind if q.kind in ('plate', 'bowl', 'cup') else 'cutlery', xz=hull(p[:, [0, 2]]), yz=hull(p[:, [1, 2]]), end=q.i == 0))
     for r in rng.choice(p, 4 if q.kind in ('plate', 'bowl') else 1): scene['spots'].append([round(float(a)) for a in r])
 for pipe, x, a, d, w in all_holes():
-    o, dv = S.nozzle(pipe, x, a); h = S.cast(o, dv, 4.2 if pipe[0] == 'B' else 3.7); scene['jets'].append([pipe] + [round(float(v), 1) for v in (x, o[1], o[2], h[1][1], h[1][2])])
+    o, dv = S.nozzle(pipe, x, a); h = S.cast(o, dv, 4.1 if pipe[0] == 'B' else 3.5); scene['jets'].append([pipe] + [round(float(v), 1) for v in (x, o[1], o[2], h[1][1], h[1][2])])
 rng.shuffle(scene['spots'])
 html = open(path('page.html'), encoding='utf-8').read().replace('/*SCENE*/null', json.dumps(scene, separators=(',', ':'))).replace('/*WASM*/', base64.b64encode(open(path('out', 'sim.wasm'), 'rb').read()).decode())
 out = os.path.join(ROOT, 'web', 'dishwasher.html'); open(out, 'w', encoding='utf-8').write(html)

@@ -2,7 +2,8 @@
 
 For every surface it tries every hole position on a 2 mm x 5 degree grid, blurs each
 result over 36 random drilling errors (+-2 mm, +-5 degrees), and greedily keeps the hole
-that adds the most area to the average build. Output: holes.json (pattern per slot, relative to the slot)."""
+that adds the most area to the average build. Output: holes.json (pattern per slot, relative to the slot).
+The bowl holes in the holes.json that comes with the project were tuned a little further by hand, so a new run gives slightly lower bowl numbers."""
 import json, os, sys, numpy as np
 from multiprocessing import Pool
 from geometry import P, cut_xs

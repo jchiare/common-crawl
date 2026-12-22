@@ -11,7 +11,7 @@ All sizes are in mm unless they are drill sizes. "Left" is the pump end, "front"
 | [5 Cutting plan](../drawings/5-cutting-plan.svg) | [6 Pipe frame](../drawings/6-pipe-frame.svg) |
 | [7 Lid](../drawings/7-lid.svg) | [8 Wiring](../drawings/8-wiring.svg) |
 
-[templates.pdf](../drawings/templates.pdf) has full-size paper templates. Print at 100% and check the 100 mm line with a ruler. Every hole is also listed in [rack-holes.csv](../drawings/rack-holes.csv) and [pipe-holes.csv](../drawings/pipe-holes.csv).
+**Paper templates, full size.** Have [templates-one-sheet.pdf](../drawings/templates-one-sheet.pdf) printed at a copy shop as one 24 x 36 in engineering print at 100%. Both 500 mm lines must measure 499 to 501 mm, or ask for a reprint. Or print the nine pages of [templates.pdf](../drawings/templates.pdf) at home and tape them together. After week 1 you only need [rack-holes.csv](../drawings/rack-holes.csv) and [pipe-holes.csv](../drawings/pipe-holes.csv) for checking.
 
 ![End view](../drawings/1-end-view.svg)
 
@@ -23,55 +23,98 @@ Hold a 3/4 in elbow in the tub's bottom front left corner, with its centre 49 mm
 
 ## Make the pipe frame
 
-1. Push the header together from 3/4 in pipe: tees at B1, B2, B3 and the feed, elbows at both ends. The front elbow and the B1 tee are only 52 mm apart, so saw 6 mm off each of the two facing ends first. Use a bushing where each 1/2 in pipe joins. If a bushing's lip reaches past 32 mm from the header centre, saw about 5 mm off that tee's branch, or it will cover the first hole.
-2. Cut two risers so the top pipe centres sit 231 mm above the header centre, which is 280 mm above the tub floor. The pipe itself is shorter than 231, because the elbows add length: dry-fit one and measure. The back riser (R) goes straight up. Push the top of the front one (F) 9 mm outwards in its loose joint, so F sits 208 mm in front of the rack's centre line. Without that the cups catch on its elbow.
+1. Push the header together from 3/4 in pipe: tees at B1, B2, B3 and the feed, elbows at both ends. The front elbow and the B1 tee are only 61 mm apart, so saw 4 mm off the end of the tee that faces the elbow. If they still touch before the centres are 61 mm apart, saw a little more. Use a bushing where each 1/2 in pipe joins. If a bushing's lip reaches past 32 mm from the header centre, saw about 5 mm off that tee's branch, or it will cover the first hole.
+2. Cut two risers so the top pipe centres sit 231 mm above the header centre, which is 280 mm above the tub floor. The pipe itself is shorter than 231, because the elbows add length: dry-fit one and measure. Both go straight up. F ends 208 mm in front of the rack's centre line and R 176 mm behind it.
 3. Push the five 1/2 in pipes in. Cut the **far end** of each at 530 mm from the header centre.
-4. Take them out. Tape the paper template round each pipe, **print side out**, with the bold line on the far end. The top edge of the paper goes on the side facing the back of the tub, and the paper wraps over the top towards the front.
+4. Take them out. Tape the paper template round each pipe, **print side out**, with the bold line on the far end. The long edge with the printed words runs along the **underside** of the pipe. The paper goes up the back side first, over the top, and down the front. The lines marked BACK, TOP and FRONT must end up on those sides.
 5. Drill **one hole** on pipe F, put it back, and look: it must point across the tub towards the back, over the dishes. If it points at the front wall, the paper is on backwards. Then drill the rest. Each hole goes through one wall only, straight towards the middle of the pipe.
-6. Check the angles with the template marks. Lock each joint with one short stainless screw. Do not glue anything.
+6. Check the angles with the template marks. One short stainless screw per joint. Where a spray pipe goes in, one screw through fitting, bushing and pipe does both joints. Do not glue anything.
 7. Clamp the 1-1/8 in hose from the wash pump over the feed tee's branch. It will be slightly loose, so wrap the tee with silicone tape first. **Take the rubber one-way valve out of the pump's outlet**, so dirty water can drain back out of the pipes. Keep the valve away from children.
-8. Make the stand: two floor strips, 265 x 44, with 1 in holes 60 and 240 mm from the front end, each on small 12.7 mm pads so water can flow under. Under each floor pipe, screw on a 12.7 mm scrap plus 3 mm of silicone mat, and cable-tie the pipe down. The rack's legs drop into the holes, so rack and jets always line up.
+8. Make the stand from two floor strips, 250 x 50, and two rails, 200 x 26. In each strip drill two 1 in leg holes, 50 and 230 mm from the front end and 17 mm from one long edge. Stand a rail on edge along the other long edge, sticking out 8 mm at the front. Fix it with three **round-head** stainless screws from below, and put a fourth screw between the leg holes. The screw heads are the feet: they keep the strip 2 to 3 mm off the tub floor so it rinses clean, so file them smooth. Place the strips with both rails towards the middle of the tub. Lay B1, B2 and B3 across the rails and cable-tie each one through a 1/4 in hole in the rail. No cable tie may cover a jet hole. The rack's legs drop into the holes, so rack and jets always line up.
 9. Hang the free ends of F and R from small holes just under the tub rim with cable ties. **Never drill the tub lower than 240 mm from the floor.** The deepest the water can ever be is 78 mm.
 
-## Make a rack (twice)
+## Make both racks
 
-1. Cut the board using drawing 5.
-2. Drill the holes with a guide block, using the templates.
-3. Cut the TIG rod: 24 pins of 100 mm, 12 of 60 mm (behind the bowls), 12 of 40 mm (behind the plates), 12 of 27 mm (bowl toes), 18 of 121 mm. **File every end round.** Tap them in flush with the bottom of the board. If they are loose, drill the rest with the 7/64 in bit.
-4. Bolt tie 1 on **top** of boards A and B, and ties 2 and 3 **under** them. Bolt bar C, the tie and foot D together with the 5 in bolts and plain nuts, using pieces of 3/4 in pipe as spacers: 50 mm above the tie, 20 mm below. The 20 matters: it sets the height at which the jets hit the cutlery.
-5. Bolt a 3/4 in cap under each leg position and push in a 73 mm leg.
-6. Tie a rope loop at each end for lifting.
+**Drill first, saw last.** Both cutting boards are drilled together, so you mark and drill everything once. Do not start until the scrap test in week 2 passes.
+
+1. **Stack.** Lay one board on the other. Tape the paper template on top. Mark the pump end and the front edge on both boards.
+2. **Lock.** Drill the 1/4 in tie-bolt holes through both boards and bolt the stack together with the 1-1/2 in bolts.
+3. **Drill** everything else through both ([drawing 4](../drawings/4-rack-boards.svg)). For the 1/8 in pin holes: go through the top board with the guide block, take the guide off, then carry on through the lower board. Pull the bit out twice to clear the chips. The twelve 13/32 in holes sit exactly on the saw line. For the cup holes, drill only the pilot hole through both.
+4. **Cutlery slots.** Drill both strips, C and D. Each slot is three 5/16 in holes in a row, straight through. That makes the bars for both racks. Trim the points between the holes with a knife until a fork slides through.
+5. **Saw** ([drawing 5](../drawings/5-cutting-plan.svg)). Saw A from B through the middle of the 13/32 in holes: each hole becomes a **notch** in both boards. Only take the burr off the notches; do not round them away. Hole-saw the cup holes one board at a time.
+6. **Pins.** Per rack, cut 44 pins of 121 mm from the TIG rod, seven from each rod. They are all the same. **File every end round.** Tap them in flush with the bottom of the board.
+7. **Assemble.** Bolt the two ties **under** boards A and B, one bolt in each board. At each cutlery end, put a 5 in bolt through, from the top: bar C, a 50 mm piece of 3/4 in pipe, the tie, an offcut of board with the same two holes, bar D, a plain nut. The offcut sets the height at which the jets hit the cutlery.
+8. **Cutlery floor.** Screw the 12 mm strip along the middle of the underside of bar D with three 3/4 in screws, between slots. The cutlery stands on it, and water drains out at both ends of each slot. No knife tip can slip past it.
+9. **Legs.** Bolt a 3/4 in cap under each leg position and push in a 73 mm leg.
+10. **Ropes.** At the pump end, one loop goes through **both** 1/4 in holes, one in A and one in B. At the other end, one loop goes from the hole in A round the two long bolts. Make the loops at least 250 mm high. Always lift by both, never by one board.
+
+**Only one rack?** Drill one board. Saw off bars C and D before you drill their slots, clamp them together, and drill both at once.
 
 ## Put it together
 
-1. **Base.** Seal the plywood. Screw blocks to it from below: right end 50 mm higher than the left, front 20 mm higher than the back, with extra blocks under the middle where the rack legs stand. Screw a small stop block against the tub's low left end and low back side. Water must run to the back left corner. Put it in the leak tray with the tub about 15 mm forward of centre.
+1. **Base.** Cut four feet from the 2x4: **20 mm** (back left, the pump corner), **38 mm** (front left), **68 mm** (back right) and **86 mm** (front right). Screw them under the plywood with their centres 540 x 390 mm apart, two pre-drilled screws each, from the top, heads sunk flush. Use 1 in screws and check that no tip shows underneath. Paint everything and put a scrap of silicone mat under each foot. Set the tub flat on the plywood, and screw stop blocks against its low left end and low back side. Water must run to the back left corner. Stand it in the leak tray, tub about 15 mm forward of centre.
 2. **Pumps.** In the back left corner: drain pump lowest, then the wash pump. Fold the mesh into a fence round both.
 3. **Float and probe.** Hang them from pipe R on a strip of spare board (13/32 in hole for the float). Set the float so it drops when about 1.5 L is left (35 mm deep in the corner).
 4. **Holes for hoses.** In the back wall, about 250 mm above the floor, above the pumps and left of the cutlery, drill three 5/8 in holes: two for the hoses and one for the cables. Pass the bare cable ends through, then wrap the bundle in silicone tape until it plugs the hole. Let the cables hang in a loop over the leak tray before they go to the box. That is below pipe R and leaves 40 mm of plastic above them. Nothing may cross the rim, or the lid will not sit flat.
 5. **Drain hose.** From the drain pump, up, out through its hole, down to the sink. Make a 3 mm hole in the part **inside the tub**, just before it leaves, **facing down into the tub**. Clip the far end so it cannot fall out of the sink or sit in water.
 6. **Rinse jug.** Beside the tub, lid on, small pump inside. Its hose goes through the second hole and ends above the water. Same 3 mm hole, inside the tub, facing down.
-7. **Lid.** Bolt the two bin lids on top of the tub lid. **Then** cut the two 100 x 120 openings with a knife, through both layers. In the bottoms of the two bins (their tops, once upside down) cut a 110 mm round hole for the fan and a 100 x 100 opening for the air to leave ([drawing 7](../drawings/7-lid.svg)). Hang a strip of baking mat 110 mm deep under the lid, 45 mm left of centre, so the air must go down through the dishes. The bins latch on upside down. The fan sits on the front end of the left one, blowing in, with the finger guard on top.
+7. **Lid.** Bolt the two bin lids on top of the tub lid. **Then** cut the two 100 x 120 openings with a knife, through both layers. In the bottoms of the two bins (their tops, once upside down) cut a 110 mm round hole for the fan and a 100 x 100 opening for the air to leave ([drawing 7](../drawings/7-lid.svg)). Hang a strip of baking mat 110 mm deep under the lid, 45 mm left of centre, so the air must go down through the dishes. The bins latch on upside down. The fan sits on the front end of the left one, blowing in, with the finger guard on top. Its lead is only 40 cm: cut the plug off, fold the bare ends double, and join + and - to 16 gauge wire in two 3-way connectors tied to the top of the lid, away from the air opening. Leave enough slack to lay the lid beside the tub.
 8. **Lid switches.** One at each end, on spare board blocks bolted just under the rim. A plastic finger on the lid presses each lever.
-9. **Electronics box.** The third bin goes outside the leak tray, at the end away from the sink, raised above tray level. Button in its face (5/8 in hole). Bring every wire in through the underside after a drip loop, and hold it with a cable tie. The power brick stays outside the box, off the floor of the counter.
+9. **Electronics box.** The third bin goes outside the leak tray **at the pump end**, raised above tray level. Turn the machine so the pump end is the end away from the sink. Try the probe's 90 cm lead with its drip loop before you fix the box; it is the one lead that must reach without a joint. Do not stand the jug between the tub and the box. Button in its face (5/8 in hole). Bring every wire in through the underside after a drip loop, and hold it with a cable tie. The power brick stays outside the box, off the floor of the counter.
 
 ## Wiring
 
-Use [drawing 8](../drawings/8-wiring.svg). There is no soldering. Every +12 V, ground and motor wire is the 16 gauge wire. Thin jumper wires are only for the Uno's signal pins.
+Use [drawing 8](../drawings/8-wiring.svg). There is no soldering. Every +12 V, ground and motor wire is the 16 gauge wire, **with red tape on both ends of every + wire**. Strip 11 mm, close the lever, tug every wire. Label the connectors with tape.
 
-| From | To |
+**The brick's cable has four wires inside: two + and two -.** Cut off the plug and hold the ends apart. Plug it in, find the pairs with the multimeter, and unplug it again.
+
+**In the box: 5-way lever connectors**
+
+| Connector | Put these in |
 |---|---|
-| Brick + | Fuse, then the +12 V side of the screw strip |
-| +12 V | Uno VIN, relay board DC+, master relay 30, lid switch 1 |
-| Lid switch 1, then lid switch 2 | Master relay 86, and the sensor's + screw terminal |
-| Master relay 87 | Motor power: COM on all four relays |
-| Relay NO 1, 2, 3, 4 | Wash pump, drain pump, rinse pump, fan (+ wires) |
-| Brick - | Ground side of the strip: Uno GND, relay board DC-, master relay 85, sensor -, probe -, all motor - wires |
-| Uno 5V | Probe + only |
-| Uno D2, D3, D4 | Button, float, probe data (other side of button and float to a GND screw on the shield) |
-| Uno D5, D6, D7, D8 | Relay IN1, IN2, IN3, IN4 |
-| Uno D9, D10, A0 | Button light +, buzzer +, sensor S (light - and buzzer - to a GND screw on the shield) |
+| F | both brick + wires, fuse holder in |
+| A: +12 V | fuse holder out, Uno VIN, relay board DC+, master relay 30, lid switch 1 |
+| B: motor power | master relay 87, COM of all four relays |
+| C: ground | both brick - wires, Uno GND, relay board DC-, link to D |
+| D: ground | link to C, black wire to T at the tub, master relay 85, fan -, plain end of the relay diode |
+| E: lid | lid switch 2, master relay 86, voltage sensor input +, striped end of the relay diode |
 
-**Check two things.** Leave all four yellow jumpers on the relay board on **H**. The board's PWR light is always on. With the Uno running and nothing pressed, **LED1 to LED4 must all be off**; if one is lit, stop and find out why before you connect a motor. Put a diode across each motor and the master relay coil, stripe to +.
+A wire goes from lid switch 1 to lid switch 2. A, B, C and D are exactly full, so an empty hole means a missed wire.
+
+**At the tub, tied to the outside just above the cable hole, over the leak tray**
+
+| Connector | Put these in |
+|---|---|
+| T (5-way) | black wires of the wash, drain and rinse pumps, black wire to D, plain end of the pump diode |
+| Three 3-ways | wash pump + with relay NO1 and the striped end of the pump diode; drain pump + with NO2; rinse pump + with NO3 |
+| Two 3-ways | the two float wires, made longer |
+
+The Rule pump's + wire may be brown. Fan + goes to NO4. Wrap these joints in silicone tape only after week 5 has passed. **A diode the wrong way round is a short circuit: the stripe goes to +.** The small pumps and the fan are brushless and need none.
+
+**On the Uno's screw shield.** Every small part has its own GND screw.
+
+| Screw | Part |
+|---|---|
+| D2, D3 | Button, float (other wire of each to GND) |
+| D4, 5V, GND | Probe adapter: yellow wire in A, red in B, black in C, its small jumper on **PULL UP** |
+| D5, D6, D7, D8 | Relay IN1, IN2, IN3, IN4 |
+| D9, D10 | Button light +, buzzer + (other wire of each to GND) |
+| A0, GND | Voltage sensor: cut the plug off its cable, blue to A0, black to GND, red not used. Leave its input GND screw empty |
+
+Leave all four yellow jumpers on the relay board on **H**. Its PWR light is always on.
+
+### Test it in four stages
+
+Do this on the table, with no water. From stage 2 on, plug the brick in before the USB cable, and pull the USB cable out first.
+
+| Stage | Add | Do | Must see |
+|---|---|---|---|
+| 1 | USB only: Uno, shield, button, float, buzzer, probe, voltage sensor with nothing in its input | Load the code, open the Serial Monitor at 9600. Hold the button. Lift the float. Warm the probe | The light flickers. `float_up` goes to 1. The temperature rises. `lid_closed` stays 0 |
+| 2 | Unplug. Fuse, connectors, lid switches, master relay, sensor input. Check + and - at the Uno with the multimeter | Press both lid switches, then let go of one | The relay clicks and `lid_closed` reads 1. Letting go of **either** one turns both off |
+| 3 | Unplug. Relay board, no motors | Probe in a mug of 45 to 55 °C water. Hold both lid switches down with a clamp, lift the float, tap START. Then move the float by hand: down when LED2 lights, up while LED3 is lit, down when LED2 lights again | LED1 to LED4 are all off before START. Then they light in the order 1, 2, 3, 1, 2, 4, one at a time. Hold START for 3 seconds to stop |
+| 4 | Unplug. **Take the clamp off the lid switches.** Motors, one at a time | Lid switches pressed by hand | Each motor runs only with its own LED, and stops when either switch is let go |
+
+If an LED is lit when nothing is running, stop and find out why before you connect a motor.
 
 **Load the code:** install the Arduino IDE, add the libraries OneWire and DallasTemperature, open `firmware/dishwasher/dishwasher.ino`, choose Arduino Uno and press Upload.
 
@@ -115,7 +158,7 @@ Whenever the tub has been emptied early, the powder went with it. Start again fr
 
 ## Using it
 
-1. Scrape the plates. Load the dirty rack. An adult puts the knives in, **blade down**. Carry the rack level and lower it in. Check that every plate and bowl still **leans towards the pump end**; push back any that flopped over.
+1. Scrape the plates. Load the dirty rack. An adult puts the knives in, **blade down**. Carry the rack level and lower it in. **Check that every rim has dropped into its notch and every plate and bowl leans towards the pump end.** One that stands nearly upright or leans back is not in its notch and will not get washed.
 2. Run the tap until it is fully hot. Fill the jug with 5 L **first**.
 3. Fill the tub **last**, up to your 5 L mark (you make it in week 4) with any big pot, add 1 teaspoon of dishwasher powder, put the lid on and press START straight away. The water cools quickly on the cold rack.
 4. When the light goes long on, long off, lift the rack out. It is now the clean rack. You can take it out early, but cups will still be wet inside.
@@ -129,15 +172,17 @@ Each week has one test. Do not go on until it passes.
 
 | Week | Build | Pass if |
 |---|---|---|
-| **1** | **Riskiest question: do low-pressure jets clean a plate, and does the pump start on this brick?** Prop the tub on books as in the finished machine: the end away from the pump 50 mm higher, the front 20 mm higher, the pump in the low back corner. Pour in 5 L. Put pipes B2 and B3 in two tees at their real spacing (64 mm). Drill only the four holes for plate 1 (`pipe-holes.csv`). Leave a third tee arm open into the tub, and part-block it until a jet pointed straight up rises about 0.8 m: that matches the real pressure. Stand a plate over a 110 mm gap between two boards, 90 mm above the floor, leaning 8°. Smear it with egg, ketchup and butter and spray for 4 minutes at 40 °C with the tub's lid laid on top. Pull the plug before you lift the lid | Pump starts 20 times out of 20, and the eating side is clean to a dry finger. Expect the odd missed patch: these jets cover about 75 to 80% directly. If food stays where a jet does hit, stop and fix that before buying anything else. If the pump fails to start even once, swap the brick for the 15 A one in the parts list, keep the 7.5 A fuse, and repeat the 20 starts |
-| 2 | Measure the real dishes and tub, update `geometry.py`, print templates. Test five pins in scrap board, then slots for one plate and one bowl. Dry one wet plate and one wet cup with the fan, and note the minutes until a tissue stays dry inside the cup | Pins hold with a firm pull. The plate and bowl stay leaning when you tilt and shake the board, the bowl by at least 17°. You know how long a real cup takes to dry |
-| 3 | Rack 1 | All 36 pieces sit still when you shake it, and lift out freely |
+| **1** | **Riskiest question: do low-pressure jets clean a plate, and does the pump start on this brick?** Make the plywood base with its four feet and set the tub on it, with the pump in the low back corner. Pour in 5 L. Put pipes B2 and B3 in two tees at their real spacing (64 mm). Drill only the four holes for plate 1 (`pipe-holes.csv`). Leave a third tee arm open into the tub, and part-block it until a jet pointed straight up rises about 0.8 m: that matches the real pressure. Stand a plate over a 110 mm gap between two boards, 90 mm above the floor, leaning 10°. Smear it with egg, ketchup and butter and spray for 4 minutes at 40 °C with the tub's lid laid on top. Pull the plug before you lift the lid | Pump starts 20 times out of 20, and the eating side is clean to a dry finger. Expect the odd missed patch: these jets cover about 75 to 80% directly. If food stays where a jet does hit, stop and fix that before buying anything else. If the pump fails to start even once, swap the brick for the 15 A one in the parts list, keep the 7.5 A fuse, and repeat the 20 starts |
+| 2 | Measure the real dishes and tub, update `geometry.py`, run `choose.py` and `draw.py`, print the templates. **Then test on scrap, in a two-layer stack:** five pins through both layers, one plate notch and **two** bowl notches 46 mm apart with their pins, and one cutlery slot. Dry one wet plate and one wet cup with the fan, and note the minutes until a tissue stays dry inside the cup | Pins hold with a firm pull in both layers; if not, use the 7/64 in bit. The plate leans forward by itself on a level table and the bowls lean at least 13°. None leaves its notch when you shake the board and tip it 30°. A real fork, knife and spoon slide in and out. You know how long a cup takes to dry |
+| 3 | Drill both boards, saw them, assemble rack 1 | All 36 pieces sit in their places. Lift the loaded rack by both ropes: nothing slips, and the gap at the pump end stays 107 to 113 mm. If it does not, bolt a spare strip across the pump end, on top of the boards |
 | 4 | Pipe frame, tub with its wall holes, tray and blocks. Keep the tub's own lid on, still uncut, and look through the sides. Time each small pump with its real hose: it must move 5 L in under 50 seconds. Measure 5 L into the tub with the rack in and **mark the water line** on the clear wall at the pump corner. Run the pump from the brick with that water and all dishes loaded, for 10 minutes. Then pour 5 L of hot tap water over the cold rack and read the thermometer. Last, an adult runs the pump for 10 minutes with the hottest water you will ever use. **There is no lid switch yet, so pull the plug before lifting the lid** | No drop in the tray, every jet hits its dish (look at cutlery and cup rims first), the pump does not gulp air, and the jets never stop in the hot run. The pipes drain empty when the pump stops. If it gulps, use 6 L. If the hot water reads below 43 °C, lower `min_start_c` or add kettle water |
-| 5 | Cut the lid and fit the bins, fan and lid switches. Electronics on the table, motors not connected. Then connect them one by one | LED1 to LED4 are off when idle. Opening either lid switch stops everything. All 5 fault codes appear when you cause them |
+| 5 | Cut the lid and fit the bins, fan and lid switches. Wire the box and go through the [four test stages](#test-it-in-four-stages) | All four stages pass, and all 5 fault codes appear when you cause them |
 | 6 | Everything together. Cold cycles, then hot with detergent. Pull the plug mid-cycle. Watch both 3 mm hose holes and look for kinks in the hoses when hot. Start the pump 20 times | Three full cycles with no water outside the tub. The button light never goes out when the pump starts |
-| 7 | Rack 2. Real dinners at your own home. Tune the wash and dry times in `cycle.h` | Five dinners in a row clean, cup rims and cutlery included, and dry |
+| 7 | Assemble rack 2. Real dinners at your own home. Tune the wash and dry times in `cycle.h` | Five dinners in a row clean, cup rims and cutlery included, and dry |
 | 8 | Beta test at your family's house | They use it for a week without calling you |
 
-**Week 1 costs about $215 plus tools and shipping (about $230 with the 6-pack of plates), and answers the question that could sink the project.** It buys the pump, brick, cord, fuse, wire, lever connectors, tub, 1/2 in and 3/4 in pipe, tees, bushings, caps, pump hose, silicone tape, a thermometer and one plate. The bowl, cup and cutlery can wait for week 2.
+**Week 1 is trip 1 of the shopping lists in [PARTS.md](PARTS.md): about $260 plus tools and shipping. It answers the question that could sink the project.** Everything it buys stays in the machine.
+
+**If a bowl hops out of its notch in week 2,** add two short pins per bowl, 27 mm long, 30 mm behind that bowl's tall pins and 9 mm in from the notched edge. There is room for them.
 
 **What to write down in the beta:** food left on which piece, which pieces are still wet at the end, time to dry, noise complaints, and every blink code.

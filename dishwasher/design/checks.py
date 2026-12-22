@@ -44,6 +44,6 @@ stored = sum(v for k, v in heat.items() if k != 'rack_tub_pipes')*(41-20); print
 print(f'  to dry the dishes alone in 7 min: {(film*lat-stored)/420:.0f} W on top of the stored heat, with every watt reaching the dishes. The simulator says far more is needed: sim/out/test_cycle dry')
 
 print('5 LEAKS AND POWER')
-print(f'  tray 1016 x 508 x 30.5 mm = {1.016*.508*30.5:.1f} L, less the 600 x 450 x 12 board: {1.016*.508*30.5-.6*.45*12:.1f} L if it is level. The most water ever in the machine is 10 L')
-t = np.radians(P['tilt']); print(f'  height: tray, board and block 40 + tub, lid and air box {492*np.sin(t)+385*np.cos(t):.0f} + front tilt {16} = {40+492*np.sin(t)+385*np.cos(t)+16:.0f} mm')
+print(f'  tray 1016 x 508 x 30.5 mm = {1.016*.508*30.5:.1f} L, and the plywood stands above that water on its feet. That is if the counter is level. The most water ever in the machine is 10 L')
+t = np.radians(P['tilt']); print(f'  height: tray, foot and board 35 + tub, lid and air box {492*np.sin(t)+385*np.cos(t):.0f} + front tilt {16} = {35+492*np.sin(t)+385*np.cos(t)+16:.0f} mm')
 print(f'  largest current at one moment: wash pump 3.7 A + electronics 0.4 A = 4.1 A of 8.5 A; fuse 7.5 A')
