@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How parts are made</title>
+<meta name="claude:search" content="Animated lessons showing how a machine screw, copper wire, plastic pipe and a plastic storage tub are made, with play, step and speed controls, things to look for at home, and links to real factory videos. Cutaway machine drawings on a deep teal stage. Similar to How It's Made.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1c22);--ink:light-dark(#10262d,#e9f1f2);--soft:light-dark(#4b626a,#a5babf);--line:light-dark(#cfdcdf,#24414a);--teal:#0d4a58;--deep:#08333e;--sun:#ffd23f;--link:light-dark(#0b6076,#7fd3e6);--pale:light-dark(#e3f0f2,#10303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tabs button,#cap b{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+.in{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--teal);color:#fff;padding-block:22px 26px}
+h1{font-size:clamp(30px,5vw,44px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:16px}
+button{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;padding:0 16px;cursor:pointer;background:var(--deep);color:#fff}
+.tabs button{flex:none;font-size:18px}
+button[aria-selected=true],#play{background:var(--sun);color:#10262d}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main button:focus-visible,main a:focus-visible{outline-color:var(--link)}
+canvas{display:block;width:100%;aspect-ratio:16/9;margin-top:10px;border-radius:8px;background:var(--deep)}
+#cap{min-height:5.4em;margin:14px 0 8px;max-width:68ch}#cap b{display:block;font-size:clamp(22px,3vw,28px);margin-bottom:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl input{flex:1 1 200px;height:44px;accent-color:var(--sun);margin:0}
+main section{padding-block:38px 8px}
+h2{font-size:clamp(26px,3.6vw,34px);margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 44px}
+.two h3,.v h3{font-size:21px;margin-bottom:6px}
+.two ul{margin:0;padding-left:1.1em}.two li{margin-bottom:8px}
+.try{background:var(--pale);margin-top:36px;padding-block:30px}
+.v{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 28px;padding-block:18px;border-top:1px solid var(--line)}
+.v p{margin:2px 0 14px;max-width:66ch}.v p:last-child{margin-bottom:0}
+.v a,.src a{color:var(--link);font-weight:600;text-underline-offset:3px}
+.v small,.src{color:var(--soft);font-size:15px}
+.src{padding-block:26px 44px}
+@media(max-width:640px){.v{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in">
+<h1 id="ttl">How a screw is made</h1>
+<div class="tabs" role="tablist" aria-label="Choose what to watch"></div>
+<canvas id="c" role="img" aria-label="Animated cutaway drawing; the text below describes each step"></canvas>
+<div id="cap"><b></b><span></span></div>
+<div class="ctl"><button id="play">Pause</button><button id="prev">Back a step</button><button id="next">Next step</button><button id="spd">Speed 1x</button><input id="bar" type="range" min="0" max="1000" value="0" aria-label="Position in the animation"></div>
+</div></header>
+<main>
+<section class="in"><div class="two" id="notes"></div></section>
+<section class="try"><div class="in"><h2>Find it at home</h2><div class="two">
+<div><h3>Screws</h3><ul><li>Measure the smooth part of a partly threaded screw, then the threaded part. If the thread is wider, it was probably rolled.</li><li>Roll a clay snake under the teeth of a comb. The comb presses grooves in and pushes ridges up, and no clay is lost. That is how thread rolling works.</li></ul></div>
+<div><h3>Plastic</h3><ul><li>Turn a storage bin over. Look underneath for a small bump, where the plastic went in. Look inside for faint rings, where pins pushed it out.</li><li>Find the triangle with a number. 5 is polypropylene. 2 and 4 are polyethylene.</li></ul></div>
+</div></div></section>
+<section class="in" id="vids"><h2>Watch the real thing</h2><div id="list"></div></section>
+<p class="in src" id="src"></p>
+</main>
+<script>{
+const $=q=>document.querySelector(q),cv=$('#c'),W=960,H=540;let g=cv.getContext('2d'),L=1;
+const C={wall:'#0d4a58',floor:'#08333e',lt:'#eef3f4',st:'#b9c6ca',md:'#84969c',dk:'#4d6067',tool:'#1c2d34',tool2:'#62767e',sun:'#ffd23f',cu:'#e39256',cuL:'#ffc79a',cuD:'#a65326',hot:'#ff7438',cool:'#f3ead6',coolD:'#cdbf9f',water:'#5fb9d4',frame:'#e4573d',frameD:'#b23c26'};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),S=(p,a,b)=>cl((p-a)/(b-a)),E=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mc=(a,b,t)=>{const x=hex(a),y=hex(b);return`rgb(${x.map((v,i)=>Math.round(mix(v,y[i],cl(t)))).join()})`};
+const R=(x,y,w,h,f,r=0)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const P=(pts,f,s,lw=2)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(f){g.closePath();g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=lw;g.stroke()}};
+const O=(x,y,r,f,s,lw=2)=>{g.beginPath();g.arc(x,y,Math.max(r,0),0,7);if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=lw;g.stroke()}};
+const cyl=(y,h,a,b,c)=>{const q=g.createLinearGradient(0,y,0,y+h);q.addColorStop(0,b);q.addColorStop(.3,a);q.addColorStop(1,c);return q};
+const steel=(y,h)=>cyl(y,h,C.lt,C.st,C.dk),copper=(y,h)=>cyl(y,h,C.cuL,C.cu,C.cuD);
+const T=(s,x,y,al='center',f='#fff',z=22)=>{g.font=`600 ${z*L}px Barlow,system-ui,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillStyle=f;const w=g.measureText(s).width,o=al==='center'?w/2:al==='right'?w:0;x=cl(x,o+12,W-12-w+o);g.fillText(s,x,y)};
+const A=(x1,y1,x2,y2,w=7)=>{const a=Math.atan2(y2-y1,x2-x1),h=w*2.6;P([[x1,y1],[x2-h*Math.cos(a),y2-h*Math.sin(a)]],0,C.sun,w);P([[x2,y2],[x2-h*Math.cos(a-.5)*1.15,y2-h*Math.sin(a-.5)*1.15],[x2-h*Math.cos(a+.5)*1.15,y2-h*Math.sin(a+.5)*1.15]],C.sun)};
+const bg=(fl=440)=>{R(0,0,W,H,C.wall);R(0,fl,W,H-fl,C.floor)};
+const roller=(x,y,r,a,f=C.st)=>{O(x+3,y+5,r,'#0005');O(x,y,r,C.dk);O(x,y,r-5,f);for(let i=0;i<3;i++){const b=a+i*2.094;O(x+Math.cos(b)*r*.5,y+Math.sin(b)*r*.5,r*.14,C.dk)}O(x,y,r*.18,C.tool)};
+const coil=(x,y,r0,r1,n,a,lt,dk)=>{for(let i=0;i<n;i++){const r=mix(r0,r1,i/(n-1));O(x,y,r,0,i%2?lt:dk,(r1-r0)/(n-1)+.6)}for(let i=0;i<6;i++){const b=a+i*1.047;P([[x+Math.cos(b)*r0*.25,y+Math.sin(b)*r0*.25],[x+Math.cos(b)*r0,y+Math.sin(b)*r0]],0,C.tool,9)}O(x,y,r0*.32,C.tool)};
+// ---------- screw
+// head end profile, axis along +x from the die face: list of [distance, half width]
+const cylP=[[0,22],[37,22],[74,22],[110,22]],cone=[[0,22],[20,28],[42,34],[60,38]],head=[[0,42],[14,42],[27,37],[34,22]];
+const prof=(a,b,t)=>a.map((q,i)=>[mix(q[0],b[i][0],t),mix(q[1],b[i][1],t)]);
+const blank=(x,y,len,pr,rec=0)=>{const top=[[x-len,y-22],[x,y-22],...pr.map(q=>[x+q[0],y-q[1]])],bot=[...pr.map(q=>[x+q[0],y+q[1]]).reverse(),[x,y+22],[x-len,y+22]];P([...top,...bot],steel(y-42,84));if(rec>0){const e=x+pr[3][0];P([[e+.5,y-13*rec],[e-20*rec,y-4],[e-20*rec,y+4],[e+.5,y+13*rec]],C.tool)}};
+const thread=(x,y,len,ph,d,tip=0)=>{// vertical screw, head on top at y, thread phase ph, depth d 0..1
+ const px=16,n=Math.ceil(len/px),out=22+3.5*d,inn=22-3.5*d;const q=g.createLinearGradient(x-26,0,x+26,0);q.addColorStop(0,C.st);q.addColorStop(.35,C.lt);q.addColorStop(1,C.dk);
+ R(x-42,y-34,84,34,q,9);R(x-22,y,44,34,q);g.save();g.beginPath();g.rect(x-30,y+34,60,len-34);g.clip();
+ const l=[],r=[];for(let i=-6;i<=n*2+2;i++){const yy=y+34+i*px/2+ph*px;l.push([x-(i&1?out:inn),yy]);r.push([x+(i&1?inn:out),yy])}P([...l,...r.reverse()],q);
+ if(d>0)for(let i=-3;i<=n+1;i++){const yy=y+34+i*px+ph*px;P([[x-inn,yy],[x+inn,yy+px/2]],0,`rgba(40,58,65,${.75*d})`,2.6)}g.restore()};
+const screwS=(x,y,a,s=1)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);R(-11,-8,22,8,C.lt,3);R(-5.5,0,11,34,C.st);for(let i=0;i<6;i++)P([[-6.5,6+i*4.6],[6.5,8.4+i*4.6]],0,C.dk,1.6);g.restore()};
+const die=(x,y,w,h,b=22)=>{R(x-w,y-h,w,h-b,C.tool2,4);R(x-w,y+b,w,h-b,C.tool2,4);R(x-14,y-h,14,h-b,C.md);R(x-14,y+b,14,h-b,C.md)};
+const screw=[
+{d:7,h:'Start with a coil of wire',t:'The wire comes from a steel mill, already about as thick as the screw. Rollers take the bend out of it.',f(p,t){bg();R(140,330,60,120,C.frameD);coil(170,270,58,130,9,t*.9,C.st,C.md);
+ P([[170,140],[330,140],[960,140]],0,C.md,22);g.save();g.beginPath();g.rect(170,120,790,40);g.clip();R(170,129,790,22,steel(129,22));for(let x=-60;x<900;x+=60)R(170+(x+(t*62)%60),129,3,22,'#4d606755');g.restore();
+ R(400,60,400,160,C.frame,10);R(400,129,400,22,steel(129,22));for(let x=-60;x<460;x+=60){const u=400+x+((t*62+10)%60);if(u>400&&u<797)R(u,129,3,22,'#4d606755')}
+ [440,520,600,680,760].forEach((x,i)=>i%2?roller(x,104-3,28,-t*2.2):roller(x,179,28,t*2.2));T('coil of wire',170,440+42);T('straightening rollers',600,262);A(850,200,935,200)}},
+{d:7,h:'Cut off a short piece',t:'The wire pushes forward against a stop, and a blade shears off one piece, called a blank. It is a bit longer than the finished screw, because the extra becomes the head.',f(p,t){bg();const q=(p*2)%1,fd=E(S(q,0,.35)),cut=E(S(q,.42,.52))-E(S(q,.62,.8)),fall=S(q,.5,.95),y=200,x0=430;
+ R(120,120,x0-126,60,C.frame,6);R(120,222,x0-126,60,C.frame,6);R(0,y-20,x0,44,steel(y-20,44));for(let i=0;i<8;i++){const u=-260+i*90+fd*260;if(u<x0&&u>0)R(u,y-20,3,44,'#4d606755')}
+ if(q<.5)R(x0,y-20,fd*230,44,steel(y-20,44));else{const yy=y+fall*fall*330;g.save();g.globalAlpha=1-S(q,.9,1);R(x0+6,yy-20,230,44,steel(yy-20,44));g.restore()}
+ R(664,130,40,150,C.tool2,4);const b=60+cut*78;P([[x0,b-60],[x0+60,b-60],[x0+60,b+40],[x0,b+62]],C.lt);R(x0,0,60,Math.max(b-60,0),C.md);T('blade',x0+74,70,'left');T('stop',684,312);T('wire',60,250);T('blank',x0+120,470)}},
+{d:12,h:'Hit the end twice to make the head',t:'The metal usually isn’t heated, but the punch hits hard enough to make it flow like clay. The first hit makes a rough cone. The second makes the head and its cross-shaped slot. No metal is removed.',f(p,t){bg();const y=250,x=430;const a1=E(S(p,.12,.27)),b1=E(S(p,.33,.45)),a2=E(S(p,.55,.7)),b2=E(S(p,.78,.92));
+ let pr=cylP,rec=0,s;const k1=S(p,.2,.27),k2=S(p,.63,.7);if(p<.5)pr=prof(cylP,cone,k1);else{pr=prof(cone,head,k2);rec=k2}
+ die(x,y,300,150);blank(x,y,240,pr,rec);T('die (cut open)',280,440);
+ const face=x+(p<.5?mix(cylP[3][0],60,k1):mix(60,34,k2)),first=p<.5,px=first?(p<.2?mix(760,540,S(p,.12,.2)):p<.33?face:mix(face,760,b1)):(p<.63?mix(760,x+60,S(p,.55,.63)):p<.78?face:mix(face,760,b2));
+ g.save();if(first){P([[px-0,y-24],[px+30,y-70],[px+150,y-70],[px+150,y+70],[px+30,y+70],[px,y+24]],C.md);if(p>.2)P([[px,y-38],[px-34,y-32],[px-34,y-70],[px+30,y-70],[px+30,y-38]],C.md),P([[px,y+38],[px-34,y+32],[px-34,y+70],[px+30,y+70],[px+30,y+38]],C.md)}
+ else{P([[px,y-13],[px-20,y-4],[px-20,y+4],[px,y+13]],C.lt);R(px,y-72,150,144,C.md,4)}R(px+150,y-48,W,96,C.tool2);g.restore();
+ T(first?'first punch':'second punch',px+75>800?800:Math.max(px+75,620),y-104);const im=first?S(p,.2,.24)*(1-S(p,.26,.33)):S(p,.63,.67)*(1-S(p,.69,.76));if(im>0)for(let i=0;i<7;i++){const a=-2.4+i*.27;P([[x+40+Math.cos(a)*90,y+Math.sin(a)*90],[x+40+Math.cos(a)*(90+40*im),y+Math.sin(a)*(90+40*im)]],0,C.sun,6*im)}
+ if(p>.93)A(x+150,y+130,x+50,y+48,6),T('finished head',x+165,y+140,'left')}},
+{d:11,h:'Roll the thread on',t:'The blank rolls between two grooved plates, squeezed hard. One plate moves and the other stays still. The grooves press the thread in, so metal is pushed outwards and the thread ends up wider than the blank was.',f(p,t){bg();const q=E(S(p,.08,.9)),run=330,cx=110+q*run,top=q*run*2,y=250;
+ R(40,y+44,560,92,C.tool2,4);R(40,y+44,560,12,C.md);for(let x=46;x<596;x+=10)R(x,y+44,3,12,C.dk);g.save();g.beginPath();g.rect(0,0,640,H);g.clip();const tx=-240+top;R(tx,y-136,400,92,C.frame,4);R(tx,y-56,400,12,C.md);for(let x=tx+6;x<tx+396;x+=10)R(x,y-56,3,12,C.dk);g.restore();
+ O(cx,y,44,C.st);O(cx,y,44,0,C.dk,3+q*5);const a=q*run/44;P([[cx,y],[cx+Math.cos(a)*36,y+Math.sin(a)*36]],0,C.tool,6);O(cx,y,6,C.tool);A(430,y-160,560,y-160);T('moving plate',300,y-160);T('fixed plate',320,y+166);T('seen from the end',320,500,'center','#bcd3d8',20);
+ R(640,0,320,H,'#0a3f4c');thread(800,120,300,(q*run/44/6.283*1)%1,q);T('the same screw,',800,462,'center','#bcd3d8',20);T('from the side',800,462+26*L,'center','#bcd3d8',20)}},
+{d:10,h:'Why roll it instead of cutting it?',t:'Metal has a grain, a bit like wood. Cutting a thread slices through the grain. Rolling bends the grain around each ridge, and squeezing also hardens the metal, so the thread is usually stronger. It wastes nothing, too.',f(p,t){bg(540);const k=E(S(p,.05,.55));[[60,0],[510,1]].forEach(([x,roll])=>{const w=390,y=150,h=260;g.save();g.beginPath();const n=5,pw=w/n,dp=54;const edge=u=>{const f=((u%pw)+pw)%pw/pw;return dp*(1-Math.abs(f*2-1))};g.moveTo(x,y+h);for(let u=0;u<=w;u+=2)g.lineTo(x+u,y+(roll?mix(27,edge(u),k):edge(u)*k));g.lineTo(x+w,y+h);g.closePath();g.fillStyle=C.st;g.fill();g.clip();
+ for(let i=0;i<13;i++){g.beginPath();for(let u=0;u<=w;u+=3){const base=8+i*20,fade=Math.max(0,1-i/9),yy=roll?y+mix(27+base,base+27*(1-fade)+edge(u)*fade,k):y+base+0;u?g.lineTo(x+u,yy):g.moveTo(x+u,yy)}g.strokeStyle=C.dk;g.lineWidth=2.6;g.stroke()}g.restore();
+ T(roll?'rolled: grain bends':'cut: grain is sliced',x+w/2,92)});T('Zoomed in on the edge of the screw',480,470,'center','#bcd3d8',20)}},
+{d:8,h:'Clean, treat and pack',t:'Stainless screws are washed, and many are dipped in acid to remove stray iron that could rust. Many ordinary steel screws are heated to harden them, then coated with zinc against rust.',f(p,t){bg();const n=150,rnd=i=>{const s=Math.sin(i*127.1+3)*43758.5;return s-Math.floor(s)};R(300,210,360,250,'#c98d4c',4);R(300,210,360,30,'#a87036');
+ const pos=[];for(let i=0;i<n;i++){const t0=i/n*.86,u=(p-t0)/.1;if(u<=0)continue;const lev=440-Math.floor(i/12)*17-rnd(i+9)*10,x=325+rnd(i)*310,yy=u<1?mix(-60,lev-30,u*u):lev-30;pos.push([x,yy,rnd(i+50)*6.28+(u<1?u*5:5)])}
+ g.save();g.beginPath();g.rect(300,-80,360,540);g.clip();pos.forEach(q=>screwS(...q,1.05));g.restore();R(300,350,360,110,'#d9a05f',4);T('SCREWS',480,406,'center','#5b3713',30);T('One heading machine can make',480,492);T('hundreds a minute',480,492+26*L*.95)}}];
+// ---------- wire
+const flow=(x0,x1,y,d,v,t)=>{R(x0,y-d/2,x1-x0,d,copper(y-d/2,d));const s=54*v,o=(t*46*v)%s;for(let x=x0-s+o;x<x1;x+=s)if(x>x0&&x<x1-3)R(x,y-d/2,3.5,d,C.cuD)};
+const wire=[
+{d:9,h:'Pull a copper rod through a hole that is too small',t:'It starts as a rod about 8 mm (5/16 in) thick. The hole sits in a very hard block called a die. The rod has to get thinner to get through, so it also gets longer.',f(p,t){bg();const y=230,D=120,d=84,xa=430,xb=560;
+ P([[xa-20,y-170],[xb+40,y-170],[xb+40,y-d/2-24],[xb,y-d/2],[xb-40,y-d/2],[xa-20,y-D/2-22]],C.tool2);P([[xa-20,y+170],[xb+40,y+170],[xb+40,y+d/2+24],[xb,y+d/2],[xb-40,y+d/2],[xa-20,y+D/2+22]],C.tool2);
+ g.save();const pts=[[0,y-D/2],[xa+22,y-D/2],[xb-40,y-d/2],[W,y-d/2],[W,y+d/2],[xb-40,y+d/2],[xa+22,y+D/2],[0,y+D/2]];P(pts,copper(y-D/2,D));g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.clip();const v=(D*D)/(d*d);for(let i=-3;i<16;i++){const u=i*70+(t*50)%70,x=u<xb-40?u:xb-40+(u-xb+40)*v;R(x,y-80,4,160,C.cuD)}g.restore();
+ T('thick rod',190,y+100);T('thinner wire',780,y+86);T('die (cut open)',530,470);A(760,y-90,900,y-90)}},
+{d:9,h:'Do it again and again',t:'One hole can only shrink the wire a little, or it snaps. So it goes through a row of dies, each a bit smaller. The marks show the wire speeding up as it thins.',f(p,t){bg();const y=230,ds=[64,51,41,33,26,21];let x=0;ds.forEach((d,i)=>{const x1=(i+1)*160;flow(x,x1,y,d,(64/d)**2*.55,t);x=x1});for(let i=1;i<6;i++){const X=i*160,d=ds[i];P([[X-22,y-110],[X+22,y-110],[X+22,y-d/2-10],[X+8,y-d/2],[X-22,y-ds[i-1]/2-3]],C.tool2);P([[X-22,y+110],[X+22,y+110],[X+22,y+d/2+10],[X+8,y+d/2],[X-22,y+ds[i-1]/2+3]],C.tool2);R(X-22,y-118,44,14,C.frame,3)}T('slow and thick',90,y+150);T('fast and thin',870,y+150,'center');A(760,y-160,920,y-160);T('five dies in a row',480,470,'center','#bcd3d8',20)}},
+{d:9,h:'Half as thick means four times as long',t:'No copper is lost. Halving the thickness leaves a quarter of the area, so the same copper stretches to four times the length. That is how a short rod becomes kilometers of wire.',f(p,t){bg(540);const k=E(S(p,.15,.65)),d=mix(100,50,k),len=200*(100/d)**2;T('before',80,90,'left');R(80,120,200,100,copper(120,100));T('after',80,290,'left');R(80,320,len,d,copper(320,d));if(p>.65){g.strokeStyle=C.sun;g.lineWidth=5;for(let i=0;i<4;i++)g.strokeRect(80+i*200,320,200,50);[1,2,3,4].forEach(i=>T(i,-20+i*200,410,'center',C.sun,30))}T('half the thickness, 4 times the length',480,480)}},
+{d:9,h:'Heat it to make it soft again',t:'Stretching makes copper stiff. Heating it, called annealing, lets it relax so the wire bends easily. The wire in a lamp cord is many thin, soft strands twisted together.',f(p,t){bg();const y=190;flow(0,960,y,18,1.5,t);const q=g.createLinearGradient(300,0,660,0);q.addColorStop(0,'#ff743800');q.addColorStop(.5,'#ff9a4dee');q.addColorStop(1,'#ff743800');R(300,y-9,360,18,q);R(320,y-90,320,64,C.frame,8);R(320,y+26,320,64,C.frame,8);R(334,y-40,292,10,C.sun,4);R(334,y+30,292,10,C.sun,4);T('heater',480,y-58);
+ const sag=(x,k,s)=>{g.beginPath();g.moveTo(x,380);g.quadraticCurveTo(x+90,380,x+170,380+k*70);g.strokeStyle=C.cu;g.lineWidth=14;g.lineCap='round';g.stroke();g.lineCap='butt';R(x-26,362,34,36,C.md,4);A(x+170,310+k*70,x+170,362+k*70,6);T(s,x+80,490)};const b=.5-.5*Math.cos(t*1.8);sag(120,b*.18,'before: stiff');sag(660,b,'after: soft')}},
+{d:9,h:'Squeeze a plastic coat on',t:'The wire runs through the middle of a nozzle while melted plastic is pushed out all around it. Cold water sets the plastic. The coat keeps electricity in and fingers safe.',f(p,t){bg();const y=230;R(560,y-60,400,150,C.md,6);R(572,y-46,388,124,C.water);R(300,y-48,W,96,'#0000');flow(0,404,y,22,1.4,t);const q=g.createLinearGradient(400,0,660,0);q.addColorStop(0,C.hot);q.addColorStop(1,'#cf3a2c');R(400,y-30,560,60,q,2);R(400,y-24,560,8,'#ffffff40');const s=90,o=(t*64)%s;for(let x=400+o;x<960;x+=s)R(x,y-30,3,60,'#7d1c1455');
+ P([[250,y-110],[400,y-110],[430,y-30],[400,y-30],[330,y-12],[250,y-12]],C.tool2);P([[250,y+110],[400,y+110],[430,y+30],[400,y+30],[330,y+12],[250,y+12]],C.tool2);P([[300,y-110],[340,y-110],[376,y-50],[404,y-30],[366,y-14],[330,y-40]],C.hot);R(292,40,56,82,C.frame,4);A(320,48,320,104,6);O(560,410,52,'#cf3a2c');O(560,410,52,0,'#8e1f18',3);O(560,410,20,C.cu);T('cut across',630,410,'left');T('melted plastic',370,62,'left');T('bare wire',120,y+62);T('cold water',800,y+118);T('nozzle (cut open)',340,470);A(800,y-96,930,y-96)}}];
+// ---------- plastics
+const barrel=(x,y,w,h,t,n=9)=>{R(x,y-h/2-22,w,h+44,C.tool2,6);const q=g.createLinearGradient(x,0,x+w,0);q.addColorStop(0,C.cool);q.addColorStop(.35,'#ffc58a');q.addColorStop(.7,C.hot);q.addColorStop(1,C.hot);R(x,y-h/2,w,h,q);g.save();g.beginPath();g.rect(x,y-h/2,w,h);g.clip();for(let i=0;i<70;i++){const s=Math.sin(i*91.7)*1e4,r=s-Math.floor(s),u=((i/70+t*.035)%1);if(u<.5){g.globalAlpha=1-u*2;O(x+u*w,y-h/2+6+r*(h-12),6,'#fff');}}g.globalAlpha=1;const pw=w/n,o=(t*34)%pw;for(let i=-1;i<=n;i++){const X=x+i*pw+o;P([[X,y+h/2],[X+12,y+h/2],[X+pw*.5+12,y-h/2],[X+pw*.5,y-h/2]],C.st)}R(x,y-h*.2,w,h*.4,steel(y-h*.2,h*.4));g.restore();for(let i=0;i<4;i++)R(x+w*(.2+i*.2),y-h/2-34,w*.12,14,C.frame,3),R(x+w*(.2+i*.2),y+h/2+20,w*.12,14,C.frame,3)};
+const hopper=(x,y,t)=>{P([[x-70,y-130],[x+70,y-130],[x+24,y],[x-24,y]],C.md);g.save();g.beginPath();[[x-60,y-120],[x+60,y-120],[x+16,y],[x-16,y]].forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.clip();R(x-70,y-104,140,110,C.coolD);for(let i=0;i<90;i++){const s=Math.sin(i*57.3)*1e4,r=s-Math.floor(s);O(x-60+r*120,y-100+((i*1.25+t*14)%108),5.5,i%3?C.cool:'#fff')}g.restore()};
+const line=(cam,t)=>{bg();g.save();g.translate(-cam,0);const y=280;R(90,y+70,520,100,C.tool);R(60,y-60,80,130,C.frame,6);barrel(140,y,480,72,t);hopper(230,y-58,t);
+ const q=g.createLinearGradient(620,0,1180,0);q.addColorStop(0,C.hot);q.addColorStop(.35,'#ffb070');q.addColorStop(1,C.cool);R(960,y-80,430,160,C.md,8);R(972,y-66,406,132,C.water);
+ P([[620,y-36],[700,y-60],[1810,y-60],[1810,y+60],[700,y+60],[620,y+36]],q);
+ // die body and torpedo
+ P([[610,y-58],[690,y-110],[800,y-110],[800,y-60],[700,y-60],[626,y-36],[610,y-36]],C.tool2);P([[610,y+58],[690,y+110],[800,y+110],[800,y+60],[700,y+60],[626,y+36],[610,y+36]],C.tool2);P([[650,y],[715,y-42],[800,y-42],[800,y+42],[715,y+42]],C.st);
+ g.save();g.beginPath();g.rect(800,y-60,1010,120);g.clip();R(800,y-60,1010,14,'#ffffff3a');R(800,y+42,1010,18,'#00000022');for(let x=800+(t*60)%80;x<1810;x+=80)R(x,y-60,3,120,'#8a7a5533');g.restore();
+ for(let i=0;i<26;i++){const u=(t*.5+i*.137)%1;O(985+i*15.5,y+58-u*112,4,'#e8fbff88')}
+ [1460,1580].forEach(x=>{roller(x,y-104,44,-t*1.4,C.frame);roller(x,y+104,44,t*1.4,C.frame)});
+ g.restore()};
+const pipe=[
+{d:9,h:'Melt the plastic with a giant screw',t:'White powder or pellets drop into a heated tube. One or two long screws turn inside, which mixes the plastic, melts it and pushes it forward, like a meat grinder.',f(p,t){line(0,t);T('plastic in',330,110,'left');A(230,40,230,120);T('turning screw',380,420,'center');T('heaters',540,190,'center')}},
+{d:9,h:'Push it out through a ring',t:'The melt squeezes through a gap around a solid center, so it comes out as a hollow tube. The ring sets the size of the pipe.',f(p,t){line(mix(0,420,E(S(p,0,.25))),t);if(p>.25){g.save();g.globalAlpha=S(p,.25,.35);R(590,20,350,160,'#08333e',10);O(670,100,62,C.tool2);O(670,100,48,C.hot);O(670,100,33,C.st);T('the ring,',748,84,'left',undefined,20);T('front view',748,84+26*L,'left',undefined,20);g.restore();T('solid center',310,440);A(310,415,340,322,6)}}},
+{d:9,h:'Set the shape in cold water',t:'The soft pipe goes into a sealed tank. A vacuum pulls it out against a metal sleeve so it stays round, and cold water makes it hard.',f(p,t){line(mix(420,700,E(S(p,0,.25))),t);T('cold water and vacuum',480,150);T('soft',160,466);T('hard',860,466)}},
+{d:10,h:'Pull it and cut it',t:'Rollers or belts pull at a steady speed: pull faster and the wall gets thinner. A saw moves along with the pipe as it cuts, so the line never stops. ',f(p,t){const cam=mix(700,1240,E(S(p,0,.2)));line(cam,t);const y=280,q=S(p,.25,1),k=q,x0=1810-cam,sx=x0+(k<.7?k*60:mix(42,0,(k-.7)/.3)),cy=q>0?(k<.35?mix(90,y+10,E(k/.35)):k<.7?mix(y+10,90,E((k-.35)/.35)):90):90;
+ {const dx=k*60;R(x0,y-60,dx,120,C.cool);const cut=k>=.33,fx=x0+dx+(cut?(k-.33)*560:0),fy=y+(cut?0:0);R(fx,y-60,520,120,C.cool);R(fx,y-60,520,14,'#ffffff66');R(fx,y+42,520,18,'#00000022')}
+ {const e=x0+k*60;g.fillStyle=C.cool;g.beginPath();g.ellipse(e,y,13,60,0,0,7);g.fill();if(k>.42){g.strokeStyle=C.coolD;g.lineWidth=2;g.stroke();g.fillStyle='#4a4636';g.beginPath();g.ellipse(e,y,8,43,0,0,7);g.fill()}}
+ R(sx-8,0,16,Math.max(cy-20,0),C.dk);g.save();g.translate(sx,cy);g.rotate(t*9);O(0,0,62,C.lt);for(let i=0;i<20;i++){g.rotate(.314);P([[58,-6],[74,2],[58,8]],C.lt)}O(0,0,16,C.frame);g.restore();T('saw',sx+90,76,'left');T('pullers',280,452)}}];
+const mold=(open,fill,cool,eject,t,push,fall=0,pins=eject)=>{bg();const y=250;const mx=560;R(20,y+90,900,60,C.tool);// part shape: box lying on side, opening to the right
+ const ox=open*210;const col=mc(C.hot,C.cool,cool);
+ // fixed half
+ P([[mx-70,y-170],[mx+10,y-170],[mx+10,y-118],[mx-12,y-118],[mx-12,y-9],[mx-70,y-9]],C.md);P([[mx-70,y+170],[mx+10,y+170],[mx+10,y+118],[mx-12,y+118],[mx-12,y+9],[mx-70,y+9]],C.md);
+ P([[mx+10,y-170],[mx+120,y-170],[mx+120,y-128],[mx+10,y-118]],C.md);P([[mx+10,y+170],[mx+120,y+170],[mx+120,y+128],[mx+10,y+118]],C.md);
+ // sprue
+ if(open<.02)R(mx-70,y-7,60,14,fill>0?mc(C.hot,C.cool,cool):C.tool);
+ // moving half (core)
+ R(mx+120+ox,y-170,90,340,C.dk,4);R(mx+210+ox,y-60,W,120,C.tool2);P([[mx+122+ox,y-114],[mx+4+ox,y-104],[mx+4+ox,y+104],[mx+122+ox,y+114]],C.st);
+ // ejector pins
+ [-64,64].forEach(d=>{R(mx+4+ox-pins*110,y+d-6,330,12,C.sun)});
+ // part
+ const X=ox-eject*110,pw=[[mx-12,y-118],[mx+120,y-128],[mx+120,y-114],[mx+4,y-104],[mx+4,y+104],[mx+120,y+114],[mx+120,y+128],[mx-12,y+118]].map(q=>[q[0]+X,q[1]+fall*420]);
+ if(fill<1){P(pw,C.tool);g.save();g.beginPath();pw.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.clip();const r=fill*250;if(fill>0)O(mx-12,y,r,C.hot);g.restore()}else P(pw,col);
+ // injection unit
+ const s=push;barrel(40+0,y,mx-70-90,64,t*(s<1?1:0)+s*2);P([[mx-120,y-54],[mx-96,y-54],[mx-70,y-12],[mx-70,y+12],[mx-96,y+54],[mx-120,y+54]],C.tool2);R(mx-120,y-7,50,14,C.hot);hopper(130,y-54,t*(s<1?1:.2));};
+const tub=[
+{d:8,h:'Melt pellets and fill the mold',t:'This machine starts the same way, with a heated tube and a turning screw. Then the whole screw rams forward and forces the melt into a closed metal mold at high pressure.',f(p,t){mold(0,E(S(p,.35,.85)),0,0,t,S(p,.3,.9));T('pellets',225,96,'left');T('closed mold',610,470);if(p>.3)A(250,390,430,390);T(p>.3?'screw pushes':'screw turns',250,425)}},
+{d:7,h:'Hold and cool',t:'Water runs through channels in the steel and cools the plastic until it is solid. This is usually the longest part of the cycle.',f(p,t){mold(0,1,E(S(p,.1,.9)),0,t,1);[-146,146].forEach(d=>{for(let i=0;i<4;i++)O(530+i*38,250+d,9,C.water)});T('cooling water',760,64,'left',undefined,22);A(752,70,664,98,5);{const k=E(S(p,.1,.9));R(600,456,200,28,k<.5?C.hot:C.water,14);T(k<.33?'hot':k<.8?'cooling':'solid',700,470,'center','#10262d')}}},
+{d:8,h:'Open up and push it out',t:'The plastic shrinks onto the inner half as it cools, so pins, or a puff of air, push it off. Then the mold shuts and starts again. One tub might take from several seconds to about a minute.',f(p,t){const o=E(S(p,.08,.4)),e=E(S(p,.5,.75));const a=S(p,.86,1);mold(o,1,1,e,t,1,a*a,e*(1-E(S(p,.78,.86))));T('pins push',850,470);if(!a)T('tub (cut open)',560+o*210-e*110,40)}},
+{d:9,h:'The clues it leaves behind',t:'The spot where the plastic went in often leaves a small bump. The pins can leave faint rings on the inside. The sides slope a little so the tub slides off the mold. See which ones you can find on your own bins.',f(p,t){bg(540);R(60,110,400,290,'#c2d9de',44);R(84,134,352,242,'#e6f2f4',30);T('from below',260,66);
+ P([[560,130],[900,130],[866,390],[594,390]],'#dfeef1');P([[560,130],[900,130],[894,168],[565,168]],'#fff');R(546,110,368,26,C.st,8);T('from the side',730,66);
+ const k=i=>S(p,.06+i*.2,.18+i*.2);g.save();g.globalAlpha=k(0);O(260,255,13,C.frame);O(730,392,9,C.frame);A(260,440,260,278,6);T('bump: plastic went in',260,466);g.globalAlpha=k(1);[[130,175],[390,175],[130,335],[390,335]].forEach(q=>O(...q,17,0,C.frameD,4));T('rings: pins, on the inside',260,466+27*L);g.globalAlpha=k(2);P([[900,136],[900,390]],0,C.sun,4);P([[560,136],[560,390]],0,C.sun,4);T('sides slope inward',730,440);g.restore()}}];
+const F={screw:{n:'Screw',h:'How a screw is made',s:screw,m:['The pin that a screwdriver turns is never cut out. It is stamped in with the second hit.','This is a machine screw, the flat-ended kind that goes into a nut. Wood screws are made in much the same way, with a point formed as the thread is rolled.'],w:['Every steel pin and bolt in a dish rack begins as a coil of wire like this.','You buy screws rather than make them because the machine is huge and each screw costs pennies. What you need to know is which one to choose.']},
+wire:{n:'Copper wire',h:'How copper wire is made',s:wire,m:['Thick rod goes in slowly and thin wire comes out fast, but the same amount of copper passes each die every second.','Bend a piece of solid copper wire back and forth. It gets stiffer, then snaps. That is the stiffness that heating removes.'],w:['Wire carries power to the pump, and hundreds of turns of thin wire inside the motor make its magnet.','Thicker wire carries more current without getting hot. Thin wire on a big pump is a real fire risk.']},
+pipe:{n:'Plastic pipe',h:'How plastic pipe is made',s:pipe,m:['The machine never stops. Pipe comes out all day, and only the saw decides how long each piece is.','Pasta is made the same way. A solid pin in the middle of the hole is what makes macaroni hollow.'],w:['The jets are small holes drilled in CPVC pipe, which is PVC with extra chlorine so it can carry hotter water. Household CPVC is rated to 180 °F, and plain PVC only to 140 °F. Always go by what is printed on the pipe.','Straws, hoses, window frames and the coat on a wire are all pushed out through a shaped hole.']},
+tub:{n:'Plastic tub',h:'How a plastic tub is made',s:tub,m:['The mold is the expensive part. It is cut from solid metal, but it can make a huge number of tubs, so each tub is cheap.','That is why buying a tub makes sense, and making one yourself does not.'],w:['The tub holds the water, so look at its corners and base before you drill. The bump on the base is often a thicker, tougher spot.','Cups, bottle caps, toy bricks and pump housings are made the same way.']}};
+/*DATA*/const VID=[["Screws and bolts", [{"u": "https://www.trfastenings.com/Knowledge-Base/Engineering-Data/Manufacturing-processes", "t": "Multi-stage cold heading, and Thread rolling", "w": "Two short clips from a screw maker that show the same steps as the animation above, with some real factory shots. The best match, so start here.", "c": "TR Fastenings, on its own site", "l": "2:26 and 1:54"}, {"u": "https://www.youtube.com/watch?v=kL_5_Bbalmg", "t": "How Screws Are Made: From Steel to Fastener", "w": "A walk through a screw factory, including heat treating and coating.", "c": "Big Timber Fasteners", "l": "4:18"}, {"u": "https://www.nfb.ca/film/nails/", "t": "Nails", "w": "A blacksmith makes nails by hand, then a mill makes them by machine. A 1979 film listed for ages 11 and up.", "c": "National Film Board of Canada", "l": "13:14"}]], ["Steel", [{"u": "https://www.youtube.com/watch?v=9l7JqonyoKA", "t": "STEEL: From Start to Finish", "w": "From iron ore to a coil of steel, through a whole mill.", "c": "U.S. Steel, posted by the Alliance for American Manufacturing", "l": "6:44"}, {"u": "https://www.youtube.com/watch?v=l-JaC71MBhE", "t": "Outokumpu stainless steel production process", "w": "A big stainless maker shows its own process.", "c": "Outokumpu", "l": "about 8 min"}]], ["Copper and wire", [{"u": "https://www.youtube.com/watch?v=_H3YO97ngaE", "t": "Rio Tinto Kennecott: Ore to More", "w": "Copper from rock to metal, told simply. A good one to try with kids.", "c": "Rio Tinto Kennecott", "l": "about 6 min"}, {"u": "https://www.youtube.com/watch?v=bkssvWEZnMY", "t": "Inside the Wire Drawing Process", "w": "A wire maker pulls copper rod down to thin wire.", "c": "International Wire Group", "l": ""}]], ["Plastic", [{"u": "https://www.youtube.com/watch?v=RMjtmsr3CqA", "t": "Plastic Injection Molding", "w": "How molds work, the marks they leave, and LEGO bricks as the example. Watch it after the tub animation.", "c": "engineerguy", "l": "9:37"}, {"u": "https://www.youtube.com/watch?v=z6PzGRwDo3k", "t": "Diamond Plastics PVC Pipe Plant Tour", "w": "A Nebraska factory, from mixing the powder to testing the pipe.", "c": "Diamond Plastics", "l": ""}, {"u": "https://www.youtube.com/watch?v=ggh0Ptk3VGE", "t": "Plastics 101", "w": "Where plastic comes from. It also covers pollution.", "c": "National Geographic", "l": "5:45"}]], ["Plates and chips", [{"u": "https://www.youtube.com/watch?v=BPg6q87NHCg", "t": "How FIESTA TABLEWARE is made", "w": "Inside the West Virginia factory that makes Fiesta plates.", "c": "BRANDMADE.TV", "l": ""}, {"u": "https://www.youtube.com/watch?v=bor0qLifjz4", "t": "Chip Manufacturing - How are Microchips made?", "w": "From sand to a finished chip. Technical; the first few minutes are the easiest.", "c": "Infineon", "l": ""}]], ["Motors, pumps and dishwashers", [{"u": "https://www.youtube.com/watch?v=CWulQ1ZSE3c", "t": "How does an Electric Motor work?  (DC Motor)", "w": "3D animation of what spins and why. Good preparation for the pump lesson.", "c": "Jared Owen", "l": "about 10 min"}, {"u": "https://www.youtube.com/watch?v=m3i_5xP9PYU", "t": "Do Pumps Create Pressure or Flow?", "w": "Water demonstrations of the main idea behind our spray jets.", "c": "Practical Engineering", "l": "about 11 min"}, {"u": "https://www.youtube.com/watch?v=gjcyUjXwH_4", "t": "GoPro - Full wash cycle in a dishwasher", "w": "A camera inside a running dishwasher.", "c": "Jakki Pi", "l": "about 5 min"}, {"u": "https://www.youtube.com/watch?v=jHP942Livy0", "t": "Your dishwasher is better than you think", "w": "Why real dishwashers use so little water. Long, so more for adults.", "c": "Technology Connections", "l": "about 28 min"}]], ["Making it all from scratch", [{"u": "https://www.youtube.com/watch?v=5ODzO7Lz_pw", "t": "How I built a toaster -- from scratch", "w": "He tries to make a toaster starting from ore. Funny, and it shows why we buy materials. Don't copy his smelting at home.", "c": "Thomas Thwaites, TED", "l": "10:34"}]]],SRC="The drawings are simplified and not to scale. Facts checked against <a href=\"https://carpentertechnology.com/hubfs/PDFs/HeadingHintsAGuidetoColdFormingSpecialtyAlloys.pdf\">Carpenter Technology on forming screw heads<\/a>, <a href=\"https://www.wuerth-industrie.com/web/media/en/pictures/wuerthindustrie/technikportal/dinokapitel/Kapitel_04_DINO_techn_Teil.pdf\">the Würth fastener handbook<\/a>, <a href=\"https://www.cablinginstall.com/design-install/article/16467833/how-copper-cable-is-made\">a cable plant visit<\/a>, <a href=\"https://conduitcalc.plasticpipe.org/pdf/chapter04.pdf\">the Plastics Pipe Institute<\/a>, <a href=\"https://cdn.ymaws.com/www.ppfahome.org/resource/resmgr/pdf/publications/CPVC_Spec_Sheet_December_202.pdf\">the CPVC pipe specification<\/a> and <a href=\"https://www.fictiv.com/articles/injection-molding-ejection-systems-design-guide\">a guide to pushing parts out of molds<\/a>. The videos belong to their makers and open on YouTube or the maker's site. The links were checked in December 2026, but nobody has watched them all for this page, so preview them before showing children.";/*END*/
+Object.values(F).forEach(f=>f.s.forEach(s=>s.d*=1.3));
+let id='screw',t=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,sp=1,last=0;
+const tot=f=>f.s.reduce((a,s)=>a+s.d,0),at=(f,t)=>{let i=0;while(i<f.s.length-1&&t>=f.s[i].d)t-=f.s[i++].d;return[i,t]},start=(f,i)=>f.s.slice(0,i).reduce((a,s)=>a+s.d,0);
+let shown='';const draw=()=>{const f=F[id],[i,u]=at(f,t),s=f.s[i];g.setTransform(cv.width/W,0,0,cv.height/H,0,0);s.f(cl(u/s.d),u);if(shown!==id+i){shown=id+i;$('#cap b').textContent=s.h;$('#cap span').textContent=s.t}$('#bar').value=t/tot(f)*1000};
+const size=()=>{const w=cv.clientWidth,r=Math.min(devicePixelRatio||1,2);if(!w)return;cv.width=w*r;cv.height=w*r*9/16;L=cl(13.5/(22*w/W),1,1.55);draw()};
+const lab=()=>$('#play').textContent=on?'Pause':'Play',pick=k=>{id=k;t=0;$('#ttl').textContent=F[k].h;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));$('#notes').innerHTML=[['What to notice',F[k].m],['Why it matters for a dishwasher',F[k].w]].map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');draw()};
+$('.tabs').innerHTML=Object.entries(F).map(([k,f])=>`<button role="tab" data-k="${k}">${f.n}</button>`).join('');
+$('.tabs').onclick=e=>{const k=e.target.dataset.k;if(k){location.hash=k;pick(k)}};
+$('#play').onclick=()=>{on=!on;if(on&&t>=tot(F[id])-.02)t=0;lab()};
+const step=d=>{const[i]=at(F[id],t);t=start(F[id],cl(i+d,0,F[id].s.length-1))+.001;draw()};$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#spd').onclick=e=>{sp=sp===1?.5:sp===.5?2:1;e.target.textContent=`Speed ${sp}x`};
+$('#bar').oninput=e=>{t=e.target.value/1000*tot(F[id])*.9999;draw()};
+$('#list').innerHTML=VID.map(([h,l])=>`<div class="v"><h3>${h}</h3><div>${l.map(v=>`<p><a href="${v.u}">${v.t}</a><br>${v.w} <small>${v.c}${v.l?', '+v.l:''}</small></p>`).join('')}</div></div>`).join('');$('#src').innerHTML=SRC;
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(F[k]&&k!==id)pick(k)});
+const ro=new ResizeObserver(size);ro.observe(cv);document.fonts?.ready.then(draw);
+const tick=n=>{const d=Math.min((n-last)/1000,.1);last=n;if(on){t+=d*sp;if(t>=tot(F[id])){t=tot(F[id])-.001;on=false;lab()}draw()}requestAnimationFrame(tick)};
+pick(F[location.hash.slice(1)]?location.hash.slice(1):'screw');lab();requestAnimationFrame(tick);
+window.film={F,seek(k,T){on=false;if(k!==id)pick(k);t=T;draw();return at(F[k],T)[0]},len:k=>tot(F[k])};
+}</script></body></html>
