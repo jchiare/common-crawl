@@ -40,7 +40,7 @@ def cutlery():
 PUMP=('wash pump',355,429,151,225,0,111); HOSE=('hose',90,332,171,205,43,73); DRAIN=('drain pump',380,460,277,340,0,50)
 # pipe feet: offcuts tied to the sides of the pipes. 'stop' stands taller: bar M rests against it, which fixes x.
 FEET=[('stop',208.2,248,273.2,285.9,0,78),
- ('foot 2',171,231,62.1,74.8,0,40),('foot 3',75,135,62.1,74.8,0,40),('foot 4',75,135,238.2,250.9,0,40),
+ ('foot 1',75,135,62.1,74.8,0,40),('foot 2',75,135,238.2,250.9,0,40),
  ('float foot',396,456,62.1,74.8,0,60),('float arm',411,441,62.1,107,60,72.7)]
 SOLIDS=RAILS+cutlery()+[PUMP,HOSE,DRAIN]+FEET
 
@@ -62,11 +62,12 @@ class Rev:  # surface of revolution about an axis; d(r) is the axial offset
 plates=[Rev(f'P{k+1}',0,(PLATE['x0']+k*PLATE['p'],PLATE['y'],PLATE['z']),[0,PLATE['well'],PLATE['R']],[-PLATE['d'],-PLATE['d'],0]) for k in range(6)]
 bowls=[Rev(f'B{k+1}',0,(BOWL['x0']+k*BOWL['p'],BOWL['y'],BOWL['z']),[0,BOWL['foot'],BOWL['R']],[BOWL['d'],BOWL['d'],0]) for k in range(6)]
 
-class Cup:  # truncated cone, rim down
-    axis=2
-    def __init__(s,name,x,y): s.name,s.c=name,np.array([x,y,CUP['z']],float)
+class Cup:  # truncated cone, rim down, leaning 13.5 deg toward -y on its stepped rails so the base drains
+    axis=2; ca,sa=math.cos(math.atan2(12,50)),math.sin(math.atan2(12,50))
+    def __init__(s,name,x,y): s.name,s.c=name,np.array([x,y,CUP['z']+8],float)
+    def local(s,P): q=P-s.c; return np.stack([q[...,0],q[...,1]*s.ca+q[...,2]*s.sa,q[...,2]*s.ca-q[...,1]*s.sa],-1)
     def f(s,P):
-        q=P-s.c; r=np.hypot(q[...,0],q[...,1]); z=q[...,2]
+        q=s.local(P); r=np.hypot(q[...,0],q[...,1]); z=q[...,2]
         side=r-np.interp(z,[0,CUP['h']],[CUP['R'],CUP['Rb']])
         return np.maximum(side,z-CUP['h']), z       # <0 inside the cavity
     def pts(s,step=6):
@@ -77,7 +78,7 @@ class Cup:  # truncated cone, rim down
         for u in np.arange(-CUP['Rb'],CUP['Rb'],step):
             for v in np.arange(-CUP['Rb'],CUP['Rb'],step):
                 if math.hypot(u,v)<CUP['Rb']: out.append((u,v,CUP['h']))
-        return np.array(out)+s.c
+        q=np.array(out); return s.c+np.stack([q[:,0],q[:,1]*s.ca-q[:,2]*s.sa,q[:,1]*s.sa+q[:,2]*s.ca],1)
 cups=[Cup(f'C{j*3+i+1}',CUP['x0']+i*CUP['p'],y) for j,y in enumerate(CUP['ys']) for i in range(3)]
 
 def path(x,pipe,clock,lean,v=V0):
@@ -107,7 +108,7 @@ def trace(x,pipe,clock,lean):
     for s in cups:
         g,z=s.f(P); i=np.nonzero((g[1:]*g[:-1]<0)&(z[1:]>0))[0]
         # entering through the open rim (z~0) is not a hit
-        i=[k for k in i if not (g[k]>0 and abs(z[k])<2 and np.hypot(*(P[k,:2]-s.c[:2]))<CUP['R'])]
+        i=[k for k in i if not (g[k]>0 and abs(z[k])<2 and np.hypot(*s.local(P[k])[:2])<CUP['R'])]
         ins=np.nonzero((g<0)&(z>0))[0]
         if len(i) and i[0]<best[0]: best=(i[0],s.name,'inside' if g[i[0]]<0 else 'outside')
     i,n,f=best

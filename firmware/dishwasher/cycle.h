@@ -1,7 +1,7 @@
 // cycle.h - the whole wash cycle, as one small state machine.
 // No Arduino calls in here, so the simulator runs this exact file.
 //
-//   IDLE -> WASH -> CHECK -> DRAIN1 -> FILL -> RINSE -> DRAIN2 -> DRY -> DONE
+//   IDLE -> WASH -> DRAIN1 -> FILL -> RINSE -> DRAIN2 -> DRY -> DONE
 //             any problem -> FAULT (everything off, water stays in the tub)
 //
 // There is no lid state: opening the lid cuts the 12 V supply to everything,
@@ -12,14 +12,13 @@
 
 // ---- Times you will tune during testing (seconds) ----
 const uint16_t WASH_S        = 240;
-const uint16_t CHECK_S       = 5;    // pumps off, let water settle, look at float
 const uint16_t DRAIN_MAX_S   = 120;  // float must drop within this, or fault
 const uint16_t DRAIN_EXTRA_S = 30;   // keep draining after the float drops
 const uint16_t FILL_S        = 45;   // long enough to empty the rinse jug
 const uint16_t RINSE_S       = 60;
-const uint16_t DRY_S         = 425;  // whole cycle: about 14 min 40 s
+const uint16_t DRY_S         = 425;  // whole cycle: about 14 min 35 s
 
-enum State : uint8_t { IDLE, WASH, CHECK, DRAIN1, FILL, RINSE, DRAIN2, DRY, DONE, FAULT };
+enum State : uint8_t { IDLE, WASH, DRAIN1, FILL, RINSE, DRAIN2, DRY, DONE, FAULT };
 enum Fault : uint8_t { NONE, NO_WASH_WATER, WATER_LOST, DRAIN_BLOCKED, NO_RINSE_WATER };  // = number of beeps
 
 struct Inputs  { bool button; bool water; };                 // water: float is up
@@ -68,8 +67,7 @@ struct Cycle {
         if (tap)  { fault = NONE; if (in.water) go(WASH, now); else fail(NO_WASH_WATER, now); }
         if (hold) { fault = NONE; go(DRAIN1, now); }
         break;
-      case WASH:   if (t >= WASH_S * 1000UL) go(CHECK, now); break;
-      case CHECK:  if (t >= CHECK_S * 1000UL) { if (in.water) go(DRAIN1, now); else fail(WATER_LOST, now); } break;
+      case WASH:   if (t >= WASH_S * 1000UL) { if (in.water) go(DRAIN1, now); else fail(WATER_LOST, now); } break;
       case DRAIN1: drain(FILL, in.water, now); break;
       case FILL:   if (t >= FILL_S * 1000UL) { if (in.water) go(RINSE, now); else fail(NO_RINSE_WATER, now); } break;
       case RINSE:  if (t >= RINSE_S * 1000UL) go(DRAIN2, now); break;

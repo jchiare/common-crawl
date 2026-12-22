@@ -77,7 +77,7 @@ def floor():
     for n in('leg A1','leg A2','leg B1','leg B2'): a=R[n]; d.box(a[0],a[1],a[2],a[3],'rk')
     d.hdim(0,18,362,'18',300); d.hdim(18,479,362,'461 to cap end'); d.hdim(0,392,-24,'392 pump centre',0); d.hdim(0,495,-46,'495',0)
     d.vdim(0,51,-14,'51',18); d.vdim(51,262,-14,'211',18); d.vdim(0,188,-34,'188 tee',18); d.vdim(0,346,-54,'346',0)
-    d.note(426,100,530,125,'float switch on its foot'); d.note(442,68,530,92,'float foot'); d.note(470,51,530,60,'cap: do not glue'); d.note(480,20,530,28,'rack leg: hugs the pipe'); d.note(430,215,530,215,'mesh filter, 100 dia.'); d.note(230,280,530,320,'stop, 78 tall'); d.note(105,68,530,-6,'plain foot, 40 tall (3)'); d.note(270,188,530,160,'1-1/8 in hose')
+    d.note(426,100,530,125,'float switch on its foot'); d.note(442,68,530,92,'float foot'); d.note(470,51,530,60,'cap: do not glue'); d.note(480,20,530,28,'rack leg: hugs the pipe'); d.note(430,215,530,215,'mesh filter, 100 dia.'); d.note(230,280,530,320,'stop, 78 tall'); d.note(105,68,530,-6,'plain foot, 40 tall (2)'); d.note(270,188,530,160,'1-1/8 in hose')
     d.text(60,100,'plate end: raise the tub 25','nt','start'); d.text(300,232,'low end','nt')
     return d.svg()
 def plan():
@@ -107,7 +107,7 @@ def holesdraw():
 def rows():
     out=[]
     for p in(0,1):
-        for h in sorted((h for h in J.holes() if h['pipe']==p),key=lambda h:h['x']):
+        for h in sorted((h for h in J.holes() if h['pipe']==p),key=lambda h:(h['clock'],h['lean'],h['x'])):
             out.append((p+1,h['x'],h['clock'],round(h['clock']*math.pi*22.2/360,1),h['lean'],h['set']))
     return out
 # ---- rack parts: name, how many per rack, length, width, holes ----
@@ -183,5 +183,5 @@ def wiring():
     b(745,150,140,230,'4-relay board')
     for i,q in enumerate(['wash pump','drain pump','rinse pump','both fans']): t(757,192+i*48,f'{i+1}: COM from +12 V'); t(757,207+i*48,f'    NO to {q} +')
     w('M710 247H745','ws'); w('M710 266H745','ws'); w('M710 285H745','ws'); w('M710 304H745','ws'); w('M880 60V150','wr'); w('M620 380V490','wk'); w('M815 380V490','wk')
-    b(400,425,190,48,'Pumps and fans','− wires to −; diode across each'); w('M495 473V490','wk'); t(180,508,'− bar on the terminal strip: every black wire ends here. Diode stripe faces +.')
+    b(400,425,190,48,'Pumps and fans','− wires to −; diode across each'); w('M495 473V490','wk'); t(180,508,'Black: terminal ways 1 to 7, linked together. Red after the lid relay: ways 8 to 12, linked together. Diode stripe faces +.')
     return d.svg()

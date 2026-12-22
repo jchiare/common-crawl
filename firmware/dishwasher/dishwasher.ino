@@ -60,7 +60,7 @@ void loop() {
   digitalWrite(PIN_LED, o.led);
 
   if (cycle.state != lastState) {                       // log for your beta notes
-    static const char* const names[] = {"IDLE","WASH","CHECK","DRAIN1","FILL","RINSE","DRAIN2","DRY","DONE","FAULT"};
+    static const char* const names[] = {"IDLE","WASH","DRAIN1","FILL","RINSE","DRAIN2","DRY","DONE","FAULT"};
     Serial.print(now / 1000); Serial.print(" s  "); Serial.print(names[cycle.state]);
     if (cycle.state == FAULT) { Serial.print(" #"); Serial.print(cycle.fault); }
     Serial.println();

@@ -10,9 +10,7 @@ def joined(n,m): return (n in FORK and m in FORK) or {n,m} in fine
 for (n,a),(m,b) in itertools.combinations(box.items(),2):
     o=[min(a[2*i+1],b[2*i+1])-max(a[2*i],b[2*i]) for i in range(3)]
     if min(o)>.5 and not joined(n,m): bad.append((n,m,[round(q,1) for q in o]))
-def lean(P,c,a=math.atan2(12,50)):                                     # cups lean toward the bowls so the bases drain
-    q=P-c; return c+np.stack([q[:,0],q[:,1]*math.cos(a)-q[:,2]*math.sin(a),q[:,1]*math.sin(a)+q[:,2]*math.cos(a)],1)+[0,0,8]
-S={s.name:s.pts(3) for s in J.plates+J.bowls}; S.update({s.name:lean(s.pts(3),s.c) for s in J.cups})
+S={s.name:s.pts(3) for s in J.plates+J.bowls+J.cups}
 for s,P in S.items():
     for n,a in list(box.items())+[(q[0],q[1:]) for q in J.cutlery()]:
         k=((P>[a[0],a[2],a[4]])&(P<[a[1],a[3],a[5]])).all(1)

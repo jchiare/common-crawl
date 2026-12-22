@@ -7,7 +7,7 @@
 #include <cstdio>
 #include <cstring>
 #include <functional>
-static const char* S[] = {"IDLE","WASH","CHECK","DRAIN1","FILL","RINSE","DRAIN2","DRY","DONE","FAULT"};
+static const char* S[] = {"IDLE","WASH","DRAIN1","FILL","RINSE","DRAIN2","DRY","DONE","FAULT"};
 static const char* F[] = {"none","no wash water","water lost","drain blocked","no rinse water"};
 static void run(Plant& p, double sec, std::function<void()> each = nullptr) { for (int i = 0; i < sec * 50; i++) { p.tick(20); if (each) each(); } }
 static void press(Plant& p, double sec = .3) { p.button = false; run(p, 1.5); p.button = true; run(p, sec); p.button = false; run(p, .2); }
