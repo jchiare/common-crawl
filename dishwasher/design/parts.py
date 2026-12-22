@@ -11,7 +11,7 @@ TOE_X = 14                                                             # stops t
 PINS = [(x-11, s*92, 87, 'plate front') for x in XS('plate') for s in (-1, 1)] \
      + [(x+5.5, s*66, 27, 'plate back') for x in XS('plate') for s in (-1, 1)] \
      + [(x-2, s*66, 87, 'bowl front') for x in XS('bowl') for s in (-1, 1)] \
-     + [(x+32.5, s*66, 27, 'bowl back') for x in XS('bowl') for s in (-1, 1)] \
+     + [(x+36, s*66, 47, 'bowl back') for x in XS('bowl') for s in (-1, 1)] \
      + [(x+TOE_X, s*62, 14, 'bowl toe') for x in XS('bowl') for s in (-1, 1)] \
      + [(x+24*np.cos(a), P['cup_y']+24*np.sin(a), P['cup_lift']+P['cup_h']-1, 'cup') for x in XS('cup') for a in np.radians((90, 210, 330))]
 CUP_HOLES = [(x, P['cup_y']) for x in XS('cup')]                       # 1-1/2 in hole saw

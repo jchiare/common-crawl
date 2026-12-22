@@ -31,12 +31,12 @@
 <circle cx="824" cy="108" r="3.20" fill="#111" stroke="#111" stroke-width="1.2"/>
 <circle cx="916" cy="108" r="3.20" fill="#111" stroke="#111" stroke-width="1.2"/>
 <circle cx="1008" cy="108" r="3.20" fill="#111" stroke="#111" stroke-width="1.2"/>
-<circle cx="617.0" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="709.0" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="801.0" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="893.0" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="985.0" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="1077.0" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="624" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="716" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="808" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="900" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="992" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="1084" cy="108" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <circle cx="580" cy="100" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <circle cx="672" cy="100" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <circle cx="764" cy="100" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
@@ -95,12 +95,12 @@
 <circle cx="824" cy="528" r="3.20" fill="#111" stroke="#111" stroke-width="1.2"/>
 <circle cx="916" cy="528" r="3.20" fill="#111" stroke="#111" stroke-width="1.2"/>
 <circle cx="1008" cy="528" r="3.20" fill="#111" stroke="#111" stroke-width="1.2"/>
-<circle cx="617.0" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="709.0" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="801.0" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="893.0" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="985.0" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<circle cx="1077.0" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="624" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="716" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="808" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="900" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="992" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<circle cx="1084" cy="528" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <circle cx="580" cy="536" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <circle cx="672" cy="536" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
 <circle cx="764" cy="536" r="3.20" fill="#fff" stroke="#111" stroke-width="1.2"/>
@@ -409,4 +409,4 @@
 <circle cx="734" cy="1202" r="6.40" fill="#fff" stroke="#b3401f" stroke-width="2"/>
 <text x="734" y="1240" font-size="11.5" fill="#b3401f" text-anchor="middle">332</text>
 <text x="70" y="1302" font-size="12.5" fill="#1c2733" text-anchor="start">Black dot: 1/8 in hole, tall pin.   White dot: 1/8 in hole, short pin.   Red circle: 1/4 in bolt hole.</text>
-<text x="70" y="1334" font-size="12.5" fill="#1c2733" text-anchor="start">Pins: plate/bowl tall 100 long (87 shows), short 40 long (27 shows), bowl toe 27 long (14 shows), cup 121 long (108 shows).</text></svg>
+<text x="70" y="1334" font-size="12.5" fill="#1c2733" text-anchor="start">Pins: plate/bowl tall 100 long (87 shows), plate back 40 long (27 shows), bowl back 60 long (47 shows), bowl toe 27 long (14 shows), cup 121 long (108 shows).</text></svg>

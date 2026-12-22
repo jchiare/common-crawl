@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Countertop dishwasher: one full cycle</title>
+<meta name="claude:search" content="Animated simulator of a home-built 12 volt countertop dishwasher. Play one full cycle from wash to dry, or break something, such as a blocked drain or a leak, and watch the real Arduino firmware react. Two line drawings of the machine, a cycle progress bar and a log. Also called a firmware simulator or digital twin.">
 <meta name="description" content="Animated simulator of a 12 V home-built countertop dishwasher. The real Arduino firmware runs inside the page.">
 <style>
 :root{--bg:#f3f5f6;--panel:#fff;--ink:#18242d;--soft:#5b6a75;--line:#d3dade;--water:#2b8fc4;--water2:#9fd3ee;--on:#c96a12;--good:#2a7d55;--bad:#b83a2b;--board:#e6dfcb;--pipe:#cdb787;--tub:#fafcfd;--plate:#2f6fb3;--bowl:#23866a;--cup:#7d55ab;--cutlery:#9a6a16;color-scheme:light}
@@ -135,8 +136,8 @@ function draw() {
   el(air, 'path', {d:'M-150 -380 V-200 M-150 -200 C-150 -100 130 -20 130 -200 V-430'}); el(lid, 'line', {x1:-45, x2:-45, y1:-309, y2:-200, stroke:'var(--soft)', 'stroke-width':3});
   // rinse jug, sink, light
   el(f, 'rect', {x:-428, y:-170, width:76, height:150, fill:'var(--tub)', stroke:ink, 'stroke-width':2}); el(f, 'rect', {id:'jug', x:-426, width:72, y:-20, height:0, fill:'var(--water2)'}); el(f, 'text', {class:'lbl', x:-390, y:-2, 'text-anchor':'middle'}).textContent = 'rinse jug';
-  el(f, 'path', {id:'hoseR', d:'M-390 -40 V-330 H-300 V-300', fill:'none', stroke:'var(--soft)', 'stroke-width':6, 'stroke-linejoin':'round'});
-  el(f, 'path', {id:'hoseD', d:'M-262 -20 V-345 H-338 V40', fill:'none', stroke:'var(--soft)', 'stroke-width':6, 'stroke-linejoin':'round', opacity:.8}); el(f, 'text', {class:'lbl', x:-330, y:54}).textContent = 'to the sink';
+  el(f, 'path', {id:'hoseR', d:'M-390 -40 V-288 H-262 V-262', fill:'none', stroke:'var(--soft)', 'stroke-width':6, 'stroke-linejoin':'round'});
+  el(f, 'path', {id:'hoseD', d:'M-250 -20 V-296 H-338 V40', fill:'none', stroke:'var(--soft)', 'stroke-width':6, 'stroke-linejoin':'round', opacity:.8}); el(f, 'text', {class:'lbl', x:-330, y:54}).textContent = 'to the sink';
   el(f, 'circle', {id:'light', cx:318, cy:20, r:13, fill:'var(--tub)', stroke:ink, 'stroke-width':3}); el(f, 'text', {class:'lbl', x:318, y:54, 'text-anchor':'middle'}).textContent = 'START';
   el(f, 'path', {d:'M-300 28 H290', stroke:ink, 'stroke-width':4});
   // end view

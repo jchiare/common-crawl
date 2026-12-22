@@ -1,10 +1,10 @@
 board,hole,from_left_end_mm,from_front_edge_mm,drill,pin_length_mm
-A,bowl back,273.5,116.0,1/8 in,40
-A,bowl back,319.5,116.0,1/8 in,40
-A,bowl back,365.5,116.0,1/8 in,40
-A,bowl back,411.5,116.0,1/8 in,40
-A,bowl back,457.5,116.0,1/8 in,40
-A,bowl back,503.5,116.0,1/8 in,40
+A,bowl back,277.0,116.0,1/8 in,60
+A,bowl back,323.0,116.0,1/8 in,60
+A,bowl back,369.0,116.0,1/8 in,60
+A,bowl back,415.0,116.0,1/8 in,60
+A,bowl back,461.0,116.0,1/8 in,60
+A,bowl back,507.0,116.0,1/8 in,60
 A,bowl front,239.0,116.0,1/8 in,100
 A,bowl front,285.0,116.0,1/8 in,100
 A,bowl front,331.0,116.0,1/8 in,100
@@ -61,12 +61,12 @@ A,tie bolt,231.0,62.0,1/4 in,
 A,tie bolt,231.0,107.0,1/4 in,
 A,tie bolt,526.0,62.0,1/4 in,
 A,tie bolt,526.0,107.0,1/4 in,
-B,bowl back,273.5,11.0,1/8 in,40
-B,bowl back,319.5,11.0,1/8 in,40
-B,bowl back,365.5,11.0,1/8 in,40
-B,bowl back,411.5,11.0,1/8 in,40
-B,bowl back,457.5,11.0,1/8 in,40
-B,bowl back,503.5,11.0,1/8 in,40
+B,bowl back,277.0,11.0,1/8 in,60
+B,bowl back,323.0,11.0,1/8 in,60
+B,bowl back,369.0,11.0,1/8 in,60
+B,bowl back,415.0,11.0,1/8 in,60
+B,bowl back,461.0,11.0,1/8 in,60
+B,bowl back,507.0,11.0,1/8 in,60
 B,bowl front,239.0,11.0,1/8 in,100
 B,bowl front,285.0,11.0,1/8 in,100
 B,bowl front,331.0,11.0,1/8 in,100

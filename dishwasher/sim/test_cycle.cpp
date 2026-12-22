@@ -108,9 +108,25 @@ void tests() {
     r.press(); CHECK(r.c.fault == NO_WATER); r.load(); r.press(); CHECK(r.c.state == WASH);
   });
   test("rack lifted out early while drying: the next load gets a full wash, not just the fan", [](Rig& r, bool& ok) {
-    r.load(); r.press(); CHECK(r.until(DRY, 900)); r.run(1200); r.p.lid_closed = false; r.run(3600); CHECK(r.c.state == PAUSED);
+    r.load(); r.press(); CHECK(r.until(DRY, 900)); r.run(1200); r.p.lid_closed = false; r.run(300); CHECK(r.c.state == PAUSED);
     r.p.soil_g = 25; r.p.jug_l = 5; r.load(); r.p.lid_closed = true; r.press(); CHECK(r.c.state == WASH);
     CHECK(r.until(DONE, 6000)); CHECK(r.p.soil_g < 1 && r.p.jug_l < 0.1f);
+  });
+  test("lid left off for an hour: it starts over, so dirty dishes without water are refused", [](Rig& r, bool& ok) {
+    r.load(); r.press(); CHECK(r.until(DRY, 900)); r.p.lid_closed = false; r.run(3600); CHECK(r.c.state == IDLE);
+    r.p.lid_closed = true; r.press(); CHECK(r.c.fault == NO_WATER);
+  });
+  test("lid opened in the second drain, dishes swapped an hour later: never called CLEAN; emptied, then a full wash", [](Rig& r, bool& ok) {
+    r.load(); r.press(); CHECK(r.until(DRAIN_2, 900)); r.run(20); r.p.lid_closed = false; r.run(3600);
+    r.p.soil_g = 25; r.p.jug_l = 5; r.load(); r.p.lid_closed = true; r.press(); CHECK(r.c.fault == BAD_TEMP);   // old cold water left in the tub
+    r.press(3.2f); CHECK(r.until(IDLE, 200)); r.load(); r.press(); CHECK(r.c.state == WASH); CHECK(r.until(DONE, 6500)); CHECK(r.p.soil_g < 1);
+  });
+  test("too little water (1 to 2 L) is noticed: 3 blinks, not CLEAN", [](Rig&, bool& ok) {
+    for (float l : {1.0f, 1.5f, 2.0f}) { Rig q; q.load(); q.p.sump_l = l; q.press(); CHECK(q.until(FAULT, 300)); CHECK(q.c.fault == LOW_WATER || q.c.fault == NO_WATER); }
+  });
+  test("3 blinks, then more water poured in: it is kept, and one START washes", [](Rig& r, bool& ok) {
+    r.load(); r.p.sump_l = 1.6f; r.press(); CHECK(r.until(FAULT, 240)); r.run(120); r.p.lid_closed = false; r.run(20); CHECK(!r.out.beep);
+    r.load(); r.p.lid_closed = true; float l = r.p.sump_l; r.run(60); CHECK(r.p.sump_l > l - 0.1f); r.press(); CHECK(r.c.state == WASH);
   });
   test("lid peeked at while drying: START carries on drying", [](Rig& r, bool& ok) {
     r.load(); r.press(); CHECK(r.until(DRY, 900)); r.run(600); r.p.lid_closed = false; r.run(20); r.p.lid_closed = true; r.press(); CHECK(r.c.state == DRY); CHECK(r.c.in_state_ms > 600000);

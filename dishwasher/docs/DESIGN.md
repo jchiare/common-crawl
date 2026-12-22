@@ -5,8 +5,8 @@
 | Question | My answer |
 |---|---|
 | Country, water and power? | USA. Hot tap about 49 °C (120 °F). Kitchen outlet with GFCI |
-| How big can it be? | 1016 x 508 mm of counter including the leak tray, about 480 mm tall, plus clear space above to lift the rack out. It does not fit under standard 18 in wall cabinets |
-| Are two full units achievable? | Yes, for about $950 in machine parts and twice the counter. Not worth it: the second rack gives most of the benefit for about $45 plus a second set of dishes |
+| How big can it be? | About 1200 x 510 mm of counter: the 1016 x 508 mm leak tray plus the electronics box beside it. It is about 480 mm tall, plus clear space above to lift the rack out. It does not fit under standard 18 in wall cabinets |
+| Are two full units achievable? | Yes, for about $1000 in machine parts and twice the counter. Not worth it: the second rack gives most of the benefit for about $45 plus a second set of dishes |
 | Which dishes? | Corelle 8.5 in plates and 18 oz bowls, 10 oz steel cups, Acopa Edgewood cutlery |
 | How dirty? | Scraped, eaten from within the hour. No baked-on food, no pans |
 | Which detergent? | Powder or gel for automatic dishwashers, about 1 teaspoon. Never hand soap (foam) or pods (too strong for 5 L) |
@@ -24,9 +24,11 @@
 
 **Dirty sides look down.** Plates lean 8° and bowls 20°, so the floor pipes' jets hit the eating side and dirty water falls off. My first layout leaned them the other way, and the jets could reach only a third of some plates.
 
+**One bilge pump that sits in the water.** It moves 38 L/min for $59, needs no outside plumbing, and runs on 12 V. I rejected small diaphragm pumps: they have more pressure but move too little water to rinse 36 pieces at once.
+
 **125 drilled holes in plain pipe.** Each hole goes straight in at a set place and angle, so a drill and a paper template are enough. I rejected spray arms (they need spinning seals) and bought nozzles (about $2 each).
 
-**Dishes straddle a gap in the rack.** Round things roll. A plate or bowl sitting across a 110 mm gap between two boards cannot, and the gap lets the jets through. Tall pins in front hold the lean and short pins stop it kicking back. Each bowl also has two toe pins, because on its own it wants to slide forward and tip upright.
+**Dishes straddle a gap in the rack.** Round things roll. A plate or bowl sitting across a 110 mm gap between two boards cannot, and the gap lets the jets through. I rejected a solid board with cut slots, because it would block the floor jets. Tall pins in front hold the lean and short pins stop it kicking back. Each bowl also has two toe pins, because on its own it wants to slide forward and rock upright, out of the jets.
 
 **One relay cuts all motor power when the lid is off.** It is wired straight to the lid switches, so it works even if the software crashes. The Arduino reads the same switches separately, so if that relay ever welds shut the software still stops the motors. I rejected a lid sensor that only told the Arduino.
 
@@ -74,16 +76,16 @@ The jets are traced as curves, because a slow jet crossing the whole tub sags ab
 
 | Surface | Perfect build | Sloppy build |
 |---|---|---|
-| Plate, eating side | 78% | 75% |
-| Plate, back | 50% | 49% |
-| Bowl, inside | 84% | 78% |
-| Bowl, outside | 58% | 64% |
-| Cup, inside | 88% | 95% |
+| Plate, eating side | 83% | 75% |
+| Plate, back | 49% | 48% |
+| Bowl, inside | 83% | 79% |
+| Bowl, outside | 60% | 63% |
+| Cup, inside | 98% | 96% |
 | Cup, outside | 28% | 25% |
-| Cutlery, one face | 81% | 70% |
-| Cutlery, other face | 94% | 83% |
+| Cutlery, one face | 73% | 63% |
+| Cutlery, other face | 95% | 84% |
 
-**So the answer to "does a jet reach every surface?" is no.** The eating sides are mostly covered. The backs, which mostly carry splashes, need help from water bouncing around the tub. The weak spots are cup rims and a few pieces of cutlery: in a perfect build one spoon gets no direct jet on one face, because plate 6 hides it, and drilling errors will add a few more. Check those first in weeks 4 and 7.
+**So the answer to "does a jet reach every surface?" is no.** The eating sides are mostly covered. The backs, which mostly carry splashes, need help from water bouncing around the tub. The weak spots are cup rims and a few pieces of cutlery: in a perfect build one spoon gets no direct jet on one face, because plate 6 hides it, one other cutlery jet only grazes its target, and drilling errors will add a few more. Check those first in weeks 4 and 7.
 
 ### Drying: 25 minutes for cutlery, 75 for cups
 
@@ -104,7 +106,7 @@ Drying in 7 minutes would need about 220 W reaching the dishes with nothing lost
 
 ## 4. My review of my own design
 
-I reviewed it myself, then had five separate checks done on the geometry, wiring, firmware, physics and documents. They found several faults that would have stopped the build.
+I reviewed it myself, then had eight separate checks done in two rounds on the geometry, wiring, firmware, physics and documents. They found several faults that would have stopped the build.
 
 | Found | Fixed how |
 |---|---|
@@ -125,6 +127,8 @@ I reviewed it myself, then had five separate checks done on the geometry, wiring
 | Sharp knives | Blade down in the slots. An adult loads them |
 | Tub sliding off its blocks | Blocks are screwed down, with stop blocks on the two low sides |
 | Pump starting could trip the power brick | 8.5 A brick, one motor at a time. **Test this in week 1** |
+| Too little water: the pump gulps air, washes badly, and says CLEAN | The float now drops at 1.5 L, before the pump runs dry, and gives 3 blinks. Tested |
+| Lid left off for a while, then dirty dishes loaded | After 10 minutes with the lid off the cycle is forgotten and starts over. Tested |
 | Small holes clog | Mesh fence round the pumps. Every pipe has a pull-off end cap |
 | Mouldy hoses and water left in the corner | About 0.1 to 0.2 L stays behind. Leave the lid off after unloading, and wipe the corner weekly |
 

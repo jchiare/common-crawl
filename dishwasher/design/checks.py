@@ -17,7 +17,7 @@ def wedge(V):
 print('1 WATER')
 print('  5 L wash + 5 L rinse = 10 L.  Held in pipes, air and on surfaces while spraying: about 1.4 L (guess), so 3.6 L in the tub')
 up = 145*np.tan(np.radians(P['tilt'])) + 55*np.tan(np.radians(P['tilt_y']))     # floor rise from the corner to the middle of the wash pump
-print('  litres in tub: (depth in the corner, depth at the wash pump) mm:', {v: (round(wedge(v)), round(max(0, wedge(v)-up))) for v in (.2, .7, 2, 3, 3.6, 4.6, 5, 10)}, '. Rim is about 300 mm up')
+print('  litres in tub: (depth in the corner, depth at the wash pump) mm:', {v: (round(wedge(v)), round(max(0, wedge(v)-up))) for v in (.2, .7, 1.5, 2, 3, 3.6, 4.6, 5, 10)}, '. Rim is about 300 mm up')
 print(f'  carry-over: 0.4 L of wash water left before the rinse -> {0.4/5.4:.0%} of the detergent and soil left in the rinse')
 
 print('2 TEMPERATURE')

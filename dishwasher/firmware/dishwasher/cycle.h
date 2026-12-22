@@ -18,7 +18,7 @@ struct Settings {
   uint16_t wash_s       = 240;   // spray with detergent
   uint16_t rinse_s      = 60;    // spray with clean water
   uint16_t fill_s       = 60;    // jug pump on-time; long enough to empty the jug
-  uint16_t drain_tail_s = 20;    // keep draining after the float drops
+  uint16_t drain_tail_s = 30;    // keep draining after the float drops
   uint16_t drain_max_s  = 90;    // float still up after this = blocked drain
   uint16_t dry_s        = 4500;  // fan on-time; cups dry last. Change it once you have weighed dishes dry
   uint8_t  low_water_s  = 10;    // float down this long while spraying = leak
@@ -121,6 +121,7 @@ class Cycle {
         break;
 
       case PAUSED:                       // close the lid AND press START to carry on
+        if (after(600)) { go(IDLE); break; }   // open for 10 minutes: the dishes may have been swapped, so start over
         if (short_press_ && in.lid_closed) {
           if (resume_state_ == DRY && in.float_up) { start(in); break; }   // water during drying = a new load
           State s = resume_state_;
@@ -131,10 +132,10 @@ class Cycle {
         break;
 
       case FAULT:
-        if (fault == LOW_WATER && !in.lid_closed) in_state_ms = 0;         // the pump-out starts again when the lid is back on
+        if (fault == LOW_WATER && !in.lid_closed && !after(set.drain_max_s)) in_state_ms = 0;   // unfinished pump-out starts again when the lid is back on
         if (short_press_ && in.lid_closed) {
           State s = retry_state_;
-          bool recheck = s == IDLE && fault != LOW_WATER;
+          bool recheck = s == IDLE && (fault != LOW_WATER || after(set.drain_max_s));
           go(s);
           if (recheck) start(in);
         }
@@ -205,9 +206,9 @@ class Cycle {
       o.beep  = in_state_ms < 1500 && (in_state_ms / 250) % 2 == 0;
     }
     if (state == FAULT) {
-      uint32_t slot = (in_state_ms / 300) % (2u * fault + 4);
+      uint32_t slot = (clock_ms_ / 300) % (2u * fault + 4);
       o.light = slot < 2u * fault && slot % 2 == 0;
-      o.beep  = o.light && in_state_ms < 10000;     // beep for 10 s, then only blink
+      o.beep  = o.light && in.lid_closed && in_state_ms < 10000;     // beep for 10 s, then only blink
     }
     return o;
   }

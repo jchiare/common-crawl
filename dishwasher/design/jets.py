@@ -80,7 +80,7 @@ class Scene:
         """Follow a jet leaving o along d at v m/s, sagging under gravity, in short straight steps.
         First hit: (surface id, point, sine of the impact angle, path length mm, direction at impact) or None."""
         if self.blocked_by_board(o, d): return None
-        far = 0.; g = np.array([0, 0, -9810.]); vel = d*v*1000; dt = .03/v              # 30 mm steps
+        far = 0.; g = self.down*9810; vel = d*v*1000; dt = .03/v              # 30 mm steps
         for _ in range(16):
             new = vel + g*dt; step = (vel+new)/2*dt; L = float(np.linalg.norm(step)); h = self._ray(o, step/L, L, far == 0)
             if h: return h[0], h[1], h[2], far+h[3], step/L

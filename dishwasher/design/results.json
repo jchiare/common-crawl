@@ -12,60 +12,60 @@
  },
  "coverage": {
   "plate dirty side": {
-   "worst": 0.78,
-   "mean": 0.78,
-   "mean_easy": 0.91,
-   "sloppy_mean": 0.745,
-   "sloppy_min": 0.701
+   "worst": 0.831,
+   "mean": 0.831,
+   "mean_easy": 0.93,
+   "sloppy_mean": 0.755,
+   "sloppy_min": 0.706
   },
   "plate back": {
-   "worst": 0.5,
-   "mean": 0.5,
-   "mean_easy": 0.643,
-   "sloppy_mean": 0.486,
-   "sloppy_min": 0.43
+   "worst": 0.493,
+   "mean": 0.493,
+   "mean_easy": 0.626,
+   "sloppy_mean": 0.482,
+   "sloppy_min": 0.418
   },
   "bowl dirty side": {
-   "worst": 0.843,
-   "mean": 0.843,
-   "mean_easy": 0.914,
-   "sloppy_mean": 0.782,
-   "sloppy_min": 0.627
+   "worst": 0.828,
+   "mean": 0.828,
+   "mean_easy": 0.92,
+   "sloppy_mean": 0.786,
+   "sloppy_min": 0.631
   },
   "bowl back": {
-   "worst": 0.58,
-   "mean": 0.58,
-   "mean_easy": 0.888,
-   "sloppy_mean": 0.637,
-   "sloppy_min": 0.542
+   "worst": 0.6,
+   "mean": 0.6,
+   "mean_easy": 0.787,
+   "sloppy_mean": 0.629,
+   "sloppy_min": 0.526
   },
   "cup dirty side": {
-   "worst": 0.876,
-   "mean": 0.876,
-   "mean_easy": 0.964,
-   "sloppy_mean": 0.954,
-   "sloppy_min": 0.915
+   "worst": 0.978,
+   "mean": 0.978,
+   "mean_easy": 0.983,
+   "sloppy_mean": 0.96,
+   "sloppy_min": 0.896
   },
   "cup back": {
-   "worst": 0.284,
-   "mean": 0.284,
-   "mean_easy": 0.375,
-   "sloppy_mean": 0.246,
-   "sloppy_min": 0.205
+   "worst": 0.285,
+   "mean": 0.285,
+   "mean_easy": 0.374,
+   "sloppy_mean": 0.248,
+   "sloppy_min": 0.197
   },
   "cutlery face A": {
    "worst": 0.0,
-   "mean": 0.805,
-   "mean_easy": 0.877,
-   "sloppy_mean": 0.704,
-   "sloppy_min": 0.586
+   "mean": 0.728,
+   "mean_easy": 0.816,
+   "sloppy_mean": 0.632,
+   "sloppy_min": 0.351
   },
   "cutlery face B": {
-   "worst": 0.89,
-   "mean": 0.938,
+   "worst": 0.912,
+   "mean": 0.95,
    "mean_easy": 0.997,
-   "sloppy_mean": 0.826,
-   "sloppy_min": 0.618
+   "sloppy_mean": 0.836,
+   "sloppy_min": 0.615
   }
  },
  "area_m2": {

@@ -150,7 +150,7 @@ def boards():
         for h in hs: s.circ(X0+h-y0, y+10, 3.2, '#fff', DIM, 2); s.text(X0+h-y0, y-9, f'{h-y0:.0f}', 11.5, DIM)
         y -= 42
     s.text(X0, y+2, 'Black dot: 1/8 in hole, tall pin.   White dot: 1/8 in hole, short pin.   Red circle: 1/4 in bolt hole.', 12.5, a='start')
-    s.text(X0, y-14, 'Pins: plate/bowl tall 100 long (87 shows), short 40 long (27 shows), bowl toe 27 long (14 shows), cup 121 long (108 shows).', 12.5, a='start'); s.save('4-rack-boards.svg')
+    s.text(X0, y-14, 'Pins: plate/bowl tall 100 long (87 shows), plate back 40 long (27 shows), bowl back 60 long (47 shows), bowl toe 27 long (14 shows), cup 121 long (108 shows).', 12.5, a='start'); s.save('4-rack-boards.svg')
 
 def cutplan():
     s = Svg(-20, -40, 640, 500, 'Cutting plan for one 24 x 18 in board', 1.7)
@@ -210,7 +210,7 @@ def wiring():
     box(300, 240, 300, 100, '4-relay board (12 V coils)', 'COM of all four to MOTOR POWER|DC+ to +12 V, DC- to ground|all four jumpers on H (high trigger)'); wire([(330, 375), (330, 340)], V, 4)
     for i, (n, sub) in enumerate((('Wash pump', 'Rule 27DA, 3.7 A'), ('Drain pump', 'small 12 V'), ('Rinse pump', 'small 12 V'), ('Fan', '120 mm, 0.3 A'))):
         x = 300+i*150; box(x, 95, 130, 62, n, sub, '#e8f3ec'); wire([(330+i*80, 240), (330+i*80, 205-i*9), (x+65, 205-i*9), (x+65, 157)], V, 3 if i else 4); s.text(334+i*80, 226, f'NO{i+1}', 11.5, V, 'start'); wire([(x+30, 95), (x+30, 55)], K, 3); s.text(x+100, 78, 'diode', 11)
-    wire([(90, 480), (90, 55), (850, 55)], K, 4); s.text(470, 38, 'GROUND (screw strip): brick -, Uno GND, relay board DC-, master relay 85, sensor GND, all motor minus wires', 13)
+    wire([(90, 480), (90, 55), (850, 55)], K, 4); s.text(470, 38, 'GROUND (screw strip): minus of brick, Uno, relay board (DC-), master relay (85), sensor, probe, button light, buzzer and all motors', 13)
     box(20, 95, 235, 330, 'Arduino Uno + screw shield', '')
     pins = [('VIN', '+12 V after the fuse', R), ('GND', 'ground', K), ('5V', 'probe +', R), ('D2', 'START button to GND', S_), ('D3', 'float switch to GND', S_), ('D4', 'temperature probe data', S_), ('D5', 'relay IN1: wash', S_), ('D6', 'relay IN2: drain', S_), ('D7', 'relay IN3: rinse', S_), ('D8', 'relay IN4: fan', S_), ('D9', 'button ring light +', S_), ('D10', 'buzzer +', S_), ('A0', 'voltage sensor S', S_)]
     for i, (p, t, c) in enumerate(pins): s.text(34, 385-i*22, p, 13, c, 'start', b=True); s.text(72, 385-i*22, t, 12, a='start')

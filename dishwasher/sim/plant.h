@@ -45,7 +45,7 @@ struct Plant {
   bool  float_up() const {
     if (float_stuck_up) return true;
     if (float_stuck_down) return false;
-    return depth_mm() > 25;                          // set the float to lift at 25 mm
+    return depth_mm() > 35;                          // set the float to drop at 35 mm (1.5 L), before the wash pump sucks air
   }
   float dish_film() const { float s = 0; for (int i = 0; i < 4; i++) s += g[i].film; return s; }
 
