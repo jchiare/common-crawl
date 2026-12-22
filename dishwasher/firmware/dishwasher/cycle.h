@@ -20,9 +20,9 @@ struct Settings {
   uint16_t fill_s       = 60;    // jug pump on-time; long enough to empty the jug
   uint16_t drain_tail_s = 20;    // keep draining after the float drops
   uint16_t drain_max_s  = 90;    // float still up after this = blocked drain
-  uint16_t dry_s        = 3600;  // fan on-time; shorten it once you have weighed dishes dry
+  uint16_t dry_s        = 4500;  // fan on-time; cups dry last. Change it once you have weighed dishes dry
   uint8_t  low_water_s  = 10;    // float down this long while spraying = leak
-  float    min_start_c  = 45.0f; // the cold dishes and tub steal about 9 C from the fill
+  float    min_start_c  = 42.0f; // 49 C tap water reads about 45 C once it has run over the cold rack
   float    max_start_c  = 62.0f; // hotter than this can scald and hurts the pumps
 };
 
@@ -35,15 +35,15 @@ enum State : uint8_t {
 enum Fault : uint8_t {
   NO_FAULT = 0,
   NO_WATER = 1,       // pressed START but the tub is empty
-  BAD_TEMP = 2,       // water too cold, too hot, or the probe is unplugged
-  LOW_WATER = 3,      // water disappeared while spraying: leak
+  BAD_TEMP = 2,       // water too cold, too hot, or the probe is unplugged (also checks the rinse water)
+  LOW_WATER = 3,      // water ran low while spraying: a leak, or too little poured in
   DRAIN_BLOCKED = 4,  // tub did not empty
   NO_RINSE = 5        // rinse jug was empty
 };
 
 struct Inputs {
   bool  button;       // START button held down
-  bool  lid_closed;   // true when the lid switch is feeding 12 V to the motors
+  bool  lid_closed;   // true when both lid switches are pressed
   bool  float_up;     // true when there is enough water for the wash pump
   float temp_c;       // water temperature; -127 means "probe not found"
 };
@@ -78,11 +78,7 @@ class Cycle {
 
     switch (state) {
       case IDLE:
-        if (short_press_ && in.lid_closed) {
-          if (!in.float_up) fail(NO_WATER, IDLE);
-          else if (!(in.temp_c >= set.min_start_c && in.temp_c <= set.max_start_c)) fail(BAD_TEMP, IDLE);
-          else go(WASH);
-        }
+        if (short_press_ && in.lid_closed) start(in);
         break;
 
       case WASH:
@@ -110,8 +106,9 @@ class Cycle {
 
       case FILL:
         if (after(set.fill_s)) {
-          if (in.float_up) go(RINSE);
-          else fail(NO_RINSE, FILL);     // refill the jug, press START, it carries on
+          if (!in.float_up) fail(NO_RINSE, FILL);            // refill the jug, press START, it carries on
+          else if (in.temp_c > set.max_start_c) fail(BAD_TEMP, DRAIN_1);   // scalding: START pumps it out, then fills again
+          else go(RINSE);
         }
         break;
 
@@ -125,6 +122,7 @@ class Cycle {
 
       case PAUSED:                       // close the lid AND press START to carry on
         if (short_press_ && in.lid_closed) {
+          if (resume_state_ == DRY && in.float_up) { start(in); break; }   // water during drying = a new load
           State s = resume_state_;
           uint32_t t = resume_ms_;
           go(s);
@@ -133,7 +131,13 @@ class Cycle {
         break;
 
       case FAULT:
-        if (short_press_ && in.lid_closed) { State s = retry_state_; go(s); }
+        if (fault == LOW_WATER && !in.lid_closed) in_state_ms = 0;         // the pump-out starts again when the lid is back on
+        if (short_press_ && in.lid_closed) {
+          State s = retry_state_;
+          bool recheck = s == IDLE && fault != LOW_WATER;
+          go(s);
+          if (recheck) start(in);
+        }
         break;
     }
     return outputs(in);
@@ -155,6 +159,11 @@ class Cycle {
     state = s;
     in_state_ms = tail_ms_ = low_ms_ = 0;
     if (s != FAULT) fault = NO_FAULT;
+  }
+  void start(const Inputs& in) {
+    if (!in.float_up) fail(NO_WATER, IDLE);
+    else if (!(in.temp_c >= set.min_start_c && in.temp_c <= set.max_start_c)) fail(BAD_TEMP, IDLE);
+    else go(WASH);
   }
   void fail(Fault f, State retry) { retry_state_ = retry; go(FAULT); fault = f; }
 
@@ -186,12 +195,13 @@ class Cycle {
       o.drain = is_drain(state) ||
                 (state == FAULT && fault == LOW_WATER && in_state_ms < set.drain_max_s * 1000UL);
     }
-    // One light:  solid = running    slow blink = CLEAN    fast blink = lid open, waiting
-    //             N blinks then a gap = fault N            off = idle
+    // One light:  solid = running    3 s on, 3 s off = CLEAN    fast blink = lid open, waiting
+    //             N short blinks then a gap = fault N        off = idle, NOT clean
+    if (state == IDLE && held_ms_ > 0 && !in.lid_closed) o.light = (clock_ms_ / 125) % 2;   // flicker: "shut the lid"
     if (is_running(state)) o.light = true;
     if (state == PAUSED)   o.light = (clock_ms_ / 250) % 2;
     if (state == DONE) {
-      o.light = (in_state_ms / 1500) % 2 == 0;
+      o.light = (in_state_ms / 3000) % 2 == 0;
       o.beep  = in_state_ms < 1500 && (in_state_ms / 250) % 2 == 0;
     }
     if (state == FAULT) {

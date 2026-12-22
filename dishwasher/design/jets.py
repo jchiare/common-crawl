@@ -4,7 +4,7 @@ Every hole is drilled straight through one wall of a pipe that runs along X, so 
 jet is fully described by (pipe, x, angle round the pipe). Nothing is drilled at a slant.
 
 Coverage model (deliberately simple and on the low side):
-  1. Cast the jet as a straight ray. The first dish it meets is the one it washes.
+  1. Follow the jet as it leaves the hole and sags under gravity. The first dish it meets is the one it washes.
   2. At the impact point it wets a patch of half-width W = 4/3 R, stretched 2x
      forwards when it lands at a shallow angle. R is the measured film-jump radius
      formula from Wilson / Aouad et al. (arXiv 2407.14555) for the worst contact angle.
@@ -26,13 +26,16 @@ def jump_radius(q_lpm, beta=90.):                       # mm
 PUMP_H = np.array([0, .61, .91, 1.22, 1.52, 1.83, 2.13, 2.44, 2.74, 3.05])
 PUMP_Q = np.array([72.5, 59.6, 52.7, 45.1, 38.8, 32.2, 24.9, 17.7, 9.8, 0])
 LOSS_M, LOSS_AT = 0.65, 39.                             # my estimate: metres lost in hose, tees and header at 39 L/min
-def operating_point(holes_mm, lift_m):
-    """Where the pump curve meets the holes. Returns (flow L/min, jet pressure bar, pipe loss m)."""
+def speed(bar): return float(np.sqrt(2*bar*1e5/RHO))      # m/s
+def operating_point(low, top, lift_m=.03, higher_m=.231):
+    """Where the pump curve meets the holes. low/top: hole sizes (mm) in the floor pipes and in the top pipes, which sit higher.
+    Returns (flow L/min, (bar at the floor pipes, bar at the top pipes), pipe loss m)."""
     for q in np.arange(5, 70, .05):
         loss = LOSS_M*(q/LOSS_AT)**2
         jet = np.interp(q, PUMP_Q[::-1], PUMP_H[::-1]) - lift_m - loss
         if jet <= 0: return None
-        if sum(jet_flow(d, jet*RHO*G/1e5) for d in holes_mm) <= q: return q, jet*RHO*G/1e5, loss
+        b = tuple(max(0, h)*RHO*G/1e5 for h in (jet, jet-higher_m))
+        if sum(jet_flow(d, b[0]) for d in low) + sum(jet_flow(d, b[1]) for d in top) <= q: return q, b, loss
 
 class Scene:
     def __init__(self, p=P):
@@ -73,15 +76,24 @@ class Scene:
                 if not (np.hypot(h[0]-cx, h[1]-p['cup_y']) < 17): return True
         return False
 
-    def cast(self, o, d):
-        """First hit: (surface id, point, sine of the impact angle) or None."""
+    def cast(self, o, d, v):
+        """Follow a jet leaving o along d at v m/s, sagging under gravity, in short straight steps.
+        First hit: (surface id, point, sine of the impact angle, path length mm, direction at impact) or None."""
         if self.blocked_by_board(o, d): return None
-        m = np.where((self.lo[:, 0] <= max(o[0], o[0]+400*d[0])) & (self.hi[:, 0] >= min(o[0], o[0]+400*d[0])))[0]
+        far = 0.; g = np.array([0, 0, -9810.]); vel = d*v*1000; dt = .03/v              # 30 mm steps
+        for _ in range(16):
+            new = vel + g*dt; step = (vel+new)/2*dt; L = float(np.linalg.norm(step)); h = self._ray(o, step/L, L, far == 0)
+            if h: return h[0], h[1], h[2], far+h[3], step/L
+            o, vel, far = o+step, new, far+L
+        return None
+
+    def _ray(self, o, d, L, first):
+        m = np.where((self.lo[:, 0] <= max(o[0], o[0]+L*d[0])) & (self.hi[:, 0] >= min(o[0], o[0]+L*d[0])))[0]
         v0, e1, e2 = self.v0[m], self.e1[m], self.e2[m]
         h = np.cross(d, e2); a = (e1*h).sum(1); ok = np.abs(a) > 1e-9
         f = np.where(ok, 1/np.where(ok, a, 1), 0); s = o - v0
         u = f*(s*h).sum(1); q = np.cross(s, e1); v = f*(d*q).sum(1); t = f*(e2*q).sum(1)
-        hit = ok & (u >= 0) & (v >= 0) & (u+v <= 1) & (t > 1)
+        hit = ok & (u >= 0) & (v >= 0) & (u+v <= 1) & (t > (1 if first else 0)) & (t <= L)
         if not hit.any(): return None
         i = np.where(hit)[0][np.argmin(t[hit])]
         k = self.tid[m[i]]; P0 = o + d*t[i]

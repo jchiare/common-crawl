@@ -1,68 +1,71 @@
 {
  "hydraulics": {
   "wash pump": [
-   125.0,
-   37.69999999999988,
-   0.0789608513200009,
-   0.6073888888888851
+   125,
+   37.94999999999988,
+   [
+    0.08863135381363726,
+    0.06624218701363727
+   ],
+   0.61547115384615
   ]
  },
  "coverage": {
   "plate dirty side": {
-   "worst": 0.824,
-   "mean": 0.824,
-   "mean_easy": 0.943,
-   "sloppy_mean": 0.766,
-   "sloppy_min": 0.728
+   "worst": 0.78,
+   "mean": 0.78,
+   "mean_easy": 0.91,
+   "sloppy_mean": 0.745,
+   "sloppy_min": 0.701
   },
   "plate back": {
-   "worst": 0.53,
-   "mean": 0.53,
-   "mean_easy": 0.692,
-   "sloppy_mean": 0.519,
-   "sloppy_min": 0.477
+   "worst": 0.5,
+   "mean": 0.5,
+   "mean_easy": 0.643,
+   "sloppy_mean": 0.486,
+   "sloppy_min": 0.43
   },
   "bowl dirty side": {
-   "worst": 0.847,
-   "mean": 0.847,
-   "mean_easy": 0.923,
-   "sloppy_mean": 0.764,
-   "sloppy_min": 0.652
+   "worst": 0.843,
+   "mean": 0.843,
+   "mean_easy": 0.914,
+   "sloppy_mean": 0.782,
+   "sloppy_min": 0.627
   },
   "bowl back": {
-   "worst": 0.689,
-   "mean": 0.689,
-   "mean_easy": 0.807,
-   "sloppy_mean": 0.707,
-   "sloppy_min": 0.629
+   "worst": 0.58,
+   "mean": 0.58,
+   "mean_easy": 0.888,
+   "sloppy_mean": 0.637,
+   "sloppy_min": 0.542
   },
   "cup dirty side": {
-   "worst": 1.0,
-   "mean": 1.0,
-   "mean_easy": 0.992,
-   "sloppy_mean": 0.958,
-   "sloppy_min": 0.881
+   "worst": 0.876,
+   "mean": 0.876,
+   "mean_easy": 0.964,
+   "sloppy_mean": 0.954,
+   "sloppy_min": 0.915
   },
   "cup back": {
-   "worst": 0.292,
-   "mean": 0.292,
-   "mean_easy": 0.385,
-   "sloppy_mean": 0.269,
-   "sloppy_min": 0.233
+   "worst": 0.284,
+   "mean": 0.284,
+   "mean_easy": 0.375,
+   "sloppy_mean": 0.246,
+   "sloppy_min": 0.205
   },
   "cutlery face A": {
    "worst": 0.0,
-   "mean": 0.814,
-   "mean_easy": 0.848,
-   "sloppy_mean": 0.602,
-   "sloppy_min": 0.428
+   "mean": 0.805,
+   "mean_easy": 0.877,
+   "sloppy_mean": 0.704,
+   "sloppy_min": 0.586
   },
   "cutlery face B": {
-   "worst": 0.921,
-   "mean": 0.951,
-   "mean_easy": 0.988,
-   "sloppy_mean": 0.825,
-   "sloppy_min": 0.636
+   "worst": 0.89,
+   "mean": 0.938,
+   "mean_easy": 0.997,
+   "sloppy_mean": 0.826,
+   "sloppy_min": 0.618
   }
  },
  "area_m2": {

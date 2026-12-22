@@ -59,7 +59,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 <section class="card" aria-label="Machine">
   <div class="views">
     <figure><svg id="front" role="img" aria-label="Machine from the front"></svg><figcaption>From the front. Plates on the left, bowls on the right, cups in front, cutlery behind.</figcaption></figure>
-    <figure><svg id="end" role="img" aria-label="Machine from the pump end"></svg><figcaption>From the end. Every jet is drawn where it really points.</figcaption></figure>
+    <figure><svg id="end" role="img" aria-label="Machine from the end away from the pumps"></svg><figcaption>From the right-hand end, looking towards the pumps. Every jet is drawn where it really points.</figcaption></figure>
   </div>
   <ol class="steps" id="steps"></ol>
   <div class="now">
@@ -99,14 +99,14 @@ figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 
 <section style="margin-top:20px">
   <h2>What is real here and what is a guess</h2>
-  <p>Real: the firmware, the dish and jet positions, and the pump, water and tub sizes. Guesses: how fast food comes off, how much water clings to the dishes, and how fast it dries. Drying is the weakest number, so read "about an hour" as somewhere between 25 minutes and 2 hours until you have weighed real dishes.</p>
+  <p>Real: the firmware, the dish and jet positions, and the pump, water and tub sizes. Guesses: how fast food comes off, how much water clings to the dishes, and how fast it dries. Drying is the weakest number, so read "plates in 40 minutes, cups in 75" as a rough guide until you have weighed real dishes.</p>
 </section>
 </main>
 <script>
 const SCENE = /*SCENE*/null;
 const WASM = "/*WASM*/";
 const NAMES = ['Ready','Wash','Drain','Rinse water in','Rinse','Drain','Dry','Clean','Paused','Emptying','Fault'];
-const STEPS = [[1,240,'Wash',3],[2,60,'Drain',1.4],[3,60,'Fill',1.2],[4,60,'Rinse',1.4],[5,60,'Drain',1.4],[6,3600,'Dry',4]];
+const STEPS = [[1,240,'Wash',3],[2,60,'Drain',1.4],[3,60,'Fill',1.2],[4,60,'Rinse',1.4],[5,60,'Drain',1.4],[6,4500,'Dry',4]];
 const FAULTS = {1:'No water in the tub: 1 blink',2:'Water too cold, too hot, or probe unplugged: 2 blinks',3:'Water vanished while spraying. Leak: 3 blinks, and it pumps the rest into the sink',4:'Tub did not empty: 4 blinks',5:'Rinse jug was empty: 5 blinks'};
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 let W, playing = false, lidOpen = false, last = 0, prev = {state:0, fault:0}, jetsF, jetsE;
@@ -155,12 +155,12 @@ function log(t) { const li = document.createElement('li'); li.innerHTML = `<time
 function press(sec) { W.button(1); W.step(sec); W.button(0); W.step(.1); note(); }
 function note() {
   const s = S(); if (s.state !== prev.state) {
-    if (s.state === 10) { log(FAULTS[s.fault]); } else log({0:'Ready',1:'Wash: hot water and detergent sprayed through 125 holes',2:'Wash water pumped into the sink',3:'Clean hot water pumped in from the jug',4:'Rinse spray',5:'Rinse water pumped into the sink',6:'Fan blows dry room air over the dishes',7:'Clean and dry. Slow blink until you open the lid',8:'Lid is open: every motor is off. Close it and press START',9:'Cancelled: emptying the tub'}[s.state]);
+    if (s.state === 10) { log(FAULTS[s.fault]); } else log({0:'Ready',1:'Wash: hot water and detergent sprayed through 125 holes',2:'Wash water pumped into the sink',3:'Clean hot water pumped in from the jug',4:'Rinse spray',5:'Rinse water pumped into the sink',6:'Fan blows dry room air over the dishes',7:'Clean. Long on, long off until you open the lid',8:'Lid is open: every motor is off. Close it and press START',9:'Cancelled: emptying the tub'}[s.state]);
     prev = s;
   }
 }
 function show(t) {
-  const s = S(), spray = s.wash && !$q('[data-f="4"]') && s.depth > 12;
+  const s = S(), spray = s.wash && !$q('[data-f="4"]') && s.depth > 30;
   const d = s.depth; $('wF').setAttribute('y', -d); $('wF').setAttribute('height', d); const m = Math.min(d * .75, 60); $('wE').setAttribute('y', -m); $('wE').setAttribute('height', m);
   for (const j of [jetsF, jetsE]) { j.style.display = spray ? '' : 'none'; j.setAttribute('stroke-dashoffset', 0); if (spray) j.style.strokeDashoffset = -t / 12; }
   const jh = 146 * s.jug / 5; $('jug').setAttribute('y', -22 - jh); $('jug').setAttribute('height', jh);
@@ -175,7 +175,7 @@ function show(t) {
 let reached = -1; const $q = sel => document.querySelector(sel + '[aria-pressed=true]');
 function frame(t) {
   const dt = Math.min(.1, (t - last) / 1000); last = t;
-  if (playing) { const s = S(); let v = +$('speed').value || (s.state === 6 ? 330 : [0, 7, 8, 10].includes(s.state) ? 1 : 15); let left = v * dt; while (left > 0) { const h = Math.min(left, 1); W.step(h); left -= h; note(); if (S().state === 6 !== (s.state === 6)) break; } }
+  if (playing) { const s = S(); let v = +$('speed').value || (s.state === 6 ? 400 : [0, 7, 8, 10].includes(s.state) ? 1 : 15); let left = v * dt; while (left > 0) { const h = Math.min(left, 1); W.step(h); left -= h; note(); if (S().state === 6 !== (s.state === 6)) break; } }
   show(t); requestAnimationFrame(frame);
 }
 function fresh() { W.reset(); $('log').innerHTML = ''; prev = {state:0, fault:0}; reached = -1; setLid(false); document.querySelectorAll('.f').forEach(b => b.setAttribute('aria-pressed', 'false')); }

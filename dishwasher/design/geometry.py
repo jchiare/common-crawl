@@ -22,11 +22,16 @@ P = dict(
     plate_x0=-212, plate_pitch=31, plate_yaw=0, plate_lean=8,
     bowl_x0=-24, bowl_pitch=46, bowl_yaw=0, bowl_lean=20,
     cup_x0=-224, cup_pitch=88, cup_y=-147, cup_lift=13, cup_tilt=0,
-    cut_x0=-64, cut_pitch=18.4, cut_y=133, cut_yaw=30, cut_foot=35, cut_bar_top=140,
+    cut_x0=-68.4, cut_pitch=17.4, cut_y=133, cut_yaw=30, cut_foot=39, cut_bar_top=140,
     pin_up=87,                                  # tall pin height above the board
     # pipes (axis positions)
-    F_y=-199, R_y=185, FR_z=280, B_z=49, B_ys=(-147, -32, 32),
+    F_y=-208, R_y=192, F_y0=-199, R_y0=185, FR_z=280, B_z=49, B_ys=(-147, -32, 32),
 )
+
+def cut_xs(p=None):
+    """Centre x of the 18 cutlery slots. Two sit left of the middle rack tie and sixteen right of it."""
+    p = p or P
+    return [p['cut_x0'] + (k*p['cut_pitch'] if k < 2 else 51.4 + (k-2)*p['cut_pitch']) for k in range(18)]
 
 def rot(axis, deg):
     a = np.radians(deg); c, s = np.cos(a), np.sin(a)
@@ -130,7 +135,7 @@ def cutlery(p):
         zs = np.arange(3, prof[-1, 0], 6.0)
         hw = np.interp(zs, prof[:, 0], prof[:, 1])
         us = np.linspace(-1, 1, 5)
-        base = np.array([p['cut_x0'] + k*p['cut_pitch'], p['cut_y'], p['cut_foot']])
+        base = np.array([cut_xs(p)[k], p['cut_y'], p['cut_foot']])
         across = np.array([np.sin(a), np.cos(a), 0]); n = np.array([np.cos(a), -np.sin(a), 0])
         pts = (base + zs[:, None, None]*np.array([0, 0, 1.]) + (hw[:, None]*us)[:, :, None]*across)
         sides = {}

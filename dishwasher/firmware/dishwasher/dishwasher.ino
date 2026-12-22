@@ -16,9 +16,9 @@ const uint8_t PIN_RINSE  = 7;   // relay IN3
 const uint8_t PIN_FAN    = 8;   // relay IN4
 const uint8_t PIN_LIGHT  = 9;   // 5 V ring light in the button
 const uint8_t PIN_BEEP   = 10;  // active buzzer
-const uint8_t PIN_LID    = A0;  // 0-25 V sensor on the motor supply, after the master relay
+const uint8_t PIN_LID    = A0;  // 0-25 V sensor on the wire from the lid switches to the master relay coil
 
-const uint8_t RELAY_ON = LOW, RELAY_OFF = HIGH;   // common relay boards are active-low
+const uint8_t RELAY_ON = HIGH, RELAY_OFF = LOW;   // relay board jumpers on H. Off while the Uno starts up or resets
 const int     LID_ADC_MIN = 327;                  // 8 V at the sensor input (12 V reads ~491)
 
 Cycle cycle;

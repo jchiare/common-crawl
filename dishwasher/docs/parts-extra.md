@@ -18,19 +18,22 @@ All prices here are my estimates.
 | Tool | About | Why |
 |---|---|---|
 | Fine-tooth hand saw | $15 | The rack needs about 5 m of straight cuts in plastic board |
-| Hacksaw | $10 | Pins, pipe and bolts |
-| Drill bits: 3/64 (buy 3), 1/16 (buy 3), 1/8, 1/4 in | $15 | The small ones snap |
+| Hacksaw and utility knife | $15 | Pins, pipe, bolts; the openings in the lid |
+| Drill bits: 3/64 (buy 3), 1/16 (buy 3), 7/64, 1/8, 1/4, 13/32, 5/8 in | $20 | The small ones snap. 13/32 is for the float, 5/8 for the button and hoses |
 | 1-1/2 in hole saw and 1 in spade bit | $15 | Cup holes, leg holes |
 | **Drill guide block or clamp-on guide** | $20 to $35 | The best buy on this list. Straight pins and straight jets are what make the design work |
 | Multimeter | $15 | Check every wire before you connect the Uno |
 | Two clamps, file, sandpaper, tape measure | $20 | |
 | Kitchen scale that reads 1 g | $12 | Measures drying. Worth more than any calculation |
+| Kitchen thermometer | $5 | Week 1 test and checking your tap |
+
+That is about **$140 to $155**. Skip what you can borrow.
 
 ## What a 3D printer would improve in version 2
 
 Not needed for this version. A $200 to $300 printer would give you:
 
-1. **Snap-in slot combs** instead of 132 hand-drilled pins. This is the biggest saving in time and accuracy.
+1. **Snap-in slot combs** instead of 156 hand-drilled pins. This is the biggest saving in time and accuracy.
 2. **Jet nozzles** that spray a flat fan, so each jet covers more than the narrow stream from a drilled hole.
 3. **Air ducts** that aim the fan straight at the plates and bowls.
 4. **Neat covers** for the lid switches and electronics.

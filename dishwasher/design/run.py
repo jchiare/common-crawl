@@ -3,7 +3,7 @@
    python3 design/run.py 24       plus 24 random sloppy builds (hole +-2 mm and +-5 deg, dishes +-2 mm)"""
 import json, os, sys, collections, numpy as np
 from multiprocessing import Pool
-from geometry import P
+from geometry import P, cut_xs
 import jets as J
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAT = json.load(open(os.path.join(HERE, 'holes.json')))
@@ -17,7 +17,7 @@ def all_holes(p=P):
             for k in range(18):
                 for j, pipe, dx, ang, d in holes:
                     if k == 0 and pipe == 'F': continue          # plate 6 hides this one; its hole would only waste water
-                    if j == k % 3: H.append((pipe, p['cut_x0']+k*p['cut_pitch']+dx, ang, d, f'cutlery {k+1}'))
+                    if j == k % 3: H.append((pipe, cut_xs(p)[k]+dx, ang, d, f'cutlery {k+1}'))
         else:
             kind, side = key.split('_'); x0, dp, n = SLOT[kind]
             for i in range(n):
@@ -31,17 +31,17 @@ def all_holes(p=P):
 
 def hydraulics(H):
     """One pump feeds the three floor pipes and the two top pipes."""
-    top = sum(h[0] in 'FR' for h in H)/len(H)
-    return {'wash pump': (len(H), *J.operating_point([h[3] for h in H], .03 + .23*top))}
+    low, top = [h[3] for h in H if h[0][0] == 'B'], [h[3] for h in H if h[0] in 'FR']
+    return {'wash pump': (len(H), *J.operating_point(low, top))}
 
 def coverage(H, bar, S=None, rng=None, beta=90.):
     S = S or J.Scene(); wet = [np.zeros(len(a), bool) for a in S.pt]; miss = 0
     for pipe, x, ang, d, _ in H:
         if rng is not None: x, ang = x + rng.uniform(-2, 2), ang + rng.uniform(-5, 5)
-        o, dv = S.nozzle(pipe, x, ang); h = S.cast(o, dv)
-        if h is None or h[2] < .05: miss += 1; continue
         b = bar[0] if pipe[0] == 'B' else bar[1]
-        wet[h[0]] |= S.paint(h[0], h[1], dv, 4/3*J.jump_radius(J.jet_flow(d, b), beta))
+        o, dv = S.nozzle(pipe, x, ang); h = S.cast(o, dv, J.speed(b))
+        if h is None or h[2] < .05: miss += 1; continue
+        wet[h[0]] |= S.paint(h[0], h[1], h[4], 4/3*J.jump_radius(J.jet_flow(d, b), beta))
     r = {}
     for k, (q, s) in enumerate(S.surf): r[q.name, s] = float((S.area[k]*wet[k]).sum()/S.area[k].sum())
     return r, miss, wet, S
@@ -51,7 +51,7 @@ def sloppy(seed, BETA=90.):
     for k in ('plate_x0', 'bowl_x0', 'cup_x0', 'cut_x0'): p[k] = P[k] + rng.uniform(-2, 2)
     p['plate_lean'] = P['plate_lean'] + rng.uniform(-2, 2); p['bowl_lean'] = P['bowl_lean'] + rng.uniform(-3, 3)
     H = all_holes(); hy = list(hydraulics(H).values())
-    r, m, _, _ = coverage(H, (hy[0][2],)*2, J.Scene(p), rng, BETA); return group(r)
+    r, m, _, _ = coverage(H, hy[0][2], J.Scene(p), rng, BETA); return group(r)
 
 def group(r):
     g = collections.defaultdict(list)
@@ -62,12 +62,12 @@ def group(r):
 
 if __name__ == '__main__':
     H = all_holes(); hy = hydraulics(H)
-    for n, (c, q, b, f) in hy.items(): print(f'{n}: {c} holes, {q:.1f} L/min, {b:.3f} bar at the holes, {np.sqrt(2*b*1e5/988):.1f} m/s, pipe loss {f:.2f} m')
+    for n, (c, q, b, f) in hy.items(): print(f'{n}: {c} holes, {q:.1f} L/min, {b[0]*100:.1f} kPa at the floor pipes ({J.speed(b[0]):.1f} m/s), {b[1]*100:.1f} kPa at the top pipes ({J.speed(b[1]):.1f} m/s), pipe loss {f:.2f} m')
     near = [(a, b) for i, a in enumerate(H) for b in H[i+1:] if a[0] == b[0] and np.hypot(a[1]-b[1], np.radians(a[2]-b[2])*P['pipe_od']/2) < 3.9]
     print(f'{len(near)} pairs of holes closer than 4 mm', *[f'\n   {a} / {b}' for a, b in near[:12]])
-    v = list(hy.values()); r, miss, _, S = coverage(H, (v[0][2],)*2)
+    v = list(hy.values()); r, miss, _, S = coverage(H, v[0][2])
     print(f'{len(H)} holes, {miss} miss everything'); g = group(r)
-    easy = group(coverage(H, (v[0][2],)*2, S, None, 45.)[0])
+    easy = group(coverage(H, v[0][2], S, None, 45.)[0])
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 0
     with Pool(4) as pool: mc = pool.map(sloppy, range(n)) if n else []
     print(f"{'surface':22}worst  mean  mean if water wets well" + ('   sloppy-build mean (range)' if n else ''))
@@ -79,4 +79,4 @@ if __name__ == '__main__':
     area = {}
     for k, (q, s) in enumerate(S.surf): area[q.kind] = area.get(q.kind, 0) + float(S.area[k].sum())/1e6
     print('wet area m2:', {k: round(a, 3) for k, a in area.items()}, 'total', round(sum(area.values()), 2))
-    json.dump(dict(hydraulics={k: [float(x) for x in v] for k, v in hy.items()}, coverage=rep, area_m2=area, holes=len(H)), open(os.path.join(HERE, 'results.json'), 'w'), indent=1)
+    json.dump(dict(hydraulics={k: [v[0], float(v[1]), [float(x) for x in v[2]], float(v[3])] for k, v in hy.items()}, coverage=rep, area_m2=area, holes=len(H)), open(os.path.join(HERE, 'results.json'), 'w'), indent=1)

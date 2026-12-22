@@ -19,7 +19,7 @@ struct Plant {
   float film_gm2 = 50;                              // GUESS water left clinging after draining, g/m2
   // ---- faults you can switch on ----
   bool drain_blocked = false, probe_dead = false, float_stuck_up = false, float_stuck_down = false;
-  bool wash_dead = false, fan_dead = false;
+  bool wash_dead = false, fan_dead = false, master_welded = false;
   float leak_lpm = 0;
 
   // ---- state ----
@@ -31,7 +31,14 @@ struct Plant {
                 {"rack+tub", 1.2f, 7600, 0.7f, 0, 21}};
   static const int N = 5;
 
-  void pour() { sump_l = fill_l; water_c = tap_c - 1; jug_c = tap_c - 1; }   // loses about 1 C on the way
+  void pour() {                                      // loses 1 C on the way, then runs over the cold rack and tub floor
+    const float TOUCHED = 3000;                      // GUESS: J/K of cold things the water meets before START
+    float all = 0, m = fill_l * 4186; for (auto& q : g) all += q.heat;
+    float t = (m * (tap_c - 1) + TOUCHED * struct_c) / (m + TOUCHED);
+    for (auto& q : g) q.temp += TOUCHED / all * (t - q.temp);
+    if (sump_l > 0.05f) t = (t * fill_l + water_c * sump_l) / (fill_l + sump_l);
+    sump_l += fill_l; water_c = t; struct_c = g[4].temp; jug_c = tap_c - 1;
+  }
 
   // Litres in the tilted tub -> depth in mm at the pump corner (fit to the exact wedge shape, design/checks.py).
   float depth_mm() const { return sump_l <= 0 ? 0 : 30.2f * powf(sump_l, 0.365f); }
@@ -57,8 +64,8 @@ struct Plant {
   }
 
   void step(Outputs o, float dt) {
-    if (!lid_closed) o = Outputs();                  // the lid switch really cuts motor power
-    bool spray = o.wash && !wash_dead && depth_mm() > 12;
+    if (!lid_closed && !master_welded) o = Outputs();   // the lid switches really cut motor power
+    bool spray = o.wash && !wash_dead && depth_mm() > 30;   // below this the pump, 15 mm uphill of the corner, sucks air
     const float CW = 4186;
 
     // --- water moving about ---

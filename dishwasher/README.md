@@ -4,10 +4,11 @@ A 12 V machine you build with a drill. It washes 6 plates, 6 bowls, 6 cups and 1
 
 ## Read this first
 
-1. **$100 is not achievable.** The machine and two racks cost about **$520**. The cheapest version that still works safely is about **$450**. See [docs/PARTS.md](docs/PARTS.md).
-2. **Washed in 8 minutes: yes. Fully dry in under 15 minutes: no.** Expect the dishes to be dry about an hour after you press START. Drying them in 7 minutes needs at least 360 W of heat, and really about 700 W. At 12 V that is 30 to 60 amps. So "12 V only" and "dry in 15 minutes" cannot both be true, and I kept the safe one.
+1. **$100 is not achievable.** The machine and two racks cost about **$540**. The cheapest version that still works safely is about **$470**. With two sets of dishes, tools and shipping you will spend about **$1000**, or about **$800** if you start with one rack. See [docs/PARTS.md](docs/PARTS.md).
+2. **Washed in 8 minutes: yes. Fully dry in under 15 minutes: no.** Expect dry cutlery after about 25 minutes, plates 40, bowls 50, and cups 75 or more. Water leaves the dishes slowly: even with a loud blower and a 1000 W mains heater, my simulator needs 26 minutes. So "12 V only" and "dry in 15 minutes" cannot both be true, and I kept the safe one.
 3. **It matters less than it sounds.** The other rack is clean and in use while this one dries.
-4. **The jets do not directly reach every surface.** About 80 to 100% of each dirty side gets a direct jet or its run-off, but only 30 to 70% of the backs. The rest depends on splash. Week 1 of the build tests this for about $150, before you buy the rest.
+4. **The jets do not directly reach every surface.** With normal drilling errors, a jet or its run-off covers about 75 to 95% of each dirty side, but only 25 to 65% of the backs. Cup outsides, including the rim you drink from, are the weakest at 25%. The rest depends on splash. Week 1 of the build tests this for about $190 plus tools, before you buy the rest.
+5. **It is big.** It needs 1016 x 508 mm of counter and is about 480 mm tall, so it does not fit under standard wall cabinets. Tape that outline on your counter before you buy anything.
 
 ## Files
 
@@ -25,6 +26,7 @@ A 12 V machine you build with a drill. It washes 6 plates, 6 bowls, 6 cups and 1
 ```
 pip install numpy scipy reportlab ziglang
 python3 sim/build.py          # tests the firmware and rebuilds the web page
+sim/out/test_cycle dry        # drying times
 python3 design/checks.py      # all the math
 python3 design/run.py 24      # jet coverage, with 24 sloppy builds
 python3 design/parts.py       # does anything collide?

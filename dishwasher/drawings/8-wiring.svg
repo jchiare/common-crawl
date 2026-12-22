@@ -8,7 +8,7 @@
 <text x="324.0" y="163.35" font-size="12" fill="#1c2733" text-anchor="middle">7.5 A</text>
 <polyline points="216.0,155.25 263.25,155.25" fill="none" stroke="#c0392b" stroke-width="4" fill-opacity="1" stroke-linejoin="round"/>
 <polyline points="384.75,155.25 1147.5,155.25" fill="none" stroke="#c0392b" stroke-width="4" fill-opacity="1" stroke-linejoin="round"/>
-<text x="445.5" y="145.8" font-size="13" fill="#c0392b" text-anchor="start">+12 V (lever nuts)</text>
+<text x="445.5" y="145.8" font-size="13" fill="#c0392b" text-anchor="start">+12 V (screw strip)</text>
 <rect x="405.0" y="202.5" width="141.75" height="94.50" rx="8.100000000000001" fill="#f4f6f8" stroke="#1c2733" stroke-width="1.8"/>
 <text x="475.88" y="224.1" font-size="14.5" fill="#1c2733" text-anchor="middle" font-weight="600">Lid switch 1</text>
 <text x="475.88" y="244.35" font-size="12" fill="#1c2733" text-anchor="middle">NO contact</text>
@@ -27,10 +27,10 @@
 <polyline points="1026.0,270.0 1107.0,270.0 1107.0,357.75 405.0,357.75" fill="none" stroke="#c77d11" stroke-width="4" fill-opacity="1" stroke-linejoin="round"/>
 <text x="1066.5" y="348.3" font-size="13" fill="#c77d11" text-anchor="end">MOTOR POWER: dead whenever the lid is off, whatever the software does</text>
 <rect x="405.0" y="405.0" width="405.00" height="135.00" rx="8.100000000000001" fill="#f4f6f8" stroke="#1c2733" stroke-width="1.8"/>
-<text x="607.5" y="426.6" font-size="14.5" fill="#1c2733" text-anchor="middle" font-weight="600">4-relay board (12 V coils, jumper removed)</text>
+<text x="607.5" y="426.6" font-size="14.5" fill="#1c2733" text-anchor="middle" font-weight="600">4-relay board (12 V coils)</text>
 <text x="607.5" y="446.85" font-size="12" fill="#1c2733" text-anchor="middle">COM of all four to MOTOR POWER</text>
-<text x="607.5" y="464.4" font-size="12" fill="#1c2733" text-anchor="middle">JD-VCC to +12 V, GND to ground</text>
-<text x="607.5" y="481.95" font-size="12" fill="#1c2733" text-anchor="middle">VCC to Uno 5V</text>
+<text x="607.5" y="464.4" font-size="12" fill="#1c2733" text-anchor="middle">DC+ to +12 V, DC- to ground</text>
+<text x="607.5" y="481.95" font-size="12" fill="#1c2733" text-anchor="middle">all four jumpers on H (high trigger)</text>
 <polyline points="445.5,357.75 445.5,405.0" fill="none" stroke="#c77d11" stroke-width="4" fill-opacity="1" stroke-linejoin="round"/>
 <rect x="405.0" y="652.05" width="175.50" height="83.70" rx="8.100000000000001" fill="#e8f3ec" stroke="#1c2733" stroke-width="1.8"/>
 <text x="492.75" y="673.65" font-size="14.5" fill="#1c2733" text-anchor="middle" font-weight="600">Wash pump</text>
@@ -61,7 +61,7 @@
 <polyline points="1053.0,735.75 1053.0,789.75" fill="none" stroke="#222" stroke-width="3" fill-opacity="1" stroke-linejoin="round"/>
 <text x="1147.5" y="758.7" font-size="11" fill="#1c2733" text-anchor="middle">diode</text>
 <polyline points="121.5,216.0 121.5,789.75 1147.5,789.75" fill="none" stroke="#222" stroke-width="4" fill-opacity="1" stroke-linejoin="round"/>
-<text x="634.5" y="812.7" font-size="13" fill="#1c2733" text-anchor="middle">GROUND (lever nuts): brick -, Uno GND, relay board GND, master relay 85, sensor GND, all motor minus wires</text>
+<text x="634.5" y="812.7" font-size="13" fill="#1c2733" text-anchor="middle">GROUND (screw strip): brick -, Uno GND, relay board DC-, master relay 85, sensor GND, all motor minus wires</text>
 <rect x="27.0" y="290.25" width="317.25" height="445.50" rx="8.100000000000001" fill="#f4f6f8" stroke="#1c2733" stroke-width="1.8"/>
 <text x="185.62" y="311.85" font-size="14.5" fill="#1c2733" text-anchor="middle" font-weight="600">Arduino Uno + screw shield</text>
 <text x="45.9" y="344.25" font-size="13" fill="#c0392b" text-anchor="start" font-weight="600">VIN</text>
@@ -69,7 +69,7 @@
 <text x="45.9" y="373.95" font-size="13" fill="#222" text-anchor="start" font-weight="600">GND</text>
 <text x="97.2" y="373.95" font-size="12" fill="#1c2733" text-anchor="start">ground</text>
 <text x="45.9" y="403.65" font-size="13" fill="#c0392b" text-anchor="start" font-weight="600">5V</text>
-<text x="97.2" y="403.65" font-size="12" fill="#1c2733" text-anchor="start">relay VCC, probe, button light</text>
+<text x="97.2" y="403.65" font-size="12" fill="#1c2733" text-anchor="start">probe +</text>
 <text x="45.9" y="433.35" font-size="13" fill="#2f6fb3" text-anchor="start" font-weight="600">D2</text>
 <text x="97.2" y="433.35" font-size="12" fill="#1c2733" text-anchor="start">START button to GND</text>
 <text x="45.9" y="463.05" font-size="13" fill="#2f6fb3" text-anchor="start" font-weight="600">D3</text>
@@ -94,8 +94,8 @@
 <text x="375.3" y="464.4" font-size="11" fill="#2f6fb3" text-anchor="middle">D5-D8</text>
 <rect x="864.0" y="405.0" width="297.00" height="135.00" rx="8.100000000000001" fill="#f4f6f8" stroke="#1c2733" stroke-width="1.8"/>
 <text x="1012.5" y="426.6" font-size="14.5" fill="#1c2733" text-anchor="middle" font-weight="600">Voltage sensor (0-25 V)</text>
-<text x="1012.5" y="446.85" font-size="12" fill="#1c2733" text-anchor="middle">+ to MOTOR POWER</text>
+<text x="1012.5" y="446.85" font-size="12" fill="#1c2733" text-anchor="middle">+ to lid switch 2 output (relay 86)</text>
 <text x="1012.5" y="464.4" font-size="12" fill="#1c2733" text-anchor="middle">S to Uno A0, - to ground</text>
-<text x="1012.5" y="481.95" font-size="12" fill="#1c2733" text-anchor="middle">tells the Uno the lid is shut</text>
-<polyline points="1012.5,357.75 1012.5,405.0" fill="none" stroke="#c77d11" stroke-width="2.4" fill-opacity="1" stroke-linejoin="round"/>
-<text x="607.5" y="845.1" font-size="12.5" fill="#1c2733" text-anchor="middle">Diodes: one 1N5408 across each motor and across the master relay coil, stripe to the + side. Every wire enters the electronics bin from below, after a drip loop.</text></svg>
+<text x="1012.5" y="481.95" font-size="12" fill="#1c2733" text-anchor="middle">reads the lid switches directly</text>
+<polyline points="742.5,249.75 742.5,388.8 945.0,388.8 945.0,405.0" fill="none" stroke="#c0392b" stroke-width="2.4" fill-opacity="1" stroke-linejoin="round"/>
+<text x="607.5" y="845.1" font-size="12.5" fill="#1c2733" text-anchor="middle">Diodes: one 1N5408 across each motor and across the master relay coil, stripe to the + side. Use the 16 gauge wire for every +12 V, ground and motor wire.</text></svg>
