@@ -34,13 +34,13 @@
 
 **No heater.** A useful one needs about 785 W, or 65 A at 12 V. It is the biggest limit on speed and I left it out on purpose.
 
-**A quiet PC fan, not a bilge blower.** The blower costs $27 more, is loud, and in the simulator saves only about 10 minutes for plates and 15 for cups.
+**A quiet PC fan, not a bilge blower.** The blower costs about $23 more, is loud, and in the simulator saves only about 10 minutes for plates and 15 for cups.
 
 **One button, one light.** Solid means running, long on and long off means clean, fast blink means the lid is open, and 1 to 5 short blinks means a fault. I rejected a screen: more to wire, nothing more to do.
 
 ## 3. The math
 
-Run `python3 design/checks.py` and `python3 design/run.py 24` to see these numbers worked out.
+Run `python3 design/checks.py` and `python3 design/run.py 48` to see these numbers worked out.
 
 ### Water: 10 L per cycle
 
@@ -127,7 +127,7 @@ I reviewed it myself, then had it checked independently in three rounds on the g
 | Tub sliding off its blocks | Blocks are screwed down, with stop blocks on the two low sides |
 | Pump starting could trip the power brick | 8.5 A brick, one motor at a time. **Test this in week 1**. If it trips, use the 15 A version of the same brick |
 | Too little water: the pump gulps air, washes badly, and says CLEAN | The float now drops at 1.5 L, before the pump runs dry, and gives 3 blinks. Tested |
-| **Dishes swapped during a pause or after a fault could still be called CLEAN** | If the lid was off for a minute after the wash, START only empties the tub, and you wash again. 2000 random sequences gave no false CLEAN. A swap done in under a minute is not caught |
+| **Dishes swapped during a pause or after a fault could still be called CLEAN** | If the lid was off for more than a minute mid-cycle, START only empties the tub, and you wash again. 2000 random sequences, with leaks and faults mixed in, gave no false CLEAN. A swap done in under a minute is not caught |
 | A child taps START during a leak pump-out, which stopped it | The tap is ignored until the pump-out is done. Tested |
 | **Cutlery sat 6 mm lower than its jets were aimed**, because of a wrong spacer length | Spacer corrected to 20 mm. The holes were aimed again |
 | The pump's one-way valve keeps dirty water in the pipes | Take the valve out |

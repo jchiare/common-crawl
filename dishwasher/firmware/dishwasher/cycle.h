@@ -126,10 +126,9 @@ class Cycle {
         if (short_press_ && in.lid_closed) {
           if (resume_state_ == DRY && in.float_up) { start(in); break; }   // water during drying = a new load
           // Lid off for a minute: someone may have swapped the dishes. Never let that end in CLEAN.
-          bool swapped = lid_open_ms_ >= SWAP_MS;
-          State s = swapped && resume_state_ != WASH ? EMPTYING : resume_state_;
-          uint32_t t = swapped ? 0 : resume_ms_;         // a long pause in the wash starts the wash time again
-          go(s);
+          if (lid_open_ms_ >= SWAP_MS) { go(EMPTYING); break; }
+          uint32_t t = resume_ms_;
+          go(resume_state_);
           in_state_ms = t;
         }
         break;

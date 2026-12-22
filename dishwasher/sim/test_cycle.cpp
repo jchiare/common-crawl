@@ -141,8 +141,11 @@ void tests() {
     Rig b; b.load(); b.press(); CHECK(b.until(DRAIN_2, 900)); b.p.drain_blocked = true; CHECK(b.until(FAULT, 200)); b.p.lid_closed = false; b.run(43200);
     b.p.soil_g = 25; b.p.drain_blocked = false; b.p.lid_closed = true; b.press(); CHECK(b.c.state == EMPTYING); CHECK(b.until(IDLE, 200));
   });
-  test("lid off for 2 minutes in the wash (a forgotten plate): the full wash time starts again, water is kept", [](Rig& r, bool& ok) {
-    r.load(); r.press(); r.run(200); r.p.lid_closed = false; r.run(120); r.p.lid_closed = true; r.press(); CHECK(r.c.state == WASH); r.run(200); CHECK(r.c.state == WASH);
+  test("lid off for 2 minutes in the wash: the water is cold by now, so START empties the tub", [](Rig& r, bool& ok) {
+    r.load(); r.press(); r.run(200); r.p.lid_closed = false; r.run(120); r.p.lid_closed = true; r.press(); CHECK(r.c.state == EMPTYING); CHECK(r.until(IDLE, 200));
+  });
+  test("lid off for 30 seconds in the wash (a forgotten fork): it carries on", [](Rig& r, bool& ok) {
+    r.load(); r.press(); r.run(100); r.p.lid_closed = false; r.run(30); r.p.lid_closed = true; r.press(); CHECK(r.c.state == WASH && r.c.in_state_ms > 90000);
   });
   test("a child taps START during a leak pump-out: it keeps pumping", [](Rig& r, bool& ok) {
     r.p.leak_lpm = 1; r.load(); r.press(); CHECK(r.until(FAULT, 240)); r.run(3); r.press(); CHECK(r.c.state == FAULT && r.out.drain);
@@ -200,23 +203,27 @@ void dry_table() {
   }
 }
 
-int fuzz(int seed) {   // 500 random lid, button, dish-swap, jug and drain sequences
-  std::mt19937 g(seed); auto n = [&](int k) { return (int)(g() % k); }; int cleans = 0, bad = 0;
+int fuzz(int seed) {   // 500 random lid, button, dish-swap, jug, drain, leak, float and probe sequences
+  std::mt19937 g(seed); auto n = [&](int k) { return (int)(g() % k); }; int cleans = 0, bad = 0, rules = 0;
     for (int i = 0; i < 500; i++) {
       Rig q; q.load(); q.press();
       for (int j = 0; j < 6; j++) {
         q.run(n(3) ? n(400) : n(5000));
         if (q.c.state == DONE) { cleans++; bad += q.p.soil_g > 2; }
-        switch (n(5)) {
-          case 0: case 1: { bool swap = n(2); q.p.lid_closed = false; q.run(swap ? 61 + n(800) : 1 + n(900)); if (swap) { q.p.soil_g = 25; if (n(2)) q.load(); } q.p.lid_closed = true; q.press(); break; }
+        switch (n(8)) {
+          case 0: case 1: { bool swap = n(2); q.p.lid_closed = false; q.run(swap ? 61 + n(800) : 1 + n(900)); if (swap) { q.p.soil_g = 25; for (int k = 0; k < 4; k++) q.p.g[k].temp = 21; if (n(2)) q.load(); } q.p.lid_closed = true; q.press(); break; }
           case 2: q.p.drain_blocked = !q.p.drain_blocked; break;
           case 3: q.press(n(4) ? 0.2f : 3.2f); break;
           case 4: q.p.jug_l = n(2) ? 5 : 0; break;
+          case 5: q.p.leak_lpm = q.p.leak_lpm > 0 ? 0 : 1; break;
+          case 6: q.p.float_stuck_down = !q.p.float_stuck_down; break;
+          case 7: q.p.probe_dead = !q.p.probe_dead; break;
         }
       }
+      rules += q.broken > 0;
     }
-  printf("%s  random sequences, part %d: %d of %d CLEANs were false\n", bad || cleans < 40 ? "FAIL" : "PASS", seed, bad, cleans);
-  return bad || cleans < 40;
+  printf("%s  random sequences, part %d: %d of %d CLEANs were false, %d broke a motor rule\n", bad || rules || cleans < 40 ? "FAIL" : "PASS", seed, bad, cleans, rules);
+  return bad || rules || cleans < 40;
 }
 
 int main(int n, char** a) {

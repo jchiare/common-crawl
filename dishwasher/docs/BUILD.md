@@ -99,13 +99,15 @@ stateDiagram-v2
 | Off | Not running. **Not clean** | If there is water in the tub, hold START 3 seconds to empty it, then start again |
 | Solid | Running | Keep the lid on |
 | Long on, long off | Clean | Unload |
-| Fast blink | Lid is open | Close it, press START. If the lid was off for more than a minute after the wash, START only empties the tub, because the dishes may have been swapped. Then wash again. After 10 minutes the light goes off |
+| Fast blink | Lid is open | Close it, press START. After 10 minutes the light goes off |
 | Flickers while you press | A lid switch is not pressed | Push the lid down |
 | 1 short blink, then a gap | No water | Pour in 5 L, press START |
 | 2 blinks | Water too cold or hot, or probe unplugged | Fix, press START. If old water was left in the tub, hold START 3 seconds to empty it first. If the tap is cool, an adult adds about 0.5 L of just-boiled water first. If it came after the wash, the jug was too hot: refill it, then START |
-| 3 blinks | Leak, or not enough water | **Leave the lid on for 90 seconds** while it pumps out. Then unplug and look in the tray. If the tray is dry, you probably poured too little: fill both to 5 L, add powder, press START |
-| 4 blinks | Drain blocked | Clear the hose or mesh, press START. If that took more than a minute with the lid off, it only empties the tub, and you wash again |
+| 3 blinks | Leak, or not enough water | **Leave the lid on for 90 seconds** while it pumps out. Then unplug and look in the tray. If the tray is dry, you probably poured too little: fill both to 5 L, add powder, press START. Add no water before the 90 seconds are up: it would be pumped away, and START does nothing until then |
+| 4 blinks | Drain blocked | Clear the hose or mesh, press START. |
 | 5 blinks | Rinse jug empty | Fill it, press START. If there is already water in the tub, check the float and its wire, and add no more |
+
+**The one-minute rule:** if the lid was off for more than a minute in the middle of a cycle, START only empties the tub, because the dishes may have been swapped. Then wash again.
 
 Faults also beep for 10 seconds. Hold START for 3 seconds at any time to cancel and empty the tub.
 
@@ -127,7 +129,7 @@ Each week has one test. Do not go on until it passes.
 
 | Week | Build | Pass if |
 |---|---|---|
-| **1** | **Riskiest question: do low-pressure jets clean a plate, and does the pump start on this brick?** Prop the tub on books as in the finished machine: the end away from the pump 50 mm higher, the front 20 mm higher, the pump in the low back corner. Pour in 5 L. Put pipes B2 and B3 in two tees at their real spacing (64 mm). Drill only the four holes for plate 1 (`pipe-holes.csv`). Leave a third tee arm open into the tub, and part-block it until a jet pointed straight up rises about 0.8 m: that matches the real pressure. Stand a plate over a 110 mm gap between two boards, 90 mm above the floor, leaning 8°. Smear it with egg, ketchup and butter and spray for 4 minutes at 40 °C with the tub's lid laid on top | Pump starts 20 times out of 20, and the eating side is clean to a dry finger. Expect the odd missed patch: these jets cover about 75 to 80% directly. If food stays where a jet does hit, stop and fix that before buying anything else. If the pump fails to start even once, swap the brick for the 15 A one in the parts list, keep the 7.5 A fuse, and repeat the 20 starts |
+| **1** | **Riskiest question: do low-pressure jets clean a plate, and does the pump start on this brick?** Prop the tub on books as in the finished machine: the end away from the pump 50 mm higher, the front 20 mm higher, the pump in the low back corner. Pour in 5 L. Put pipes B2 and B3 in two tees at their real spacing (64 mm). Drill only the four holes for plate 1 (`pipe-holes.csv`). Leave a third tee arm open into the tub, and part-block it until a jet pointed straight up rises about 0.8 m: that matches the real pressure. Stand a plate over a 110 mm gap between two boards, 90 mm above the floor, leaning 8°. Smear it with egg, ketchup and butter and spray for 4 minutes at 40 °C with the tub's lid laid on top. Pull the plug before you lift the lid | Pump starts 20 times out of 20, and the eating side is clean to a dry finger. Expect the odd missed patch: these jets cover about 75 to 80% directly. If food stays where a jet does hit, stop and fix that before buying anything else. If the pump fails to start even once, swap the brick for the 15 A one in the parts list, keep the 7.5 A fuse, and repeat the 20 starts |
 | 2 | Measure the real dishes and tub, update `geometry.py`, print templates. Test five pins in scrap board, then slots for one plate and one bowl. Dry one wet plate and one wet cup with the fan, and note the minutes until a tissue stays dry inside the cup | Pins hold with a firm pull. The plate and bowl stay leaning when you tilt and shake the board, the bowl by at least 17°. You know how long a real cup takes to dry |
 | 3 | Rack 1 | All 36 pieces sit still when you shake it, and lift out freely |
 | 4 | Pipe frame, tub with its wall holes, tray and blocks. Keep the tub's own lid on, still uncut, and look through the sides. Time each small pump with its real hose: it must move 5 L in under 50 seconds. Measure 5 L into the tub with the rack in and **mark the water line** on the clear wall at the pump corner. Run the pump from the brick with that water and all dishes loaded, for 10 minutes. Then pour 5 L of hot tap water over the cold rack and read the thermometer. Last, an adult runs the pump for 10 minutes with the hottest water you will ever use. **There is no lid switch yet, so pull the plug before lifting the lid** | No drop in the tray, every jet hits its dish (look at cutlery and cup rims first), the pump does not gulp air, and the jets never stop in the hot run. The pipes drain empty when the pump stops. If it gulps, use 6 L. If the hot water reads below 43 °C, lower `min_start_c` or add kettle water |
@@ -136,6 +138,6 @@ Each week has one test. Do not go on until it passes.
 | 7 | Rack 2. Real dinners at your own home. Tune the wash and dry times in `cycle.h` | Five dinners in a row clean, cup rims and cutlery included, and dry |
 | 8 | Beta test at your family's house | They use it for a week without calling you |
 
-**Week 1 costs about $210 plus tools and shipping (about $225 with the 6-pack of plates), and answers the question that could sink the project.** It buys the pump, brick, cord, fuse, wire, lever connectors, tub, 1/2 in and 3/4 in pipe, tees, bushings, caps, pump hose, a thermometer and one plate. The bowl, cup and cutlery can wait for week 2.
+**Week 1 costs about $215 plus tools and shipping (about $230 with the 6-pack of plates), and answers the question that could sink the project.** It buys the pump, brick, cord, fuse, wire, lever connectors, tub, 1/2 in and 3/4 in pipe, tees, bushings, caps, pump hose, silicone tape, a thermometer and one plate. The bowl, cup and cutlery can wait for week 2.
 
 **What to write down in the beta:** food left on which piece, which pieces are still wet at the end, time to dry, noise complaints, and every blink code.
