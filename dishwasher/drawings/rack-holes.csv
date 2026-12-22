@@ -1,0 +1,130 @@
+board,hole,from_left_end_mm,from_front_edge_mm,drill,pin_length_mm
+A,bowl back,273.5,116.0,1/8 in,40
+A,bowl back,319.5,116.0,1/8 in,40
+A,bowl back,365.5,116.0,1/8 in,40
+A,bowl back,411.5,116.0,1/8 in,40
+A,bowl back,457.5,116.0,1/8 in,40
+A,bowl back,503.5,116.0,1/8 in,40
+A,bowl front,239.0,116.0,1/8 in,100
+A,bowl front,285.0,116.0,1/8 in,100
+A,bowl front,331.0,116.0,1/8 in,100
+A,bowl front,377.0,116.0,1/8 in,100
+A,bowl front,423.0,116.0,1/8 in,100
+A,bowl front,469.0,116.0,1/8 in,100
+A,cup,20.2,23.0,1/8 in,121
+A,cup,41.0,59.0,1/8 in,121
+A,cup,61.8,23.0,1/8 in,121
+A,cup,108.2,23.0,1/8 in,121
+A,cup,129.0,59.0,1/8 in,121
+A,cup,149.8,23.0,1/8 in,121
+A,cup,196.2,23.0,1/8 in,121
+A,cup,217.0,59.0,1/8 in,121
+A,cup,237.8,23.0,1/8 in,121
+A,cup,284.2,23.0,1/8 in,121
+A,cup,305.0,59.0,1/8 in,121
+A,cup,325.8,23.0,1/8 in,121
+A,cup,372.2,23.0,1/8 in,121
+A,cup,393.0,59.0,1/8 in,121
+A,cup,413.8,23.0,1/8 in,121
+A,cup,460.2,23.0,1/8 in,121
+A,cup,481.0,59.0,1/8 in,121
+A,cup,501.8,23.0,1/8 in,121
+A,cup hole,41.0,35.0,1-1/2 in hole saw,
+A,cup hole,129.0,35.0,1-1/2 in hole saw,
+A,cup hole,217.0,35.0,1-1/2 in hole saw,
+A,cup hole,305.0,35.0,1-1/2 in hole saw,
+A,cup hole,393.0,35.0,1-1/2 in hole saw,
+A,cup hole,481.0,35.0,1-1/2 in hole saw,
+A,leg bolt,85.0,82.0,1/4 in,
+A,leg bolt,445.0,82.0,1/4 in,
+A,plate back,58.5,116.0,1/8 in,40
+A,plate back,89.5,116.0,1/8 in,40
+A,plate back,120.5,116.0,1/8 in,40
+A,plate back,151.5,116.0,1/8 in,40
+A,plate back,182.5,116.0,1/8 in,40
+A,plate back,213.5,116.0,1/8 in,40
+A,plate front,42.0,90.0,1/8 in,100
+A,plate front,73.0,90.0,1/8 in,100
+A,plate front,104.0,90.0,1/8 in,100
+A,plate front,135.0,90.0,1/8 in,100
+A,plate front,166.0,90.0,1/8 in,100
+A,plate front,197.0,90.0,1/8 in,100
+A,tie bolt,14.0,62.0,1/4 in,
+A,tie bolt,14.0,107.0,1/4 in,
+A,tie bolt,231.0,62.0,1/4 in,
+A,tie bolt,231.0,107.0,1/4 in,
+A,tie bolt,526.0,62.0,1/4 in,
+A,tie bolt,526.0,107.0,1/4 in,
+B,bowl back,273.5,11.0,1/8 in,40
+B,bowl back,319.5,11.0,1/8 in,40
+B,bowl back,365.5,11.0,1/8 in,40
+B,bowl back,411.5,11.0,1/8 in,40
+B,bowl back,457.5,11.0,1/8 in,40
+B,bowl back,503.5,11.0,1/8 in,40
+B,bowl front,239.0,11.0,1/8 in,100
+B,bowl front,285.0,11.0,1/8 in,100
+B,bowl front,331.0,11.0,1/8 in,100
+B,bowl front,377.0,11.0,1/8 in,100
+B,bowl front,423.0,11.0,1/8 in,100
+B,bowl front,469.0,11.0,1/8 in,100
+B,leg bolt,85.0,25.0,1/4 in,
+B,leg bolt,445.0,25.0,1/4 in,
+B,plate back,58.5,11.0,1/8 in,40
+B,plate back,89.5,11.0,1/8 in,40
+B,plate back,120.5,11.0,1/8 in,40
+B,plate back,151.5,11.0,1/8 in,40
+B,plate back,182.5,11.0,1/8 in,40
+B,plate back,213.5,11.0,1/8 in,40
+B,plate front,42.0,37.0,1/8 in,100
+B,plate front,73.0,37.0,1/8 in,100
+B,plate front,104.0,37.0,1/8 in,100
+B,plate front,135.0,37.0,1/8 in,100
+B,plate front,166.0,37.0,1/8 in,100
+B,plate front,197.0,37.0,1/8 in,100
+B,tie bolt,14.0,25.0,1/4 in,
+B,tie bolt,231.0,25.0,1/4 in,
+B,tie bolt,526.0,25.0,1/4 in,
+C,long bolt,46.0,7.0,1/4 in,
+C,long bolt,46.0,43.0,1/4 in,
+C,long bolt,341.0,7.0,1/4 in,
+C,long bolt,341.0,43.0,1/4 in,
+C,slot 1 centre (spoon),16.0,25.0,4 x 1/4 in,
+C,slot 2 centre (knife),34.4,25.0,4 x 1/4 in,
+C,slot 3 centre (fork),52.8,25.0,4 x 1/4 in,
+C,slot 4 centre (spoon),71.2,25.0,4 x 1/4 in,
+C,slot 5 centre (knife),89.6,25.0,4 x 1/4 in,
+C,slot 6 centre (fork),108.0,25.0,4 x 1/4 in,
+C,slot 7 centre (spoon),126.4,25.0,4 x 1/4 in,
+C,slot 8 centre (knife),144.8,25.0,4 x 1/4 in,
+C,slot 9 centre (fork),163.2,25.0,4 x 1/4 in,
+C,slot 10 centre (spoon),181.6,25.0,4 x 1/4 in,
+C,slot 11 centre (knife),200.0,25.0,4 x 1/4 in,
+C,slot 12 centre (fork),218.4,25.0,4 x 1/4 in,
+C,slot 13 centre (spoon),236.8,25.0,4 x 1/4 in,
+C,slot 14 centre (knife),255.2,25.0,4 x 1/4 in,
+C,slot 15 centre (fork),273.6,25.0,4 x 1/4 in,
+C,slot 16 centre (spoon),292.0,25.0,4 x 1/4 in,
+C,slot 17 centre (knife),310.4,25.0,4 x 1/4 in,
+C,slot 18 centre (fork),328.8,25.0,4 x 1/4 in,
+D,long bolt,46.0,7.0,1/4 in,
+D,long bolt,46.0,43.0,1/4 in,
+D,long bolt,341.0,7.0,1/4 in,
+D,long bolt,341.0,43.0,1/4 in,
+D,slot 1 centre (spoon),16.0,25.0,4 x 1/4 in,
+D,slot 2 centre (knife),34.4,25.0,4 x 1/4 in,
+D,slot 3 centre (fork),52.8,25.0,4 x 1/4 in,
+D,slot 4 centre (spoon),71.2,25.0,4 x 1/4 in,
+D,slot 5 centre (knife),89.6,25.0,4 x 1/4 in,
+D,slot 6 centre (fork),108.0,25.0,4 x 1/4 in,
+D,slot 7 centre (spoon),126.4,25.0,4 x 1/4 in,
+D,slot 8 centre (knife),144.8,25.0,4 x 1/4 in,
+D,slot 9 centre (fork),163.2,25.0,4 x 1/4 in,
+D,slot 10 centre (spoon),181.6,25.0,4 x 1/4 in,
+D,slot 11 centre (knife),200.0,25.0,4 x 1/4 in,
+D,slot 12 centre (fork),218.4,25.0,4 x 1/4 in,
+D,slot 13 centre (spoon),236.8,25.0,4 x 1/4 in,
+D,slot 14 centre (knife),255.2,25.0,4 x 1/4 in,
+D,slot 15 centre (fork),273.6,25.0,4 x 1/4 in,
+D,slot 16 centre (spoon),292.0,25.0,4 x 1/4 in,
+D,slot 17 centre (knife),310.4,25.0,4 x 1/4 in,
+D,slot 18 centre (fork),328.8,25.0,4 x 1/4 in,

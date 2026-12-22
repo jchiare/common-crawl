@@ -1,0 +1,148 @@
+// test_cycle.cpp - runs the real firmware state machine against the pretend dishwasher.
+//   python3 sim/build.py          builds and runs everything
+//   sim/out/test_cycle trace      prints one normal cycle, second by second (CSV)
+//   sim/out/test_cycle dry        prints the drying what-if table
+#include <stdio.h>
+#include <string.h>
+#include <functional>
+#include "plant.h"
+
+struct Rig {
+  Plant p; Cycle c; Outputs out = {}; float t = 0; int beeps = 0, broken = 0;
+  State last = IDLE; float entered[16] = {};
+  std::function<void(Rig&)> script = [](Rig&) {};    // called every tick: people and faults
+
+  void tick() {
+    const float dt = 0.05f;
+    script(*this);
+    out = c.tick(p.sense(), 50);
+    // The three promises in cycle.h, checked on every single tick.
+    int on = out.wash + out.drain + out.rinse + out.fan;
+    if (on > 1) { if (!broken++) printf("    BROKEN: two motors on in %s\n", state_name(c.state)); }
+    if (on && !p.lid_closed) { if (!broken++) printf("    BROKEN: motor on with lid open in %s\n", state_name(c.state)); }
+    if (on && c.in_state_ms > 1000UL * c.set.dry_s + 1000UL) { if (!broken++) printf("    BROKEN: motor on too long in %s\n", state_name(c.state)); }
+    p.step(out, dt);
+    t += dt;
+    if (c.state != last) { entered[c.state] = t; last = c.state; }
+  }
+  void run(float s) { for (float e = t + s; t < e;) tick(); }
+  bool until(State s, float limit) { for (float e = t + limit; t < e && c.state != s;) tick(); return c.state == s; }
+  void press(float s = 0.2f) { p.button = true; run(s); p.button = false; run(0.1f); }
+  void load() { p.pour(); run(1); }
+};
+
+int passed = 0, failed = 0;
+#define CHECK(x) do { if (!(x)) { ok = false; printf("    failed: %s  (line %d)\n", #x, __LINE__); } } while (0)
+void test(const char* name, std::function<void(Rig&, bool&)> f) {
+  Rig r; bool ok = true; f(r, ok); CHECK(r.broken == 0);
+  printf("%s  %s\n", ok ? "PASS" : "FAIL", name); ok ? passed++ : failed++;
+}
+
+void tests() {
+  test("normal cycle reaches CLEAN, tub empty, water never colder than 37 C in the wash", [](Rig& r, bool& ok) {
+    r.load(); r.press(); CHECK(r.c.state == WASH);
+    CHECK(r.until(DRAIN_1, 300)); CHECK(r.p.water_c > 37);
+    CHECK(r.until(DONE, 4800)); CHECK(r.p.sump_l < 0.5f); CHECK(r.p.drained_l > 9);
+  });
+  test("START with an empty tub is refused (1 blink) and no motor runs", [](Rig& r, bool& ok) {
+    r.press(); CHECK(r.c.state == FAULT && r.c.fault == NO_WATER); r.run(60);
+  });
+  test("cold, scalding, or missing probe: refused (2 blinks), then OK once fixed", [](Rig& r, bool& ok) {
+    r.p.tap_c = 38; r.load(); r.press(); CHECK(r.c.fault == BAD_TEMP);
+    r.press(); CHECK(r.c.state == IDLE);
+    r.p.tap_c = 70; r.load(); r.press(); CHECK(r.c.fault == BAD_TEMP); r.press();
+    r.p.tap_c = 49; r.p.probe_dead = true; r.load(); r.press(); CHECK(r.c.fault == BAD_TEMP); r.press();
+    r.p.probe_dead = false; r.press(); CHECK(r.c.state == WASH);
+  });
+  test("START with the lid open does nothing", [](Rig& r, bool& ok) {
+    r.load(); r.p.lid_closed = false; r.press(); r.run(5); CHECK(r.c.state == IDLE);
+  });
+  test("lid opened in every running state: motors stop at once, resume needs lid shut AND START", [](Rig& r, bool& ok) {
+    r.load(); r.press();
+    for (State s : {WASH, DRAIN_1, FILL, RINSE, DRAIN_2, DRY}) {
+      CHECK(r.until(s, 1500)); r.run(5); uint32_t before = r.c.in_state_ms;
+      r.p.lid_closed = false; r.tick(); CHECK(r.c.state == PAUSED && !r.out.wash && !r.out.drain && !r.out.rinse && !r.out.fan);
+      r.run(20); r.p.lid_closed = true; r.run(20); CHECK(r.c.state == PAUSED);
+      r.press(); CHECK(r.c.state == s); CHECK(r.c.in_state_ms >= before && r.c.in_state_ms < before + 1000);
+    }
+    CHECK(r.until(DONE, 4000));
+  });
+  test("a leak during the wash stops the spray and pumps the rest into the sink", [](Rig& r, bool& ok) {
+    r.p.leak_lpm = 3; r.load(); r.press(); CHECK(r.until(FAULT, 240)); CHECK(r.c.fault == LOW_WATER);
+    r.tick(); CHECK(!r.out.wash && r.out.drain); r.run(60); CHECK(r.p.sump_l < 0.3f); CHECK(r.p.leaked_l < 5);
+    r.run(120); CHECK(!r.out.drain);
+  });
+  test("blocked drain: stops after 90 s (4 blinks); clearing it and pressing START carries on", [](Rig& r, bool& ok) {
+    r.p.drain_blocked = true; r.load(); r.press(); CHECK(r.until(FAULT, 500)); CHECK(r.c.fault == DRAIN_BLOCKED);
+    r.run(30); CHECK(!r.out.drain); r.p.drain_blocked = false; r.press(); CHECK(r.c.state == DRAIN_1); CHECK(r.until(DONE, 4800));
+  });
+  test("empty rinse jug: 5 blinks; refill, press START, cycle finishes", [](Rig& r, bool& ok) {
+    r.p.jug_l = 0; r.load(); r.press(); CHECK(r.until(FAULT, 600)); CHECK(r.c.fault == NO_RINSE);
+    r.p.jug_l = 5; r.press(); CHECK(r.until(DONE, 4800));
+  });
+  test("float stuck down: refused at the start", [](Rig& r, bool& ok) {
+    r.p.float_stuck_down = true; r.load(); r.press(); CHECK(r.c.fault == NO_WATER);
+  });
+  test("float stuck up: ends as a drain fault, never adds the rinse water on top", [](Rig& r, bool& ok) {
+    r.p.float_stuck_up = true; r.load(); r.press(); CHECK(r.until(FAULT, 600)); CHECK(r.c.fault == DRAIN_BLOCKED); CHECK(r.p.jug_l == 5);
+  });
+  test("holding START for 3 s cancels: tub is emptied, then idle", [](Rig& r, bool& ok) {
+    r.load(); r.press(); r.run(60); r.press(3.2f); CHECK(r.c.state == EMPTYING); CHECK(r.until(IDLE, 200)); CHECK(r.p.sump_l < 0.4f);
+  });
+  test("children hammering START mid-cycle changes nothing", [](Rig& r, bool& ok) {
+    r.load(); r.press(); for (int i = 0; i < 100; i++) { r.press(0.1f + 0.013f * i); r.run(0.3f); }
+    CHECK(r.c.state == WASH); CHECK(r.until(DONE, 4800));
+  });
+  test("power cut mid-wash: comes back idle, everything off; hold START empties it", [](Rig& r, bool& ok) {
+    r.load(); r.press(); r.run(60); r.c = Cycle(); r.run(30); CHECK(r.c.state == IDLE && !r.out.wash);
+    r.press(3.2f); CHECK(r.until(IDLE, 200)); r.run(1); CHECK(r.p.sump_l < 0.4f);
+  });
+  test("worst water case (nothing drains, jug emptied in as well) still fits in the tub", [](Rig& r, bool& ok) {
+    r.p.jug_l = 0; r.p.fill_l = 10; r.p.pour(); CHECK(r.p.depth_mm() < 85);   // rim is about 300 mm up
+  });
+  test("splashing float (0.5 s dips) does not cause a false leak alarm", [](Rig& r, bool& ok) {
+    r.script = [](Rig& q) { q.p.float_stuck_down = q.c.state == WASH && fmodf(q.t, 3) < 0.5f; };
+    r.load(); r.press(); CHECK(r.until(DONE, 4800));
+  });
+  test("dead wash pump or fan is NOT detected (known gap: look through the clear tub)", [](Rig& r, bool& ok) {
+    r.p.wash_dead = r.p.fan_dead = true; r.load(); r.press(); CHECK(r.until(DONE, 4800)); CHECK(r.p.soil_g > 20);
+  });
+}
+
+void trace() {
+  Rig r; r.load(); r.press(); float next = 0;
+  printf("seconds,state,water_c,dishes_c,sump_l,depth_mm,film_on_dishes_g,soil_left_g,drained_l\n");
+  while (r.c.state != DONE && r.t < 6000) {
+    if (r.t >= next) { next += 5; printf("%.0f,%s,%.1f,%.1f,%.2f,%.0f,%.1f,%.1f,%.1f\n", r.t, state_name(r.c.state), r.p.water_c, r.p.g[0].temp, r.p.sump_l, r.p.depth_mm(), r.p.dish_film(), r.p.soil_g, r.p.drained_l); }
+    r.tick();
+  }
+}
+
+void dry_table() {
+  struct { const char* n; float tap, film, air, ms, heat, rh; } T[] = {
+    // air: one PC fan gives about 50 CFM (0.024 m3/s) once ducted, two about 90, a 4 in bilge blower about 100
+    {"as designed: 1 PC fan, 49 C tap", 49, 50, .024f, .35f, 0, .5f},
+    {"2 PC fans", 49, 50, .042f, .6f, 0, .5f},
+    {"4 in bilge blower (loud)", 49, 50, .047f, .7f, 0, .5f},
+    {"1 fan, dishes drain well (25 g/m2)", 49, 25, .024f, .35f, 0, .5f},
+    {"1 fan, dishes drain badly (80 g/m2)", 49, 80, .024f, .35f, 0, .5f},
+    {"1 fan, dry winter kitchen (30 %)", 49, 50, .024f, .35f, 0, .3f},
+    {"1 fan, humid kitchen (70 %)", 49, 50, .024f, .35f, 0, .7f},
+    {"1 fan, 57 C fill", 57, 50, .024f, .35f, 0, .5f},
+    {"blower + 100 W heater (8 A at 12 V)", 49, 50, .047f, .7f, 100, .5f},
+    {"blower + 1000 W mains heater", 57, 50, .047f, .7f, 1000, .5f}};
+  printf("%-38s wash C  end C   washed min   95%% dry min   99%% dry min\n", "case");
+  for (auto& c : T) {
+    Rig r; r.p.tap_c = c.tap; r.p.film_gm2 = c.film; r.p.air_m3s = c.air; r.p.air_ms = c.ms; r.p.heater_w = c.heat; r.p.room_rh = c.rh; r.c.set.dry_s = 20000;
+    r.load(); r.press(); r.until(DRAIN_1, 900); float w = r.p.water_c; r.until(DRY, 900);
+    float t0 = r.t, e = r.p.water_c, m0 = r.p.film_gm2 * 1.242f, t95 = 0, t99 = 0;
+    while (r.c.state == DRY && !t99) { r.tick(); if (!t95 && r.p.dish_film() < .05f * m0) t95 = r.t; if (r.p.dish_film() < .01f * m0) t99 = r.t; }
+    printf("%-38s %5.1f  %5.1f   %6.1f       %6.1f        %6.1f\n", c.n, w, e, t0 / 60, t95 / 60, t99 / 60);
+  }
+}
+
+int main(int n, char** a) {
+  if (n > 1 && !strcmp(a[1], "trace")) { trace(); return 0; }
+  if (n > 1 && !strcmp(a[1], "dry")) { dry_table(); return 0; }
+  tests(); printf("%d passed, %d failed\n", passed, failed); return failed != 0;
+}

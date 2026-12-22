@@ -1,0 +1,77 @@
+{
+ "hydraulics": {
+  "wash pump": [
+   125.0,
+   37.69999999999988,
+   0.0789608513200009,
+   0.6073888888888851
+  ]
+ },
+ "coverage": {
+  "plate dirty side": {
+   "worst": 0.824,
+   "mean": 0.824,
+   "mean_easy": 0.943,
+   "sloppy_mean": 0.766,
+   "sloppy_min": 0.728
+  },
+  "plate back": {
+   "worst": 0.53,
+   "mean": 0.53,
+   "mean_easy": 0.692,
+   "sloppy_mean": 0.519,
+   "sloppy_min": 0.477
+  },
+  "bowl dirty side": {
+   "worst": 0.847,
+   "mean": 0.847,
+   "mean_easy": 0.923,
+   "sloppy_mean": 0.764,
+   "sloppy_min": 0.652
+  },
+  "bowl back": {
+   "worst": 0.689,
+   "mean": 0.689,
+   "mean_easy": 0.807,
+   "sloppy_mean": 0.707,
+   "sloppy_min": 0.629
+  },
+  "cup dirty side": {
+   "worst": 1.0,
+   "mean": 1.0,
+   "mean_easy": 0.992,
+   "sloppy_mean": 0.958,
+   "sloppy_min": 0.881
+  },
+  "cup back": {
+   "worst": 0.292,
+   "mean": 0.292,
+   "mean_easy": 0.385,
+   "sloppy_mean": 0.269,
+   "sloppy_min": 0.233
+  },
+  "cutlery face A": {
+   "worst": 0.0,
+   "mean": 0.814,
+   "mean_easy": 0.848,
+   "sloppy_mean": 0.602,
+   "sloppy_min": 0.428
+  },
+  "cutlery face B": {
+   "worst": 0.921,
+   "mean": 0.951,
+   "mean_easy": 0.988,
+   "sloppy_mean": 0.825,
+   "sloppy_min": 0.636
+  }
+ },
+ "area_m2": {
+  "plate": 0.47033951228392773,
+  "bowl": 0.37043154737977135,
+  "cup": 0.2721402980039148,
+  "spoon": 0.04031465816709606,
+  "knife": 0.048048278783111624,
+  "fork": 0.04246776290192566
+ },
+ "holes": 125
+}

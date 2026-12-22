@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countertop dishwasher: one full cycle</title>
+<meta name="description" content="Animated simulator of a 12 V home-built countertop dishwasher. The real Arduino firmware runs inside the page.">
+<style>
+:root{--bg:#f3f5f6;--panel:#fff;--ink:#18242d;--soft:#5b6a75;--line:#d3dade;--water:#2b8fc4;--water2:#9fd3ee;--on:#c96a12;--good:#2a7d55;--bad:#b83a2b;--board:#e6dfcb;--pipe:#cdb787;--tub:#fafcfd;--plate:#2f6fb3;--bowl:#23866a;--cup:#7d55ab;--cutlery:#9a6a16;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10171c;--panel:#182229;--ink:#e6edf1;--soft:#9aabb6;--line:#2c3a44;--water:#58b7e8;--water2:#1d4c66;--on:#f0a04b;--good:#63c795;--bad:#ef8172;--board:#4a4536;--pipe:#83703f;--tub:#131c22;--plate:#7db2ea;--bowl:#62c9a8;--cup:#b995e2;--cutlery:#dcae5c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10171c;--panel:#182229;--ink:#e6edf1;--soft:#9aabb6;--line:#2c3a44;--water:#58b7e8;--water2:#1d4c66;--on:#f0a04b;--good:#63c795;--bad:#ef8172;--board:#4a4536;--pipe:#83703f;--tub:#131c22;--plate:#7db2ea;--bowl:#62c9a8;--cup:#b995e2;--cutlery:#dcae5c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:17px;margin:0 0 8px}
+p{margin:0 0 10px;max-width:70ch}
+.soft{color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button[aria-pressed=true]{border-color:var(--bad);color:var(--bad);font-weight:600}
+.views{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:12px}
+.views svg{display:block;width:100%;height:auto}
+.views figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.now{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:12px 0}
+.now div{border-top:2px solid var(--line);padding-top:8px}
+.now span{display:block;font-size:14px;color:var(--soft)}
+.now b{font-size:22px;font-variant-numeric:tabular-nums;font-weight:600}
+.steps{display:flex;gap:3px;margin:12px 0 4px;padding:0;list-style:none}
+.steps li{position:relative;padding-top:12px;font-size:14px;color:var(--soft);min-width:0}
+.steps i{position:absolute;inset:0 0 auto 0;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--on)}
+.steps li.cur{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+#log{margin:0;padding:0;list-style:none;font-size:15px;height:230px;overflow:auto}
+#log li{padding:5px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+#log time{color:var(--soft);font-variant-numeric:tabular-nums;flex:none;width:52px}
+@media (max-width:760px){.views,.two{grid-template-columns:1fr}.now{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{font-size:0}.steps li.cur{font-size:14px;white-space:nowrap}}
+.jet{stroke:var(--water);stroke-width:1.3;stroke-dasharray:7 5;fill:none}
+.lbl{font-size:13px;fill:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>One full wash, running the real firmware</h1>
+<p class="soft">The exact file that goes on the Arduino runs inside this page and controls a pretend dishwasher. Play a cycle, or break something and see how the machine reacts.</p>
+
+<div class="bar">
+  <button class="main" id="play">Play one cycle</button>
+  <button id="pause">Pause</button>
+  <label>Speed <select id="speed"><option value="0">Automatic</option><option value="1">Real time</option><option value="10">10x</option><option value="60">60x</option><option value="300">300x</option></select></label>
+</div>
+
+<section class="card" aria-label="Machine">
+  <div class="views">
+    <figure><svg id="front" role="img" aria-label="Machine from the front"></svg><figcaption>From the front. Plates on the left, bowls on the right, cups in front, cutlery behind.</figcaption></figure>
+    <figure><svg id="end" role="img" aria-label="Machine from the pump end"></svg><figcaption>From the end. Every jet is drawn where it really points.</figcaption></figure>
+  </div>
+  <ol class="steps" id="steps"></ol>
+  <div class="now">
+    <div><span>Now</span><b id="n-state">Ready</b></div>
+    <div><span>Clock</span><b id="n-clock">0:00</b></div>
+    <div><span>Water</span><b id="n-temp">-</b></div>
+    <div><span>Food left</span><b id="n-soil">100%</b></div>
+    <div><span>Water on dishes</span><b id="n-film">0 g</b></div>
+  </div>
+</section>
+
+<div class="two">
+  <section class="card">
+    <h2>Use it</h2>
+    <div class="bar" style="margin-top:0">
+      <button id="fill">Pour in hot water</button>
+      <button id="start">Press START</button>
+      <button id="hold">Hold START 3 s</button>
+      <button id="lid" aria-pressed="false">Lid open</button>
+    </div>
+    <h2>Break it</h2>
+    <div class="bar" style="margin:0">
+      <button class="f" data-f="0" data-v="1" aria-pressed="false">Blocked drain</button>
+      <button class="f" data-f="1" data-v="3" aria-pressed="false">Leak</button>
+      <button class="f" data-f="3" data-v="1" aria-pressed="false">Empty rinse jug</button>
+      <button class="f" data-f="2" data-v="1" aria-pressed="false">Probe unplugged</button>
+      <button class="f" data-f="4" data-v="1" aria-pressed="false">Dead wash pump</button>
+      <button id="cold">Pour in cool water</button>
+      <button id="cut">Power cut</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>What happened</h2>
+    <ul id="log" aria-live="polite"></ul>
+  </section>
+</div>
+
+<section style="margin-top:20px">
+  <h2>What is real here and what is a guess</h2>
+  <p>Real: the firmware, the dish and jet positions, and the pump, water and tub sizes. Guesses: how fast food comes off, how much water clings to the dishes, and how fast it dries. Drying is the weakest number, so read "about an hour" as somewhere between 25 minutes and 2 hours until you have weighed real dishes.</p>
+</section>
+</main>
+<script>
+const SCENE = /*SCENE*/null;
+const WASM = "/*WASM*/";
+const NAMES = ['Ready','Wash','Drain','Rinse water in','Rinse','Drain','Dry','Clean','Paused','Emptying','Fault'];
+const STEPS = [[1,240,'Wash',3],[2,60,'Drain',1.4],[3,60,'Fill',1.2],[4,60,'Rinse',1.4],[5,60,'Drain',1.4],[6,3600,'Dry',4]];
+const FAULTS = {1:'No water in the tub: 1 blink',2:'Water too cold, too hot, or probe unplugged: 2 blinks',3:'Water vanished while spraying. Leak: 3 blinks, and it pumps the rest into the sink',4:'Tub did not empty: 4 blinks',5:'Rinse jug was empty: 5 blinks'};
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+let W, playing = false, lidOpen = false, last = 0, prev = {state:0, fault:0}, jetsF, jetsE;
+
+function el(parent, tag, at) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; }
+const P = (pts) => pts.map(p => p[0] + ',' + (-p[1])).join(' ');
+
+function draw() {
+  const f = $('front'), e = $('end'), b = 'var(--board)', pi = 'var(--pipe)', ink = 'var(--ink)';
+  f.setAttribute('viewBox', '-440 -520 800 585'); e.setAttribute('viewBox', '-262 -520 510 585');
+  const g = el(f, 'g', {transform:'rotate(-5.1 -278 0)'}); 
+  el(g, 'polygon', {points:P([[-294,308],[-278,0],[278,0],[294,308]]), fill:'var(--tub)', stroke:ink, 'stroke-width':2.5});
+  el(f, 'clipPath', {id:'c1'}).appendChild(el(f, 'polygon', {points:P([[-294,308],[-278,0],[278,0],[294,308]]), transform:'rotate(-5.1 -278 0)'}));
+  el(f, 'rect', {id:'wF', x:-320, width:640, y:0, height:80, fill:'var(--water2)', 'clip-path':'url(#c1)'});
+  const top = el(f, 'g', {transform:'rotate(-5.1 -278 0)'});
+  for (const q of SCENE.pieces) el(top, 'polygon', {points:P(q.xz), fill:`var(--${q.k})`, 'fill-opacity':.13, stroke:`var(--${q.k})`, 'stroke-width':1.2});
+  jetsF = el(top, 'g', {}); for (const j of SCENE.jets) el(jetsF, 'line', {class:'jet', x1:j[1], x2:j[1], y1:-j[3], y2:-j[5]});
+  const soil = el(top, 'g', {id:'soilF'}), drops = el(top, 'g', {id:'dropF'});
+  SCENE.spots.forEach((s, i) => { el(soil, 'circle', {cx:s[0], cy:-s[2], r:2 + i % 3, fill:'#8a5a2b'}); el(drops, 'circle', {cx:s[0] + 5, cy:-s[2] + 6, r:2.1, fill:'var(--water)'}); });
+  el(top, 'rect', {x:-265, y:-90, width:535, height:12.7, fill:b, stroke:ink}); for (const x of [-180, 180]) el(top, 'rect', {x:x-11, y:-77, width:22, height:77, fill:pi, stroke:ink});
+  el(top, 'rect', {x:-262, y:-57, width:530, height:16, fill:pi, stroke:ink}); el(top, 'rect', {x:-262, y:-288, width:530, height:16, fill:pi, stroke:ink}); el(top, 'rect', {x:-273, y:-291, width:22, height:253, fill:pi, stroke:ink});
+  const lid = el(top, 'g', {id:'lidF'}); lid.style.transition = 'transform .4s'; el(lid, 'rect', {x:-332, y:-316, width:664, height:7, fill:ink});
+  for (const x of [-234, 46]) el(lid, 'rect', {x, y:-386, width:168, height:70, rx:6, fill:'var(--panel)', stroke:ink, 'stroke-width':1.5});
+  const fan = el(lid, 'g', {id:'fan', transform:'translate(-150 -399)'}); el(fan, 'rect', {x:-60, y:-13, width:120, height:26, fill:'var(--panel)', stroke:ink, 'stroke-width':1.5}); el(fan, 'ellipse', {id:'blade', cx:0, cy:0, rx:52, ry:5, fill:ink});
+  const air = el(lid, 'g', {id:'air', fill:'none', stroke:'var(--on)', 'stroke-width':3, 'stroke-dasharray':'10 8'});
+  el(air, 'path', {d:'M-150 -380 V-200 M-150 -200 C-150 -100 130 -20 130 -200 V-430'}); el(lid, 'line', {x1:-45, x2:-45, y1:-309, y2:-200, stroke:'var(--soft)', 'stroke-width':3});
+  // rinse jug, sink, light
+  el(f, 'rect', {x:-428, y:-170, width:76, height:150, fill:'var(--tub)', stroke:ink, 'stroke-width':2}); el(f, 'rect', {id:'jug', x:-426, width:72, y:-20, height:0, fill:'var(--water2)'}); el(f, 'text', {class:'lbl', x:-390, y:-2, 'text-anchor':'middle'}).textContent = 'rinse jug';
+  el(f, 'path', {id:'hoseR', d:'M-390 -40 V-330 H-300 V-300', fill:'none', stroke:'var(--soft)', 'stroke-width':6, 'stroke-linejoin':'round'});
+  el(f, 'path', {id:'hoseD', d:'M-262 -20 V-345 H-338 V40', fill:'none', stroke:'var(--soft)', 'stroke-width':6, 'stroke-linejoin':'round', opacity:.8}); el(f, 'text', {class:'lbl', x:-330, y:54}).textContent = 'to the sink';
+  el(f, 'circle', {id:'light', cx:318, cy:20, r:13, fill:'var(--tub)', stroke:ink, 'stroke-width':3}); el(f, 'text', {class:'lbl', x:318, y:54, 'text-anchor':'middle'}).textContent = 'START';
+  el(f, 'path', {d:'M-300 28 H290', stroke:ink, 'stroke-width':4});
+  // end view
+  el(e, 'polygon', {id:'t2', points:P([[-226,308],[-212,0],[198,0],[212,308]]), fill:'var(--tub)', stroke:ink, 'stroke-width':2.5}); el(e, 'rect', {id:'wE', x:-211, width:408, y:0, height:0, fill:'var(--water2)'});
+  for (const q of SCENE.pieces) if (q.end) el(e, 'polygon', {points:P(q.yz), fill:`var(--${q.k})`, 'fill-opacity':.13, stroke:`var(--${q.k})`, 'stroke-width':1.2});
+  jetsE = el(e, 'g', {}); const seen = new Set(); for (const j of SCENE.jets) { const k = j[2] + '|' + Math.round(j[4] / 3) + '|' + Math.round(j[5] / 3); if (!seen.has(k)) { seen.add(k); el(jetsE, 'line', {class:'jet', x1:j[2], y1:-j[3], x2:j[4], y2:-j[5]}); } }
+  for (const [y, w, z] of [[-182,127,90],[55,50,90],[108,50,140],[108,50,35]]) el(e, 'rect', {x:y, y:-z, width:w, height:12.7, fill:b, stroke:ink});
+  for (const [y, z] of [[-147,49],[-32,49],[32,49],[-199,280],[185,280]]) el(e, 'circle', {cx:y, cy:-z, r:8, fill:pi, stroke:ink});
+  const l2 = el(e, 'g', {id:'lidE'}); l2.style.transition = 'transform .4s'; el(l2, 'rect', {x:-253, y:-316, width:492, height:7, fill:ink}); el(l2, 'rect', {x:-150, y:-386, width:283, height:70, rx:6, fill:'var(--panel)', stroke:ink, 'stroke-width':1.5});
+  $('steps').innerHTML = STEPS.map(s => `<li style="flex:${s[3]}"><i></i>${s[2]}</li>`).join('');
+}
+
+function S() { const a = new Float32Array(W.memory.buffer, W.read(), 22), k = ['state','fault','inState','water','dish','sump','depth','jug','film','soil','drained','leaked','wash','drain','rinse','fan','light','beep','floatUp','lid','secs','held']; const o = {}; k.forEach((n, i) => o[n] = a[i]); return o; }
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function log(t) { const li = document.createElement('li'); li.innerHTML = `<time>${clock(S().secs)}</time><span></span>`; li.lastChild.textContent = t; $('log').prepend(li); }
+function press(sec) { W.button(1); W.step(sec); W.button(0); W.step(.1); note(); }
+function note() {
+  const s = S(); if (s.state !== prev.state) {
+    if (s.state === 10) { log(FAULTS[s.fault]); } else log({0:'Ready',1:'Wash: hot water and detergent sprayed through 125 holes',2:'Wash water pumped into the sink',3:'Clean hot water pumped in from the jug',4:'Rinse spray',5:'Rinse water pumped into the sink',6:'Fan blows dry room air over the dishes',7:'Clean and dry. Slow blink until you open the lid',8:'Lid is open: every motor is off. Close it and press START',9:'Cancelled: emptying the tub'}[s.state]);
+    prev = s;
+  }
+}
+function show(t) {
+  const s = S(), spray = s.wash && !$q('[data-f="4"]') && s.depth > 12;
+  const d = s.depth; $('wF').setAttribute('y', -d); $('wF').setAttribute('height', d); const m = Math.min(d * .75, 60); $('wE').setAttribute('y', -m); $('wE').setAttribute('height', m);
+  for (const j of [jetsF, jetsE]) { j.style.display = spray ? '' : 'none'; j.setAttribute('stroke-dashoffset', 0); if (spray) j.style.strokeDashoffset = -t / 12; }
+  const jh = 146 * s.jug / 5; $('jug').setAttribute('y', -22 - jh); $('jug').setAttribute('height', jh);
+  $('hoseR').style.stroke = s.rinse ? 'var(--water)' : 'var(--soft)'; $('hoseD').style.stroke = s.drain ? 'var(--water)' : 'var(--soft)';
+  $('blade').setAttribute('rx', s.fan ? 52 * Math.abs(Math.cos(t / 60)) + 2 : 52); $('air').style.display = s.fan ? '' : 'none'; $('air').style.strokeDashoffset = -t / 25;
+  $('soilF').style.opacity = Math.min(1, s.soil / 25); const n = Math.round(Math.min(1, s.film / 60) * SCENE.spots.length); [...$('dropF').children].forEach((c, i) => c.style.display = i < n ? '' : 'none');
+  $('light').style.fill = s.light ? (s.state === 7 ? 'var(--good)' : s.state === 10 ? 'var(--bad)' : 'var(--on)') : 'var(--tub)';
+  for (const id of ['lidF', 'lidE']) $(id).style.transform = lidOpen ? 'translateY(-60px)' : '';
+  $('n-state').textContent = NAMES[s.state]; $('n-clock').textContent = clock(s.secs); $('n-temp').textContent = s.sump > .3 ? s.water.toFixed(0) + ' °C' : '-'; $('n-soil').textContent = (s.soil / .25).toFixed(0) + '%'; $('n-film').textContent = s.film.toFixed(0) + ' g';
+  [...$('steps').children].forEach((li, i) => { const [k, len] = STEPS[i], cur = s.state === k; li.classList.toggle('cur', cur); if (cur) reached = i; if (s.state === 7) reached = 9; if (s.state === 0 && s.secs < 2) reached = -1; li.firstChild.style.setProperty('--p', i < reached ? '100%' : cur ? Math.min(100, 100 * s.inState / len) + '%' : i === reached ? '50%' : '0%'); });
+}
+let reached = -1; const $q = sel => document.querySelector(sel + '[aria-pressed=true]');
+function frame(t) {
+  const dt = Math.min(.1, (t - last) / 1000); last = t;
+  if (playing) { const s = S(); let v = +$('speed').value || (s.state === 6 ? 330 : [0, 7, 8, 10].includes(s.state) ? 1 : 15); let left = v * dt; while (left > 0) { const h = Math.min(left, 1); W.step(h); left -= h; note(); if (S().state === 6 !== (s.state === 6)) break; } }
+  show(t); requestAnimationFrame(frame);
+}
+function fresh() { W.reset(); $('log').innerHTML = ''; prev = {state:0, fault:0}; reached = -1; setLid(false); document.querySelectorAll('.f').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+function setLid(o) { lidOpen = o; W.lid(o ? 0 : 1); $('lid').setAttribute('aria-pressed', o); $('lid').textContent = o ? 'Close lid' : 'Open lid'; }
+function run(on) { playing = on; $('pause').textContent = on ? 'Pause' : 'Resume'; }
+
+$('play').onclick = () => { fresh(); W.pour(49, 5); W.step(1); log('Rack in. 5 litres of 49 °C tap water in the tub, 5 in the jug'); press(.2); run(true); };
+$('pause').onclick = () => run(!playing);
+$('fill').onclick = () => { W.pour(49, 5); W.step(1); log('Poured in 5 litres at 49 °C, and filled the jug'); run(true); };
+$('cold').onclick = () => { W.pour(38, 5); W.step(1); log('Poured in 5 litres at only 38 °C'); run(true); };
+$('start').onclick = () => { press(.2); run(true); };
+$('hold').onclick = () => { press(3.2); run(true); };
+$('lid').onclick = () => { setLid(!lidOpen); W.step(.1); note(); run(true); };
+$('cut').onclick = () => { W.power_cut(); log('Power cut. It restarts with everything off'); W.step(.1); note(); run(true); };
+document.querySelectorAll('.f').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); W.fault(+b.dataset.f, on ? +b.dataset.v : 0); log((on ? 'You broke it: ' : 'Fixed: ') + b.textContent.toLowerCase()); });
+
+WebAssembly.instantiate(Uint8Array.from(atob(WASM), c => c.charCodeAt(0))).then(r => { W = r.instance.exports; W._initialize(); W.reset(); W.pour(49, 5); draw(); setLid(false); run(false); $('pause').textContent = 'Pause'; requestAnimationFrame(t => { last = t; frame(t); }); window.sim = {S, W}; });
+</script>
+</body>
+</html>
