@@ -23,7 +23,7 @@
 ["Electric", "Float switch, vertical", 1, 7.74, "search", "https://www.ebay.com/itm/393313368745", "Check: 60 C, polypropylene, about 50 mm long, contacts CLOSE when the float rises. Lead 60 cm or longer"],
 ["Electric", "2 x 120 mm 12 V fans, IP67 (sold as a pair)", 1, 17.99, "search", "https://business.walmart.com/ip/12V-DC-IP67-Waterproof-Fan-120mmx25mm-4-72inch-2-Pack-High-Speed-12-Volt-Dual-Ball-Bearing-2-Wire-3Pin-Exhaust-Cooling-Fan-3000RPM/7606568366", "88 CFM each, plus finger guards if not included"],
 ["Electric", "18 AWG red/black wire, 25 ft", 1, 9.98, "search", "https://www.parts-express.com/Consolidated-25-ft.-18-AWG-Power-Speaker-Wire-Red-Black-101-781", ""],
-["Electric", "Two-way lever wire connectors, about 10", 1, 6.0, "guess", "", "To lengthen short float, fan and switch leads"],
-["Electric", "Fuse holder + 5 A fuse, button, 5 V buzzer, 12-way terminal strip, 8 x 1N4007 diodes", 1, 15.0, "guess", "https://www.taydaelectronics.com/12-way-10a-380v-barrier-screw-terminal-block-wire-connector-strip.html", "Fuse holder from a car-parts store"],
+["Electric", "Lever wire connectors: ten 2-way, two 3-way", 1, 6.0, "guess", "", "To lengthen short float, fan and switch leads"],
+["Electric", "Fuse holder + 5 A fuse, momentary button, 5 V buzzer, 12-way terminal strip, 8 x 1N4007 diodes", 1, 15.0, "guess", "https://www.taydaelectronics.com/12-way-10a-380v-barrier-screw-terminal-block-wire-connector-strip.html", "Fuse holder from a car-parts store. Button must have wires or screws, or you would need to solder"],
 ["Electric", "Clear lidded food box for the electronics, 8 stainless M4 x 60 mm bolts with nuts, cable ties", 1, 9.0, "guess", "", "Clear, so you can see the Nano's light"]
 ]

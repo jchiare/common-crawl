@@ -121,7 +121,7 @@ def cut():
      ('Plate comb + fork slots',1,187,43,'comb',pc,'1/2 in holes 35 from one edge, saw along the line, keep the 35 side. Fork slots: 2 touching 3/8 in holes each, centred 14 from that edge, then file out the points between them until a handle drops through, about 5 wide'),
      ('Bowl comb',1,253,27,'comb19',bl,'1/2 in holes 19 from one edge, saw along the line'),
      ('Spoon strip',1,187,30,'slots',cl,'9 slots, 2 touching 3/8 in holes each, side by side across the strip. File out the points as above'),
-     ('Cutlery floors',2,187,30,'',[25+17*i for i in range(9)],'3/8 in dimples 4 deep under each slot, 1/8 in drain hole in each'),
+     ('Cutlery floors',2,187,30,'',[25+17*i for i in range(9)],'9 dimples, 3/8 in and 4 deep, at the same distances as the spoon strip slots, 1/8 in drain hole in each'),
      ('Bars A, M, B',3,326,30,'',[],'M only: notch 45 long x 12 deep in the lower edge, 155 to 200 from its cutlery end (y 10), for the hose'),
      ('Legs',4,320,30,'',[],'round the feet'),('Handles',2,324,30,'',[],'round every edge'),
      ('Top bars',2,87,30,'',[],''),('Post M',1,127,20,'',[],''),('Cup posts M',2,92,30,'',[],''),('Cup posts B',2,92,20,'',[],''),('Cup bars',2,186,30,'',[],'')]
