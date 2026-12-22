@@ -59,7 +59,7 @@ def end_view():
         if key in done: continue
         done.add(key); o, d = S.nozzle(h[0], h[1], h[2]); v = 4.2 if h[0][0] == 'B' else 3.7; c = S.cast(o, d, v)
         t = np.linspace(0, c[3]/v/1000, 9); s.poly([(o[1]+d[1]*v*1000*q, o[2]+d[2]*v*1000*q-4905*q*q) for q in t], 'none', COL['water'], 1.4, False)
-    for y0, y1, z0, z1, n in ((*A, ZT-T, ZT, 'A'), (*B, ZT-T, ZT, 'B'), (*CB, P['cut_bar_top']-T, P['cut_bar_top'], 'C'), (*CB, P['cut_foot']-T, P['cut_foot'], 'D')):
+    for y0, y1, z0, z1, n in ((*A, ZT-T, ZT, 'A'), (*B, ZT-T, ZT, 'B'), (*CB, P['cut_bar_top']-T, P['cut_bar_top'], 'C'), (*CB, P['cut_foot']+6-T, P['cut_foot']+6, 'D')):
         s.rect(y0, z0, y1, z1, COL['board']); s.text(y1-5, z0+3.5, n, 12, b=True)
     s.rect(-182, ZT-2*T, 158, ZT-T, COL['board'], INK, 1, '5 3'); s.rect(-102, ZT, 90, ZT+T, 'none', INK, .8, '3 3')
     for x, y, h, w in Q.PINS:
@@ -67,7 +67,7 @@ def end_view():
     for x, y in Q.LEGS[::2]: s.rect(y-11, 0, y+11, ZT-T, 'none', FAINT, 1.2, '4 3')
     for n, y in zip(('B1', 'B2', 'B3'), P['B_ys']): s.circ(y, P['B_z'], 8, COL['pipe']); s.text(y, P['B_z']-17, n, 12.5, b=True)
     for n, y in (('F', P['F_y']), ('R', P['R_y'])): s.circ(y, P['FR_z'], 8, COL['pipe']); s.text(y+(14 if n == 'F' else -14), P['FR_z']+8, n, 12.5, b=True)
-    s.dimh(P['F_y'], 0, 345, '208', P['FR_z']); s.dimh(0, P['R_y'], 345, '192', P['FR_z']); s.text(-7, 367, 'END VIEW, standing at the right-hand end and looking TOWARDS the pumps. One dish of each kind shown.', 13.5, b=True)
+    s.dimh(P['F_y'], 0, 345, '208', P['FR_z']); s.dimh(0, P['R_y'], 345, str(P['R_y']), P['FR_z']); s.text(-7, 367, 'END VIEW, standing at the right-hand end and looking TOWARDS the pumps. One dish of each kind shown.', 13.5, b=True)
     s.dimv(0, P['FR_z'], 262, '280', P['R_y']+8); s.dimv(0, P['tub_H'], 288, '308 (tub inside)', TY1+14); s.dimv(0, ZT, 236, '90', B[1]); s.dimv(0, P['B_z'], -250, '49', P['B_ys'][0]-8); s.dimv(0, 44, -272, 'water ~45', TY0)
     s.dimh(-147, 0, -22, '147', 40); s.dimh(-32, 0, -38, '32', 40, -8); s.dimh(0, 32, -38, '32', 40, -8)
     s.dimh(TY0, TY1, -58, '410 at the tub floor', 0, -9); s.line(0, 330, 0, -30, FAINT, .8, '8 3 2 3'); s.text(3, 322, 'rack centre line, y = 0', 11, FAINT, 'start')
@@ -110,7 +110,7 @@ def plan():
     for x, y in Q.LEGS: s.circ(x, y, 11, 'none', DIM, 1.5, '4 3')
     for y in P['B_ys']: s.rect(-262, y-8, 268, y+8, 'none', '#a9854a', 1, '3 3')
     for y, n in ((P['F_y'], 'F pipe (z 280)'), (P['R_y'], 'R pipe (z 280)')): s.rect(-262, y-8, 268, y+8, COL['pipe'], '#8d6d35', 1.2); s.text(200, y-3, n, 12)
-    s.rect(-273, P['F_y0'], -251, P['R_y0'], 'none', '#a9854a', 1.4, '6 3'); s.text(-262, -60, 'header, z 49', 11.5, '#8d6d35', rot=-90)
+    s.rect(-273, P['F_y0'], -251, P['R_y'], 'none', '#a9854a', 1.4, '6 3'); s.text(-262, -60, 'header, z 49', 11.5, '#8d6d35', rot=-90)
     s.rect(-249, 105, -168, 137, '#cfd6dc', '#445', 1, '', 3); s.text(-208, 117, 'hose', 11)
     for x0, x1, y0, y1, n in ((-248, -194, 147, 194, 'drain pump'), (-170, -96, 110, 176, 'wash pump')): s.rect(x0, y0, x1, y1, '#dfe5ea', '#445', 1.2, '', 8); s.text((x0+x1)/2, (y0+y1)/2-2, n, 11)
     s.circ(-182, 172, 9, '#fff', '#445'); s.text(-182, 150, 'float', 10.5)
@@ -167,7 +167,7 @@ def cutplan():
 def frame():
     s = Svg(-400, -330, 420, 330, 'Pipe frame', 1.7)
     s.text(0, 312, 'PIPE FRAME, opened out flat. Dry-fit everything; one stainless screw per joint. Nothing is glued, so it all comes apart to clean.', 13.5, b=True)
-    ys = dict(F=P['F_y0'], **dict(zip(('B1', 'B2', 'B3'), P['B_ys'])), R=P['R_y0'])
+    ys = dict(F=P['F_y0'], **dict(zip(('B1', 'B2', 'B3'), P['B_ys'])), R=P['R_y'])
     s.rect(-273, ys['F'], -251, ys['R'], COL['pipe']); s.text(-291, -88, 'header: 3/4 in CPVC', 12.5, rot=-90)
     s.rect(-276, 90, -248, 152, '#c9b27c'); s.rect(-248, 107, -231, 135, '#c9b27c'); s.rect(-240, 105, -168, 137, '#cfd6dc', INK, 1.2, '', 3); s.text(-160, 118, 'hose from the wash pump, clamped over the feed tee (y = 121)', 12, a='start')
     n = Q.pipe_table()
@@ -175,7 +175,7 @@ def frame():
         s.rect(-251, y-8, 268, y+8, COL['pipe']); s.rect(262, y-10, 280, y+10, '#c9b27c'); s.text(286, y-4, f"{k}: {len(n[k])} holes", 13, a='start', b=True)
         for x, a, d, w in n[k]: s.circ(x, y+6*np.cos(np.radians(a)), max(1, d*.7), '#fff', INK, .8)
         s.text(286, y-16, 'pull-off end cap' if k == 'B1' else '', 11.5, a='start')
-    for y, t in ((ys['F'], 'riser: 3/4 in, from z 49 up to z 280, leaning 9 outwards'), (ys['R'], 'riser: 3/4 in, from z 49 up to z 280, leaning 7 outwards')): s.circ(-262, y, 13, '#c9b27c'); s.text(-240, y+(-24 if y < 0 else 17), t, 12, a='start')
+    for y, t in ((ys['F'], 'riser: 3/4 in, from z 49 up to z 280, leaning 9 outwards'), (ys['R'], 'riser: 3/4 in, from z 49 up to z 280, straight up')): s.circ(-262, y, 13, '#c9b27c'); s.text(-240, y+(-24 if y < 0 else 17), t, 12, a='start')
     s.dimh(-262, 268, -240, '530, header centre to pipe end', -200); s.dimv(-147, -32, 385, '115'); s.dimv(-32, 32, 385, '64'); s.dimv(-199, -147, 385, '52'); s.dimv(32, 185, 385, '153'); s.text(200, 160, 'free ends of F and R hang from the tub rim by a cable tie', 11.5); s.text(-240, -172, 'saw 6 mm off the facing ends of this elbow and the B1 tee: they sit only 52 mm apart', 11.5, DIM, 'start')
     s.text(0, -285, '1/2 in CPVC spray pipes (15.9 outside). Holes drawn as seen from above. Positions and angles: pipe-holes.csv, or wrap the templates from templates.pdf round the pipe.', 12.5)
     s.text(0, -303, 'Every hole goes straight in, at right angles to the pipe wall. No slanted holes.', 12.5); s.save('6-pipe-frame.svg')
@@ -210,7 +210,7 @@ def wiring():
     box(300, 240, 300, 100, '4-relay board (12 V coils)', 'COM of all four to MOTOR POWER|DC+ to +12 V, DC- to ground|all four jumpers on H (high trigger)'); wire([(330, 375), (330, 340)], V, 4)
     for i, (n, sub) in enumerate((('Wash pump', 'Rule 27DA, 3.7 A'), ('Drain pump', 'small 12 V'), ('Rinse pump', 'small 12 V'), ('Fan', '120 mm, 0.3 A'))):
         x = 300+i*150; box(x, 95, 130, 62, n, sub, '#e8f3ec'); wire([(330+i*80, 240), (330+i*80, 205-i*9), (x+65, 205-i*9), (x+65, 157)], V, 3 if i else 4); s.text(334+i*80, 226, f'NO{i+1}', 11.5, V, 'start'); wire([(x+30, 95), (x+30, 55)], K, 3); s.text(x+100, 78, 'diode', 11)
-    wire([(90, 480), (90, 55), (850, 55)], K, 4); s.text(470, 38, 'GROUND (screw strip): minus of brick, Uno, relay board (DC-), master relay (85), sensor, probe, button light, buzzer and all motors', 13)
+    wire([(90, 480), (90, 55), (850, 55)], K, 4); s.text(470, 38, 'GROUND (screw strip): minus of brick, Uno, relay board (DC-), master relay (85), sensor, probe and all motors. Button, float, button light and buzzer: shield GND screws', 13)
     box(20, 95, 235, 330, 'Arduino Uno + screw shield', '')
     pins = [('VIN', '+12 V after the fuse', R), ('GND', 'ground', K), ('5V', 'probe +', R), ('D2', 'START button to GND', S_), ('D3', 'float switch to GND', S_), ('D4', 'temperature probe data', S_), ('D5', 'relay IN1: wash', S_), ('D6', 'relay IN2: drain', S_), ('D7', 'relay IN3: rinse', S_), ('D8', 'relay IN4: fan', S_), ('D9', 'button ring light +', S_), ('D10', 'buzzer +', S_), ('A0', 'voltage sensor S', S_)]
     for i, (p, t, c) in enumerate(pins): s.text(34, 385-i*22, p, 13, c, 'start', b=True); s.text(72, 385-i*22, t, 12, a='start')
@@ -231,7 +231,7 @@ def tables():
     with open(os.path.join(OUT, 'pipe-holes.csv'), 'w') as f:
         f.write('pipe,from_header_centre_mm,angle_deg,mm_round_the_pipe,drill,washes\n')
         for k, hs in Q.pipe_table().items():
-            for x, a, d, w in hs: f.write(f'{k},{x+262:.1f},{a},{np.radians(a)*P["pipe_od"]/2:.1f},{ {1.59:"1/16 in", 3.18:"1/8 in", 1.19:"3/64 in"}[d]},{w}\n')
+            for x, a, d, w in hs: f.write(f'{k},{x+262:.1f},{a},{np.radians(a)*P["pipe_od"]/2:.1f},{ {1.59:"1/16 in", 3.18:"1/8 in"}[d]},{w}\n')
 
 def templates():
     from reportlab.pdfgen import canvas
@@ -275,7 +275,7 @@ def templates():
                 b = 25+i*(circ+8); c.setLineWidth(.8); c.rect(0, b*mm, 540*mm, circ*mm); c.setFont('Helvetica-Bold', 8)
                 for x in (20, 260): c.drawString(x*mm, (b+circ-4)*mm, f'{k}: THIS LONG EDGE = 0 deg = side of the pipe facing the BACK of the tub'); c.drawString(x*mm, (b+circ/2-6)*mm, f'{k}: wrap from the top edge, over the TOP of the pipe, towards the FRONT')
                 c.setLineWidth(2); c.line(530*mm, b*mm, 530*mm, (b+circ)*mm); c.setFont('Helvetica-Bold', 8); c.saveState(); c.translate(528*mm, (b+8)*mm); c.rotate(90); c.drawString(0, 0, 'FAR END OF PIPE HERE'); c.restoreState()
-                for x, a, d, w in Q.pipe_table()[k]: dot(x+262, b+circ-np.radians(a % 360)*P['pipe_od']/2, .4, f"{'1/8' if d > 2 else '' if d > 1.3 else '3/64'}")
+                for x, a, d, w in Q.pipe_table()[k]: dot(x+262, b+circ-np.radians(a % 360)*P['pipe_od']/2, .4, f"{'1/8' if d > 2 else ''}")
         return f
     note = 'PRINT SIDE OUT, header end on the LEFT. Line up the bold line with the FAR END of the pipe (the left end reaches past the pipe, to the header centre). Unmarked dots 1/16 in.'
     tile('Pipes B1, B2, B3', 540, note, wrap(['B1', 'B2', 'B3'])); tile('Pipes F, R', 540, note, wrap(['F', 'R'])); c.save()

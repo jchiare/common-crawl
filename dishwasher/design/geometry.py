@@ -19,13 +19,13 @@ P = dict(
     rack_x0=-265, rack_x1=270, board_top=90,                   # height of the board's top face above the tub floor
     gapA=-55, gapB=55,                          # plates and bowls straddle this gap between the boards
     boardA=(-182, -55), boardB=(55, 105), cutlery_bar=(108, 158),
-    plate_x0=-212, plate_pitch=31, plate_yaw=0, plate_lean=8,
-    bowl_x0=-24, bowl_pitch=46, bowl_yaw=0, bowl_lean=20,
-    cup_x0=-224, cup_pitch=88, cup_y=-147, cup_lift=13, cup_tilt=0,
+    plate_x0=-212, plate_pitch=31, plate_lean=8,
+    bowl_x0=-24, bowl_pitch=46, bowl_lean=20,
+    cup_x0=-224, cup_pitch=88, cup_y=-147, cup_lift=13,
     cut_x0=-68.4, cut_pitch=17.4, cut_y=133, cut_yaw=30, cut_foot=39, cut_bar_top=140,
     pin_up=87,                                  # tall pin height above the board
     # pipes (axis positions)
-    F_y=-208, R_y=192, F_y0=-199, R_y0=185, FR_z=280, B_z=49, B_ys=(-147, -32, 32),
+    F_y=-208, R_y=185, F_y0=-199, FR_z=280, B_z=49, B_ys=(-147, -32, 32),
 )
 
 def cut_xs(p=None):
@@ -95,7 +95,7 @@ def plates(p):
     zc = rim_centre_z(p, p['plate_d'])
     for i in range(6):
         # eating side faces -X (the pump end) and looks slightly down
-        R = rot('z', 180 + p['plate_yaw']) @ rot('y', 90 + p['plate_lean'])
+        R = rot('z', 180) @ rot('y', 90 + p['plate_lean'])
         org = np.array([p['plate_x0'] + i*p['plate_pitch'], y0, zc])
         out.append(shell('plate', i, plate_profile(p), p['glass_t'], R, org))
     return out
@@ -106,7 +106,7 @@ def bowls(p):
     lam = p['bowl_lean']; h = p['bowl_h'] - p['glass_t']
     rimz = p['board_top'] + (rim_centre_z(p, p['bowl_d']) - p['board_top'])*np.cos(np.radians(lam))
     for i in range(6):
-        R = rot('z', 180 + p['bowl_yaw']) @ rot('y', 90 + lam)   # opening faces -X and down
+        R = rot('z', 180) @ rot('y', 90 + lam)   # opening faces -X and down
         rimc = np.array([p['bowl_x0'] + i*p['bowl_pitch'], y0, rimz])
         org = rimc - R @ np.array([0, 0, h])
         out.append(shell('bowl', i, bowl_profile(p), p['glass_t'], R, org))
@@ -115,7 +115,7 @@ def bowls(p):
 def cups(p):
     out = []
     for i in range(6):
-        R = rot('y', -p['cup_tilt']) @ rot('x', 180)              # upside down, base tipped so it drains
+        R = rot('x', 180)              # upside down
         rimc = np.array([p['cup_x0'] + i*p['cup_pitch'], p['cup_y'], p['board_top'] + p['cup_lift']])
         org = rimc - R @ np.array([0, 0, p['cup_h']])
         out.append(shell('cup', i, cup_profile(p), 0.8, R, org))

@@ -1,7 +1,7 @@
 """choose.py - picks the hole pattern for one slot of each kind, then repeats it.
 
 For every surface it tries every hole position on a 2 mm x 5 degree grid, blurs each
-result over 12 random drilling errors (+-2 mm, +-5 degrees), and greedily keeps the hole
+result over 36 random drilling errors (+-2 mm, +-5 degrees), and greedily keeps the hole
 that adds the most area to the average build. Output: holes.json (pattern per slot, relative to the slot)."""
 import json, os, sys, numpy as np
 from multiprocessing import Pool
@@ -11,12 +11,12 @@ if __name__ == '__mp_main__' or __name__ == '__main__':
 from jets import Scene, jump_radius, jet_flow, speed
 
 BAR = {'B': 0.087, 'F': 0.064, 'R': 0.064}    # expected jet pressure in the floor and top pipes, checked in run.py
-TRIES = 12
-D_STD, D_CUP, D_CUT = 1.59, 3.18, 1.19        # 1/16, 1/8 and 3/64 inch drill bits, in mm
+TRIES = 36
+D_STD, D_CUP, D_CUT = 1.59, 3.18, 1.59        # 1/16 and 1/8 inch drill bits, in mm
 B, T = ('B2', 'B3'), ('F', 'R')
 ANG = {'F': range(-70, 16, 5), 'R': range(165, 251, 5), 'B1': [90], 'B2': range(50, 131, 5), 'B3': range(50, 131, 5)}
 #        kind    side  pipes   hole   how many
-JOBS = [('plate', 'in', B, D_STD, 5), ('plate', 'out', T, D_STD, 2),
+JOBS = [('plate', 'in', B, D_STD, 4), ('plate', 'out', T, D_STD, 2),
         ('bowl', 'in', B, D_STD, 4), ('bowl', 'out', T, D_STD, 2),
         ('cup', 'in', ('B1',), D_CUP, 1), ('cup', 'out', ('F',), D_STD, 1)]
 PITCH = {'plate': ('plate_x0', 'plate_pitch'), 'bowl': ('bowl_x0', 'bowl_pitch'), 'cup': ('cup_x0', 'cup_pitch')}
@@ -58,7 +58,7 @@ def work(job):
     return kind, side, pick, float((got @ w).mean()), prog
 
 def cutlery_job(job):
-    """One small hole per face: try aims, keep the one that does best on average over all six and over small errors."""
+    """One hole per face: try aims, keep the one that does best on average over all six and over small errors."""
     j, pipe = job; S = Scene(); W = 4/3*jump_radius(jet_flow(D_CUT, BAR[pipe])); best = (-1,)
     ks = [k for k in range(18) if k % 3 == j and not (k == 0 and pipe == 'F')]
     ref = {(q.kind, q.i, s): n for n, (q, s) in enumerate(S.surf)}; side = 'A' if pipe == 'F' else 'B'

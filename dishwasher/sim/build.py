@@ -8,7 +8,8 @@ path = lambda *a: os.path.join(HERE, *a)
 zig = [sys.executable, '-m', 'ziglang', 'c++', '-O2']
 exe = path('out', 'test_cycle' + ('.exe' if os.name == 'nt' else ''))
 subprocess.run(zig + ['-std=c++17', path('test_cycle.cpp'), '-o', exe], check=True)
-ok = subprocess.run([exe]).returncode == 0
+runs = [subprocess.Popen([exe])] + [subprocess.Popen([exe, 'fuzz', str(n)]) for n in range(1, 5)]      # 4 x 500 random sequences
+ok = not any([r.wait() for r in runs])
 subprocess.run(zig + ['-target', 'wasm32-wasi', '-mexec-model=reactor', '-fno-exceptions', '-fno-rtti', '-Wl,--export-dynamic', '-Wl,-s', path('wasm.cpp'), '-o', path('out', 'sim.wasm')], check=True)
 
 import numpy as np, geometry as G, jets as J

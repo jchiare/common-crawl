@@ -20,10 +20,10 @@ struct Settings {
   uint16_t fill_s       = 60;    // jug pump on-time; long enough to empty the jug
   uint16_t drain_tail_s = 30;    // keep draining after the float drops
   uint16_t drain_max_s  = 90;    // float still up after this = blocked drain
-  uint16_t dry_s        = 4500;  // fan on-time; cups dry last. Change it once you have weighed dishes dry
+  uint16_t dry_s        = 4500;  // fan on-time; cups dry last. Change it once you have checked real cups
   uint8_t  low_water_s  = 10;    // float down this long while spraying = leak
   float    min_start_c  = 42.0f; // 49 C tap water reads about 45 C once it has run over the cold rack
-  float    max_start_c  = 62.0f; // hotter than this can scald and hurts the pumps
+  float    max_start_c  = 60.0f; // hotter than this can scald and hurts the pumps
 };
 
 enum State : uint8_t {
@@ -64,6 +64,7 @@ class Cycle {
   Outputs tick(const Inputs& in, uint32_t dt_ms) {
     clock_ms_ += dt_ms;
     in_state_ms += dt_ms;
+    if (!in.lid_closed) lid_open_ms_ += dt_ms;
     read_button(in.button, dt_ms);
 
     // Lid opened mid-cycle: stop and remember where we were. The lid switch has
@@ -124,8 +125,10 @@ class Cycle {
         if (after(600)) { go(IDLE); break; }   // open for 10 minutes: the dishes may have been swapped, so start over
         if (short_press_ && in.lid_closed) {
           if (resume_state_ == DRY && in.float_up) { start(in); break; }   // water during drying = a new load
-          State s = resume_state_;
-          uint32_t t = resume_ms_;
+          // Lid off for a minute: someone may have swapped the dishes. Never let that end in CLEAN.
+          bool swapped = lid_open_ms_ >= SWAP_MS;
+          State s = swapped && resume_state_ != WASH ? EMPTYING : resume_state_;
+          uint32_t t = swapped ? 0 : resume_ms_;         // a long pause in the wash starts the wash time again
           go(s);
           in_state_ms = t;
         }
@@ -133,11 +136,9 @@ class Cycle {
 
       case FAULT:
         if (fault == LOW_WATER && !in.lid_closed && !after(set.drain_max_s)) in_state_ms = 0;   // unfinished pump-out starts again when the lid is back on
-        if (short_press_ && in.lid_closed) {
-          State s = retry_state_;
-          bool recheck = s == IDLE && (fault != LOW_WATER || after(set.drain_max_s));
-          go(s);
-          if (recheck) start(in);
+        if (short_press_ && in.lid_closed && (fault != LOW_WATER || after(set.drain_max_s))) {   // never cut a leak pump-out short
+          if (retry_state_ == IDLE) start(in);
+          else go(lid_open_ms_ >= SWAP_MS ? EMPTYING : retry_state_);
         }
         break;
     }
@@ -149,7 +150,8 @@ class Cycle {
   }
 
  private:
-  uint32_t clock_ms_ = 0, resume_ms_ = 0, tail_ms_ = 0, low_ms_ = 0, held_ms_ = 0;
+  uint32_t clock_ms_ = 0, resume_ms_ = 0, tail_ms_ = 0, low_ms_ = 0, held_ms_ = 0, lid_open_ms_ = 0;
+  static const uint32_t SWAP_MS = 60000;
   State resume_state_ = IDLE, retry_state_ = IDLE;
   bool short_press_ = false, long_press_ = false, long_done_ = false;
 
@@ -158,7 +160,7 @@ class Cycle {
 
   void go(State s) {
     state = s;
-    in_state_ms = tail_ms_ = low_ms_ = 0;
+    in_state_ms = tail_ms_ = low_ms_ = lid_open_ms_ = 0;
     if (s != FAULT) fault = NO_FAULT;
   }
   void start(const Inputs& in) {

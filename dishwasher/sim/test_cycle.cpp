@@ -1,7 +1,10 @@
+#include <cstdlib>
+#include <cstring>
 // test_cycle.cpp - runs the real firmware state machine against the pretend dishwasher.
 //   python3 sim/build.py          builds and runs everything
 //   sim/out/test_cycle trace      prints one normal cycle, second by second (CSV)
 //   sim/out/test_cycle dry        prints the drying what-if table
+#include <random>
 #include <stdio.h>
 #include <string.h>
 #include <functional>
@@ -128,6 +131,22 @@ void tests() {
     r.load(); r.p.sump_l = 1.6f; r.press(); CHECK(r.until(FAULT, 240)); r.run(120); r.p.lid_closed = false; r.run(20); CHECK(!r.out.beep);
     r.load(); r.p.lid_closed = true; float l = r.p.sump_l; r.run(60); CHECK(r.p.sump_l > l - 0.1f); r.press(); CHECK(r.c.state == WASH);
   });
+  test("dishes swapped during a fault or a pause of over a minute: never called CLEAN", [](Rig&, bool& ok) {
+    for (State at : {DRAIN_2, RINSE, FILL, DRY}) for (bool pour : {false, true}) {
+      Rig q; q.load(); q.press(); CHECK(q.until(at, 900)); q.run(at == DRY ? 1800 : 5);
+      q.p.lid_closed = false; q.run(300); q.p.soil_g = 25; if (pour) q.load(); q.p.lid_closed = true; q.press();
+      for (int i = 0; i < 90000 && q.c.state != DONE && q.c.state != IDLE && q.c.state != FAULT; i++) q.tick();
+      CHECK(q.c.state != DONE || q.p.soil_g < 2);
+    }
+    Rig b; b.load(); b.press(); CHECK(b.until(DRAIN_2, 900)); b.p.drain_blocked = true; CHECK(b.until(FAULT, 200)); b.p.lid_closed = false; b.run(43200);
+    b.p.soil_g = 25; b.p.drain_blocked = false; b.p.lid_closed = true; b.press(); CHECK(b.c.state == EMPTYING); CHECK(b.until(IDLE, 200));
+  });
+  test("lid off for 2 minutes in the wash (a forgotten plate): the full wash time starts again, water is kept", [](Rig& r, bool& ok) {
+    r.load(); r.press(); r.run(200); r.p.lid_closed = false; r.run(120); r.p.lid_closed = true; r.press(); CHECK(r.c.state == WASH); r.run(200); CHECK(r.c.state == WASH);
+  });
+  test("a child taps START during a leak pump-out: it keeps pumping", [](Rig& r, bool& ok) {
+    r.p.leak_lpm = 1; r.load(); r.press(); CHECK(r.until(FAULT, 240)); r.run(3); r.press(); CHECK(r.c.state == FAULT && r.out.drain);
+  });
   test("lid peeked at while drying: START carries on drying", [](Rig& r, bool& ok) {
     r.load(); r.press(); CHECK(r.until(DRY, 900)); r.run(600); r.p.lid_closed = false; r.run(20); r.p.lid_closed = true; r.press(); CHECK(r.c.state == DRY); CHECK(r.c.in_state_ms > 600000);
   });
@@ -181,7 +200,27 @@ void dry_table() {
   }
 }
 
+int fuzz(int seed) {   // 500 random lid, button, dish-swap, jug and drain sequences
+  std::mt19937 g(seed); auto n = [&](int k) { return (int)(g() % k); }; int cleans = 0, bad = 0;
+    for (int i = 0; i < 500; i++) {
+      Rig q; q.load(); q.press();
+      for (int j = 0; j < 6; j++) {
+        q.run(n(3) ? n(400) : n(5000));
+        if (q.c.state == DONE) { cleans++; bad += q.p.soil_g > 2; }
+        switch (n(5)) {
+          case 0: case 1: { bool swap = n(2); q.p.lid_closed = false; q.run(swap ? 61 + n(800) : 1 + n(900)); if (swap) { q.p.soil_g = 25; if (n(2)) q.load(); } q.p.lid_closed = true; q.press(); break; }
+          case 2: q.p.drain_blocked = !q.p.drain_blocked; break;
+          case 3: q.press(n(4) ? 0.2f : 3.2f); break;
+          case 4: q.p.jug_l = n(2) ? 5 : 0; break;
+        }
+      }
+    }
+  printf("%s  random sequences, part %d: %d of %d CLEANs were false\n", bad || cleans < 40 ? "FAIL" : "PASS", seed, bad, cleans);
+  return bad || cleans < 40;
+}
+
 int main(int n, char** a) {
+  if (n > 2 && !strcmp(a[1], "fuzz")) return fuzz(atoi(a[2]));
   if (n > 1 && !strcmp(a[1], "trace")) { trace(); return 0; }
   if (n > 1 && !strcmp(a[1], "dry")) { dry_table(); return 0; }
   tests(); printf("%d passed, %d failed\n", passed, failed); return failed != 0;

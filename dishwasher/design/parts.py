@@ -6,6 +6,7 @@ from run import all_holes
 
 ZT, T = P['board_top'], P['board_t']
 XS = lambda k: [P[f'{k}_x0'] + i*P[f'{k}_pitch'] for i in range(6)]
+# The bowl back pins stand 47 mm up on purpose: shorter ones let a bowl rock upright, out of its jets.
 TOE_X = 14                                                             # stops the bowl's rim sliding forward
 # Pins: (x, y, length above the board, what for). Offsets come from where a vertical pin first touches the dish.
 PINS = [(x-11, s*92, 87, 'plate front') for x in XS('plate') for s in (-1, 1)] \

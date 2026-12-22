@@ -33,7 +33,7 @@ print('3 PUMP AND JETS')
 H = all_holes(); n, q, bar, loss = hydraulics(H)['wash pump']
 print(f'  {n} holes, {q:.1f} L/min, {loss:.2f} m lost in the pipes (my estimate)')
 for name, b in zip(('floor pipes', 'top pipes'), bar): print(f'  {name}: {b*100:.1f} kPa ({b*14.5:.2f} psi), {speed(b):.1f} m/s; a jet pointed straight up would rise {speed(b)**2/19.62:.2f} m with no losses')
-for d, b in ((1.19, bar[1]), (1.59, bar[0]), (3.18, bar[0])): print(f'  {d} mm hole: {jet_flow(d, b):.2f} L/min, cleans a circle about {2*jump_radius(jet_flow(d, b)):.0f} mm across; {sum(abs(h[3]-d) < .01 for h in H)} of these')
+for d, b in ((1.59, bar[1]), (1.59, bar[0]), (3.18, bar[0])): print(f'  {d} mm hole: {jet_flow(d, b):.2f} L/min, cleans a circle about {2*jump_radius(jet_flow(d, b)):.0f} mm across; {sum(abs(h[3]-d) < .01 and (h[0][0] == 'B') == (b == bar[0]) for h in H)} of these')
 for k in (.5, 2):
     import jets as J; keep = J.LOSS_M; J.LOSS_M = .65*k; o = operating_point([h[3] for h in H if h[0][0] == 'B'], [h[3] for h in H if h[0] in 'FR']); J.LOSS_M = keep; print(f'  if the pipe loss is {k}x my estimate: {o[0]:.0f} L/min, {o[1][0]*100:.1f} kPa floor, {o[1][1]*100:.1f} kPa top')
 

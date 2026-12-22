@@ -100,7 +100,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 
 <section style="margin-top:20px">
   <h2>What is real here and what is a guess</h2>
-  <p>Real: the firmware, the dish and jet positions, and the pump, water and tub sizes. Guesses: how fast food comes off, how much water clings to the dishes, and how fast it dries. Drying is the weakest number, so read "plates in 40 minutes, cups in 75" as a rough guide until you have weighed real dishes.</p>
+  <p>Real: the firmware, the dish and jet positions, and the pump, water and tub sizes. Guesses: how fast food comes off, how much water clings to the dishes, and how fast it dries. Drying is the weakest number, so read "plates in 40 minutes, cups in 75" as a rough guide until you have timed real dishes.</p>
 </section>
 </main>
 <script>
@@ -156,7 +156,7 @@ function log(t) { const li = document.createElement('li'); li.innerHTML = `<time
 function press(sec) { W.button(1); W.step(sec); W.button(0); W.step(.1); note(); }
 function note() {
   const s = S(); if (s.state !== prev.state) {
-    if (s.state === 10) { log(FAULTS[s.fault]); } else log({0:'Ready',1:'Wash: hot water and detergent sprayed through 125 holes',2:'Wash water pumped into the sink',3:'Clean hot water pumped in from the jug',4:'Rinse spray',5:'Rinse water pumped into the sink',6:'Fan blows dry room air over the dishes',7:'Clean. Long on, long off until you open the lid',8:'Lid is open: every motor is off. Close it and press START',9:'Cancelled: emptying the tub'}[s.state]);
+    if (s.state === 10) { log(FAULTS[s.fault]); } else log({0:'Ready',1:'Wash: hot water and detergent sprayed through ' + SCENE.jets.length + ' holes',2:'Wash water pumped into the sink',3:'Clean hot water pumped in from the jug',4:'Rinse spray',5:'Rinse water pumped into the sink',6:'Fan blows dry room air over the dishes',7:'Clean. Long on, long off until you open the lid',8:'Lid is open: every motor is off. Close it and press START',9:'Emptying the tub. These dishes are not clean'}[s.state]);
     prev = s;
   }
 }

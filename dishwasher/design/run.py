@@ -1,4 +1,4 @@
-"""run.py - prints the coverage and hydraulics report, writes results.json.
+"""run.py - prints the coverage and hydraulics report.
    python3 design/run.py          nominal build
    python3 design/run.py 24       plus 24 random sloppy builds (hole +-2 mm and +-5 deg, dishes +-2 mm)"""
 import json, os, sys, collections, numpy as np
@@ -79,4 +79,3 @@ if __name__ == '__main__':
     area = {}
     for k, (q, s) in enumerate(S.surf): area[q.kind] = area.get(q.kind, 0) + float(S.area[k].sum())/1e6
     print('wet area m2:', {k: round(a, 3) for k, a in area.items()}, 'total', round(sum(area.values()), 2))
-    json.dump(dict(hydraulics={k: [v[0], float(v[1]), [float(x) for x in v[2]], float(v[3])] for k, v in hy.items()}, coverage=rep, area_m2=area, holes=len(H)), open(os.path.join(HERE, 'results.json'), 'w'), indent=1)
