@@ -1,0 +1,12 @@
+.dw{display:block;width:100%;height:auto;--a:#16202e;--w:#2f86d6;--r:#f3c300}
+.dw text{fill:currentColor;font-family:inherit}.dw .dt{font-size:9px}.dw .nt{font-size:10.5px;font-weight:600}
+.dw rect,.dw path,.dw circle{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.dw .tub{stroke-width:2.5}.dw .lid{fill:currentColor;fill-opacity:.12;stroke-width:1.5}
+.dw .rk{fill:var(--r);fill-opacity:.55;stroke-width:.8}.dw .gl{stroke-width:1.8;fill:currentColor;fill-opacity:.05}
+.dw path.gl{fill:none}.dw .th{stroke-width:1;fill:currentColor;fill-opacity:.15}
+.dw .pipe{stroke:var(--w);fill:var(--w);fill-opacity:.25;stroke-width:1.5}.dw .hs{stroke:var(--w);fill:var(--w);fill-opacity:.1;stroke-dasharray:4 3}
+.dw .wat{stroke:none;fill:var(--w);fill-opacity:.18}.dw .part{fill:currentColor;fill-opacity:.08;stroke-width:1.5}
+.dw .dm{stroke-width:.8}.dw .ex{stroke-width:.6;stroke-dasharray:3 3;opacity:.6}.dw .ld{stroke-width:.7;opacity:.7}.dw .dot{fill:currentColor;stroke:none}
+.dw .sw{stroke:#d8432b;stroke-width:1.6;stroke-dasharray:6 3}
+.dw .h0{fill:currentColor;stroke:none}.dw .h1{fill:#d8432b;stroke:none}.dw .h2{fill:var(--w);stroke:none}.dw .neg{fill:none;stroke:#d8432b;stroke-width:1.8}
+.dw .wr{stroke:#d8432b;stroke-width:2.5}.dw .wk{stroke:currentColor;stroke-width:2.5}.dw .ws{stroke:var(--w);stroke-width:2}
