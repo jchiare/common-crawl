@@ -25,7 +25,7 @@ Prices were looked up on 21 and 22 December 2026. "Store page" means I saw the p
 
 """]
 L.append("## Shopping lists\n\n**Trip 1 is all you need for the week 1 test. Buy trip 2 only after that test passes.**\n\n")
-for t, extra in (('1', 'Also for trip 1: one plate, a thermometer, a saw, a hacksaw, a file, a multimeter, the small drill bits and the drill guide.'), ('2', 'Also for trip 2: one bowl, one cup and one of each cutlery. Buy the full dish sets only after you have measured these and corrected `geometry.py`.')):
+for t, extra in (('1', 'Also for trip 1: one plate, a thermometer, a saw, a hacksaw, a file, a multimeter, the small drill bits and the drill guide.'), ('2', 'Also for trip 2: one bowl, one cup, one of each cutlery, the rest of the tools table and the printed templates. Buy the full dish sets only after you have measured these and corrected `geometry.py`.')):
     q = [r for r in R if r['trip'] == t]; L.append(f"### Trip {t}: ${sum(r['sum'] for r in q):.0f}\n\n")
     for s in dict.fromkeys(r['shop'] for r in R):
         z = [r for r in q if r['shop'] == s]

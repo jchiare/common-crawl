@@ -99,4 +99,4 @@
 <text x="1012.5" y="464.4" font-size="12" fill="#1c2733" text-anchor="middle">signal to A0, ground to a shield GND screw</text>
 <text x="1012.5" y="481.95" font-size="12" fill="#1c2733" text-anchor="middle">leave its input GND screw empty</text>
 <polyline points="742.5,249.75 742.5,388.8 945.0,388.8 945.0,405.0" fill="none" stroke="#c0392b" stroke-width="2.4" fill-opacity="1" stroke-linejoin="round"/>
-<text x="607.5" y="845.1" font-size="12.5" fill="#1c2733" text-anchor="middle">Two diodes, stripe to +: one across the wash pump, one across the master relay coil. Red and black 16 gauge wire for every +12 V, ground and motor wire.</text></svg>
+<text x="607.5" y="845.1" font-size="12.5" fill="#1c2733" text-anchor="middle">Two diodes, stripe to +: one across the wash pump, one across the master relay coil. 16 gauge wire for every +12 V, ground and motor wire, red tape on both ends of every +.</text></svg>

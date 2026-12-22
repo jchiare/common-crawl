@@ -114,8 +114,8 @@ def plan():
     for y in P['B_ys']: s.rect(-262, y-8, 268, y+8, 'none', '#a9854a', 1, '3 3')
     for y, n in ((P['F_y'], 'F pipe (z 280)'), (P['R_y'], 'R pipe (z 280)')): s.rect(-262, y-8, 268, y+8, COL['pipe'], '#8d6d35', 1.2); s.text(200, y-3, n, 12)
     s.rect(-273, P['F_y'], -251, P['R_y'], 'none', '#a9854a', 1.4, '6 3'); s.text(-262, -60, 'header, z 49', 11.5, '#8d6d35', rot=-90)
-    s.rect(-249, 105, -168, 137, '#cfd6dc', '#445', 1, '', 3); s.text(-208, 117, 'hose', 11)
-    for x0, x1, y0, y1, n in ((-248, -194, 138, 185, 'drain pump'), (-170, -96, 104, 164, 'wash pump')): s.rect(x0, y0, x1, y1, '#dfe5ea', '#445', 1.2, '', 8); s.text((x0+x1)/2, (y0+y1)/2-2, n, 11)
+    s.rect(-249, 98, -168, 130, '#cfd6dc', '#445', 1, '', 3); s.text(-208, 110, 'hose', 11)
+    for x0, x1, y0, y1, n in ((-248, -194, 138, 185, 'drain pump'), (-170, -96, 112, 172, 'wash pump')): s.rect(x0, y0, x1, y1, '#dfe5ea', '#445', 1.2, '', 8); s.text((x0+x1)/2, (y0+y1)/2-2, n, 11)
     s.circ(-182, 163, 9, '#fff', '#445'); s.text(-182, 141, 'float', 10.5)
     for x, y, t in ((-140, 0, '6 plates'), (105, 0, '6 bowls'), (-4, -147, '6 cups'), (105, 133, '18 cutlery: spoon, knife, fork, repeat')): s.text(x, y-2, t, 15, b=True)
     s.dimh(TX0, TX1, 232, '556 (tub floor)', TY1); s.dimv(TY0, TY1, 312, '410', TX1); s.dimh(P['rack_x0'], P['rack_x1'], -232, '535 rack', A[0]); s.dimv(A[0], A[1], -300, '127', P['rack_x0']); s.dimv(A[1], B[0], -300, '110 gap', P['rack_x0']); s.dimv(B[0], B[1], -300, '50', P['rack_x0'])
@@ -155,7 +155,7 @@ def frame():
     s.text(0, 312, 'PIPE FRAME, opened out flat. Dry-fit everything; one stainless screw per joint. Nothing is glued, so it all comes apart to clean.', 13.5, b=True)
     ys = dict(F=P['F_y'], **dict(zip(('B1', 'B2', 'B3'), P['B_ys'])), R=P['R_y'])
     s.rect(-273, ys['F'], -251, ys['R'], COL['pipe']); s.text(-291, -88, 'header: 3/4 in CPVC', 12.5, rot=-90)
-    s.rect(-276, 90, -248, 152, '#c9b27c'); s.rect(-248, 107, -231, 135, '#c9b27c'); s.rect(-240, 105, -168, 137, '#cfd6dc', INK, 1.2, '', 3); s.text(-160, 118, 'hose from the wash pump, clamped over the feed tee (y = 121)', 12, a='start')
+    s.rect(-276, 83, -248, 145, '#c9b27c'); s.rect(-248, 100, -231, 128, '#c9b27c'); s.rect(-240, 98, -168, 130, '#cfd6dc', INK, 1.2, '', 3); s.text(-160, 111, 'hose from the wash pump, clamped over the feed tee (62 from the back elbow)', 12, a='start')
     n = Q.pipe_table()
     for k, y in ys.items():
         s.rect(-251, y-8, 268, y+8, COL['pipe']); s.rect(262, y-10, 280, y+10, '#c9b27c'); s.text(286, y-4, f"{k}: {len(n[k])} holes", 13, a='start', b=True)
@@ -202,7 +202,7 @@ def wiring():
     for i, (p, t, c) in enumerate(pins): s.text(34, 385-i*22, p, 13, c, 'start', b=True); s.text(72, 385-i*22, t, 12, a='start')
     wire([(255, 290), (300, 290)], S_, 2); s.text(278, 296, 'D5-D8', 11, S_)
     box(640, 240, 220, 100, 'Voltage sensor (0-25 V)', 'input + from connector E (lid switch 2, relay 86)|signal to A0, ground to a shield GND screw|leave its input GND screw empty'); wire([(550, 455), (550, 352), (700, 352), (700, 340)], R)
-    s.text(450, 14, 'Two diodes, stripe to +: one across the wash pump, one across the master relay coil. Red and black 16 gauge wire for every +12 V, ground and motor wire.', 12.5); s.save('8-wiring.svg')
+    s.text(450, 14, 'Two diodes, stripe to +: one across the wash pump, one across the master relay coil. 16 gauge wire for every +12 V, ground and motor wire, red tape on both ends of every +.', 12.5); s.save('8-wiring.svg')
 
 def tables():
     DR = {3.2: '1/8 in', 6.4: '1/4 in', 38: '1-1/2 in hole saw', P['notch_d']: '13/32 in', Q.SLOT_D: '5/16 in'}

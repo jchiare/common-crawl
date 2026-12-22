@@ -6,7 +6,7 @@
 |---|---|
 | Country, water and power? | USA. Hot tap about 49 °C (120 °F). Kitchen outlet with GFCI |
 | How big can it be? | About 1200 x 510 mm of counter: the 1016 x 508 mm leak tray plus the electronics box beside it. It is about 480 mm tall, plus clear space above to lift the rack out. It does not fit under standard 18 in wall cabinets |
-| Are two full units achievable? | Yes, for about $1000 in machine parts and twice the counter. Not worth it: the second rack gives most of the benefit for about $45 plus a second set of dishes |
+| Are two full units achievable? | Yes, for about $1050 in machine parts and twice the counter. Not worth it: the second rack gives most of the benefit for about $45 plus a second set of dishes |
 | Which dishes? | Corelle 8.5 in plates and 18 oz bowls, 10 oz steel cups, Acopa Edgewood cutlery |
 | How dirty? | Scraped, eaten from within the hour. No baked-on food, no pans |
 | Which detergent? | Powder or gel for automatic dishwashers, about 1 teaspoon. Never hand soap (foam) or pods (too strong for 5 L) |
@@ -24,7 +24,7 @@
 
 **Dirty sides look down.** Plates lean about 10° and bowls about 16°, so the floor pipes' jets hit the eating side and dirty water falls off. My first layout leaned them the other way, and the jets could reach only a third of some plates.
 
-**One bilge pump that sits in the water.** It moves 38 L/min for $59, needs no outside plumbing, and runs on 12 V. I rejected small diaphragm pumps: they have more pressure but move too little water to rinse 36 pieces at once.
+**One bilge pump that sits in the water.** It moves 38 L/min for $61, needs no outside plumbing, and runs on 12 V. I rejected small diaphragm pumps: they have more pressure but move too little water to rinse 36 pieces at once.
 
 **119 drilled holes in plain pipe.** Each hole goes straight in at a set place and angle, so a drill, two bit sizes and a paper template are enough. I rejected spray arms (they need spinning seals) and bought nozzles (about $2 each).
 

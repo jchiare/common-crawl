@@ -33,7 +33,7 @@ Also for trip 1: one plate, a thermometer, a saw, a hacksaw, a file, a multimete
 
 - [ ] **Walmart**, $28: 2 x Small 12 V submersible pump, 800 L/h (drain, rinse)
 - [ ] **Target**, $60: Trimate boot tray 40 x 20 in (leak tray); 3 x Brightroom 1.9 qt latching bin; Stainless splatter screen, about 13 in; Silicone baking mat
-- [ ] **Home Depot**, $44: 2 x Small stainless hose clamps; Clear vinyl tube 1/2 in inside, 5/8 in outside, 10 ft, food grade, 150 F; Stainless 1/4-20 x 1-1/2 in bolts, washers, nuts; Small stainless screws, fan screws, cable ties, soft rope
+- [ ] **Home Depot**, $44: 2 x Small stainless hose clamps; Clear vinyl tube 1/2 in inside, 5/8 in outside, 10 ft, food grade, 150 F; Stainless 1/4-20 x 1-1/2 in bolts, washers, nuts; Stainless pan-head #8 screws: 25 of 1/2 in, 8 of 3/4 in, 8 of 1 in. Fan screws, cable ties, soft rope
 - [ ] **WebstaurantStore**, $40: Choice 6 qt round food container, plus its lid (rinse jug); 2 x HDPE cutting board 24 x 18 x 1/2 in
 - [ ] **Zoro**, $39: 2 x 308L stainless TIG rod 1/8 in, 1 lb; 2 x Stainless 1/4-20 x 5 in bolts, 4-pack
 - [ ] **Harfington**, $26: uxcell 12025MS 120 x 25 mm fan, 12 V 0.3 A, 95 CFM; Lid switches Z-15GW-B, 2-pack; Float switch, M10
@@ -42,7 +42,7 @@ Also for trip 1: one plate, a thermometer, a saw, a hacksaw, a file, a multimete
 - [ ] **Super Bright LEDs**, $5: Car relay 12 V 40 A with wired socket (master relay)
 - [ ] **SparkFun**, $8: Lit push button with wires, 16 mm
 
-Also for trip 2: one bowl, one cup and one of each cutlery. Buy the full dish sets only after you have measured these and corrected `geometry.py`.
+Also for trip 2: one bowl, one cup, one of each cutlery, the rest of the tools table and the printed templates. Buy the full dish sets only after you have measured these and corrected `geometry.py`.
 
 ## Tub: $101.23
 
@@ -115,9 +115,9 @@ Also for trip 2: one bowl, one cup and one of each cutlery. Buy the full dish se
 |---|---|---|---|---|
 | [HDPE cutting board 24 x 18 x 1/2 in](https://www.webstaurantstore.com/choice-24-x-18-x-1-2-white-polyethylene-cutting-board/40724185WH.html) | 2 | $14.99 | store page | One per rack. Drill both at once |
 | [308L stainless TIG rod 1/8 in, 1 lb](https://www.zoro.com/hyw-products-er308l-18in-stainless-steel-36in-tig-welding-rods-1lb-bundle-53081800-1/i/G121722062) | 2 | $14.15 | search result | One per rack: 44 pins of 121 mm, 7 from each rod |
-| [Stainless 1/4-20 x 5 in bolts, 4-pack](https://zoro.com/midwest-fastener-14-20-hex-head-cap-screw-18-8-stainless-steel-5-in-l-4-pk-78666/i/G802506660) | 2 | $5.29 | search result | Four per rack |
-| Stainless 1/4-20 x 1-1/2 in bolts, washers, nuts | 1 | $22.00 | estimate | 16 for two racks, 12 for the lid boxes and switch blocks |
-| Small stainless screws, fan screws, cable ties, soft rope | 1 | $12.00 | estimate | Pipe joints, fan, strain relief, lifting loops |
+| [Stainless 1/4-20 x 5 in bolts, 4-pack](https://zoro.com/midwest-fastener-14-20-hex-head-cap-screw-18-8-stainless-steel-5-in-l-4-pk-78666/i/G802506660) | 2 | $5.29 | search result | Four per rack. Fully threaded; if yours are not, put six washers under each nut |
+| Stainless 1/4-20 x 1-1/2 in bolts, washers, nuts | 1 | $22.00 | estimate | 16 for two racks, 12 for the lid boxes and switch blocks. Fully threaded |
+| Stainless pan-head #8 screws: 25 of 1/2 in, 8 of 3/4 in, 8 of 1 in. Fan screws, cable ties, soft rope | 1 | $12.00 | estimate | 1/2 in: pipe joints and stand feet. 3/4 in: cutlery floors. 1 in: stand rails |
 
 How sure the total is: $217 from search result, $268 from store page, $80 from estimate.
 

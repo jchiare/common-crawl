@@ -4,7 +4,7 @@ A 12 V machine you build with a drill. It washes 6 plates, 6 bowls, 6 cups and 1
 
 ## Read this first
 
-1. **$100 is not achievable.** The machine and two racks cost about **$565**. The cheapest version that still works safely is about **$490**. With two sets of dishes, tools and shipping you will spend about **$990**, or about **$810** if you start with one rack. See [docs/PARTS.md](docs/PARTS.md).
+1. **$100 is not achievable.** The machine and two racks cost about **$565**. The cheapest version that still works safely is about **$485**. With two sets of dishes, tools and shipping you will spend about **$990**, or about **$810** if you start with one rack. See [docs/PARTS.md](docs/PARTS.md).
 2. **Washed in 8 minutes: yes. Fully dry in under 15 minutes: no.** Expect dry cutlery after about 25 minutes, plates 40, bowls 50, and cups 75 or more. Water leaves the dishes slowly: even with a loud blower and a 1000 W mains heater, my simulator needs 26 minutes. So "12 V only" and "dry in 15 minutes" cannot both be true, and I kept the safe one.
 3. **It matters less than it sounds.** The other rack is clean and in use while this one dries.
 4. **The jets do not directly reach every surface.** With normal drilling errors, a jet or its run-off covers about 70 to 95% of each dirty side, but only 25 to 70% of the backs. Cup outsides, including the rim you drink from, are the weakest at about 25%. The rest depends on splash. Week 1 of the build tests this for about $260 plus tools, before you buy the rest.

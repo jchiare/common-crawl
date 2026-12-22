@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1394 1122" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Pipe frame"><title>Pipe frame</title><rect width="100%" height="100%" fill="#fff"/><text x="680.0" y="30.6" font-size="13.5" fill="#1c2733" text-anchor="middle" font-weight="600">PIPE FRAME, opened out flat. Dry-fit everything; one stainless screw per joint. Nothing is glued, so it all comes apart to clean.</text>
 <rect x="215.9" y="261.8" width="37.40" height="652.80" rx="0.0" fill="#d9c9a3" stroke="#1c2733" stroke-width="1.5"/>
 <text x="185.3" y="710.6" font-size="12.5" fill="#1c2733" text-anchor="middle" transform="rotate(-90 185.3 710.6)">header: 3/4 in CPVC</text>
-<rect x="210.8" y="302.6" width="47.60" height="105.40" rx="0.0" fill="#c9b27c" stroke="#1c2733" stroke-width="1.5"/>
-<rect x="258.4" y="331.5" width="28.90" height="47.60" rx="0.0" fill="#c9b27c" stroke="#1c2733" stroke-width="1.5"/>
-<rect x="272.0" y="328.1" width="122.40" height="54.40" rx="5.1" fill="#cfd6dc" stroke="#1c2733" stroke-width="1.2"/>
-<text x="408.0" y="360.4" font-size="12" fill="#1c2733" text-anchor="start">hose from the wash pump, clamped over the feed tee (y = 121)</text>
+<rect x="210.8" y="314.5" width="47.60" height="105.40" rx="0.0" fill="#c9b27c" stroke="#1c2733" stroke-width="1.5"/>
+<rect x="258.4" y="343.4" width="28.90" height="47.60" rx="0.0" fill="#c9b27c" stroke="#1c2733" stroke-width="1.5"/>
+<rect x="272.0" y="340.0" width="122.40" height="54.40" rx="5.1" fill="#cfd6dc" stroke="#1c2733" stroke-width="1.2"/>
+<text x="408.0" y="372.3" font-size="12" fill="#1c2733" text-anchor="start">hose from the wash pump, clamped over the feed tee (62 from the back elbow)</text>
 <rect x="253.3" y="901.0" width="882.30" height="27.20" rx="0.0" fill="#d9c9a3" stroke="#1c2733" stroke-width="1.5"/>
 <rect x="1125.4" y="897.6" width="30.60" height="34.00" rx="0.0" fill="#c9b27c" stroke="#1c2733" stroke-width="1.5"/>
 <text x="1166.2" y="921.4" font-size="13" fill="#1c2733" text-anchor="start" font-weight="600">F: 35 holes</text>
