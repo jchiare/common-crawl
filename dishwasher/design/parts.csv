@@ -1,0 +1,46 @@
+group,part,qty,unit_usd,price_from,skip_for_cheapest,link,note,shop,trip
+Tub,"Sterilite 80 qt gasket box 3938, clear with blue latches, 2-pack",1,31.96,search result,,https://www.walmart.com/ip/14913720821,"Inside at the bottom 556 x 410, 308 deep. The second box is a spare in case a cut goes wrong. Ace sells one for about the same. Not the black IP68 box",Walmart,1
+Tub,Trimate boot tray 40 x 20 in (leak tray),1,34.99,store page,,https://www.target.com/p/-/A-92948970,Holds about 15 L on a level counter,Target,2
+Tub,Brightroom 1.9 qt latching bin,3,3.00,store page,,https://www.target.com/p/1-9qt-clear-storage-bin-with-latches-brightroom-8482/-/A-93286397,"Electronics box, air-in box, air-out box",Target,2
+Tub,"Plywood 600 x 450 x 12, 1 ft of 2x4, 1 in screws, paint",1,15.00,estimate,,,The board and four feet that tip the tub 5 degrees,Home Depot,1
+Tub,"Choice 6 qt round food container, plus its lid (rinse jug)",1,10.28,store page,,https://www.webstaurantstore.com/choice-6-qt-clear-round-polycarbonate-food-storage-container-with-red-gradations/176RNDCL6.html,Add the lid to the cart. Mark a line at 5 L. Also your measuring jug,WebstaurantStore,2
+Water,"Rule 27DA bilge pump, 1100 GPH, 12 V (wash)",1,60.75,search result,60.75-37.99,https://zoro.com/rule-1100gph-standard-bilge-pump-12v-27da/i/G4445046,"Take the rubber check valve out of its outlet. Cheapest version: Attwood T1200 at $37.99; its fuse is smaller, use the size printed on the pump",Zoro,1
+Water,"Small 12 V submersible pump, 800 L/h (drain, rinse)",2,13.88,search result,,https://www.walmart.com/ip/15411456371,"Must say brushless, submersible and 60 C. Outlets vary: look for a plain 12 to 13 mm outlet, which the 1/2 in tube fits. A 1/2 in threaded outlet needs a thread-to-barb fitting",Walmart,2
+Water,Small stainless hose clamps,2,1.50,estimate,,,One on each small pump,Home Depot,2
+Water,CPVC pipe 1/2 in x 10 ft,1,7.42,search result,,https://homedepot.com/p/Charlotte-Pipe-1-2-in-x-10-ft-CPVC-SDR11-Flow-Guard-Gold-Pipe-CTS-12005-0600/100170202,Five spray pipes,Home Depot,1
+Water,CPVC pipe 3/4 in x 10 ft,1,10.96,search result,,https://www.homedepot.com/p/Charlotte-Pipe-3-4-in-x-10-ft-CPVC-SDR11-Flowguard-Gold-Pipe-CTS-12007-0600/100161617,"Header, risers, rack legs, spacers",Home Depot,1
+Water,"CPVC 3/4 in tees, 10-pack",1,8.21,search result,,https://www.homedepot.com/p/NIBCO-3-4-in-CPVC-CTS-All-Slip-Tee-Fitting-10-Pack-CP471134/100125249,Uses 4,Home Depot,1
+Water,"CPVC 3/4 in elbows, 10-pack",1,6.96,store page,,https://www.homedepot.com/p/Charlotte-Pipe-3-4-in-CTS-CPVC-90-Degree-Elbow-Fitting-10-Pack-CTS-02300C-0800HD/316630495,Uses 4,Home Depot,1
+Water,CPVC 3/4 x 1/2 in reducing bushing,5,1.00,estimate,,,One where each spray pipe meets a tee or elbow,Home Depot,1
+Water,"CPVC caps: 1/2 in x5, 3/4 in x8",1,9.53,search result,,https://www.homedepot.com/p/NIBCO-3-4-in-CPVC-CTS-Slip-Cap-Fitting-C471734/100342914,$0.53 and $0.86 each,Home Depot,1
+Water,"Everbilt bilge hose 1-1/8 in x 6 ft, plus 2 clamps",1,14.64,search result,,https://www.homedepot.com/p/303132516,"You use 1 ft. No heat rating and not food grade. If it is out of stock or goes soft in the week 4 hot run, buy 1 ft of Trident 120-1180, rated 200 F, from Fisheries Supply",Home Depot,1
+Water,"Clear vinyl tube 1/2 in inside, 5/8 in outside, 10 ft, food grade, 150 F",1,6.87,search result,,https://www.homedepot.com/p/304185142,Drain hose and rinse hose. Bend it in wide loops so it does not kink,Home Depot,2
+Water,"Silicone self-sealing tape, and a roll of red tape",1,7.00,estimate,,,"Pump hose joint, cable plug; red marks every + wire",Home Depot,1
+Water,"Stainless splatter screen, about 13 in",1,8.00,estimate,,,Cut up for the fine pump filter,Target,2
+Air,"uxcell 12025MS 120 x 25 mm fan, 12 V 0.3 A, 95 CFM",1,10.47,store page,,https://www.harfington.com/products/p-1076486,45 dBA. Any 12 V 120 x 25 mm fan of about 0.3 A and 70 CFM or more will do,Harfington,2
+Air,120 mm wire finger guard,1,1.73,store page,,https://www.digikey.com/en/products/detail/orion-fans/G109-15AB/2621263,Children,DigiKey,2
+Air,Silicone baking mat,1,8.00,estimate,8,,"Air flap, lid pads, scraps under the feet. An old one is fine, but do not bake on it again",Target,2
+Power,"Mean Well GST120A12-R7B, 12 V 8.5 A, UL",1,44.70,store page,,https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST120A12-R7B/7703591,"Cut off the round plug; use the wire ends. If the pump will not start on it, swap for the GST220A12-R7B (15 A, about $62 to $70) and keep the 7.5 A fuse",DigiKey,1
+Power,"Mains cord for it (C13), UL",1,6.70,store page,6.70,https://www.digikey.com/short/2ncpcm9j,Free if you have a spare PC cord,DigiKey,1
+Power,7.5 A blade fuses (3) and in-line holder,1,5.46,store page,,https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BF353/8119223,Fuses: Littelfuse 0287 07.5PXCN,DigiKey,1
+Electronics,"Uno R3 compatible board, DFRobot DFR0216",1,12.90,store page,,https://www.digikey.com/en/products/detail/dfrobot/DFR0216/6579366,Comes without a USB cable,DigiKey,2
+Electronics,"Screw shield, DFRobot DFR0131, assembled",1,12.95,store page,,https://www.digikey.com/en/products/detail/dfrobot/DFR0131/6588456,"Labelled screws for VIN, 5V, A0, D2 to D10 and nine GND",DigiKey,2
+Electronics,4-relay board with 12 V coils,1,7.50,store page,,https://shillehtek.com/products/4-channel-12v-relay-module,"Must look like the shop photo: relays printed 12VDC, screws marked DC+ DC- IN1-IN4, four yellow jumpers on H. The shop's online manual shows a different board. If one marked VCC / JD-VCC arrives, send it back",ShillehTek,2
+Electronics,Car relay 12 V 40 A with wired socket (master relay),1,4.99,store page,,https://www.superbrightleds.com/arx-4pin-40a-x,Choose the option with the socket,Super Bright LEDs,2
+Electronics,"Lid switches Z-15GW-B, 2-pack",1,8.73,store page,,https://www.harfington.com/products/p-1058123,Both used,Harfington,2
+Electronics,"Float switch, M10",1,7.10,store page,,https://www.harfington.com/products/p-1149970,,Harfington,2
+Electronics,DS18B20 waterproof probe kit,1,7.50,store page,,https://www.digikey.com/en/products/detail/dfrobot/KIT0021/7087154,Screw-terminal adapter included,DigiKey,2
+Electronics,0-25 V voltage sensor,1,3.70,store page,,https://www.digikey.com/en/products/detail/dfrobot/DFR0051/6579310,Reads the lid switches for the Uno,DigiKey,2
+Electronics,"Lit push button with wires, 16 mm",1,7.50,store page,,https://www.sparkfun.com/metal-pushbutton-momentary-16mm-white.html,,SparkFun,2
+Electronics,5 V buzzer,1,3.97,store page,,https://www.digikey.com/en/products/detail/AI-1223-TWT-5V-2-R/668-1220-ND/1745431,Makes its own tone from plain 5 V,DigiKey,2
+Electronics,"1N5408 diodes, 10",1,2.13,store page,,https://www.digikey.com/en/products/detail/diotec-semiconductor/1N5408/13163974,Uses 2,DigiKey,2
+Electronics,"WAGO 221-415 lever connectors, 5 wires",8,1.17,store page,,https://www.digikey.com/en/products/detail/wago-corporation/221-415-VE00-1000/13549457,"Uses 7. 20 A, 24 to 12 gauge",DigiKey,1
+Electronics,"WAGO 221-413 lever connectors, 3 wires",8,0.76,store page,,https://www.digikey.com/en/products/detail/wago-corporation/221-413/13549610,"Uses 7. 20 A, 24 to 12 gauge",DigiKey,1
+Electronics,"16/2 stranded copper wire, 25 ft",1,8.48,store page,,https://homedepot.com/p/Cerrowire-25-ft-16-2-Black-Stranded-Copper-Lamp-Wire-252-1201AR/202564758,Pull the pair apart. Red tape on both ends of every + wire,Home Depot,1
+Electronics,"Jumper wires, female to male, 20",1,1.95,store page,,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1954/6827087,For the small signals. Cut an end off where a bare wire is needed,DigiKey,2
+Electronics,USB A to B data cable,1,2.46,store page,,https://www.digikey.com/en/products/detail/qualtek/3021001-03/Q361-ND/1531288,To load the code. Free if you have a printer cable,DigiKey,2
+Racks,HDPE cutting board 24 x 18 x 1/2 in,2,14.99,store page,14.99,https://www.webstaurantstore.com/choice-24-x-18-x-1-2-white-polyethylene-cutting-board/40724185WH.html,One per rack. Drill both at once,WebstaurantStore,2
+Racks,"308L stainless TIG rod 1/8 in, 1 lb",2,14.15,search result,14.15,https://www.zoro.com/hyw-products-er308l-18in-stainless-steel-36in-tig-welding-rods-1lb-bundle-53081800-1/i/G121722062,"One per rack: 44 pins of 121 mm, 7 from each rod",Zoro,2
+Racks,"Stainless 1/4-20 x 5 in bolts, 4-pack",2,5.29,search result,5.29,https://zoro.com/midwest-fastener-14-20-hex-head-cap-screw-18-8-stainless-steel-5-in-l-4-pk-78666/i/G802506660,"Four per rack. Fully threaded; if yours are not, put six washers under each nut",Zoro,2
+Racks,"Stainless 1/4-20 x 1-1/2 in bolts, washers, nuts",1,22.00,estimate,6,,"16 for two racks, 12 for the lid boxes and switch blocks. Fully threaded",Home Depot,2
+Racks,"Stainless pan-head #8 screws: 25 of 1/2 in, 8 of 3/4 in, 8 of 1 in. Fan screws, cable ties, soft rope",1,12.00,estimate,,,"1/2 in: pipe joints and stand feet. 3/4 in: cutlery floors. 1 in: stand rails",Home Depot,2

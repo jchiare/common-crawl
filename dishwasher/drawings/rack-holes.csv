@@ -1,0 +1,190 @@
+part,hole,from_left_end_mm,from_front_edge_mm,drill
+"A and B, before sawing",bowl,225.0,111.0,1/8 in
+"A and B, before sawing",bowl,225.0,143.0,1/8 in
+"A and B, before sawing",bowl,271.0,111.0,1/8 in
+"A and B, before sawing",bowl,271.0,143.0,1/8 in
+"A and B, before sawing",bowl,317.0,111.0,1/8 in
+"A and B, before sawing",bowl,317.0,143.0,1/8 in
+"A and B, before sawing",bowl,363.0,111.0,1/8 in
+"A and B, before sawing",bowl,363.0,143.0,1/8 in
+"A and B, before sawing",bowl,409.0,111.0,1/8 in
+"A and B, before sawing",bowl,409.0,143.0,1/8 in
+"A and B, before sawing",bowl,455.0,111.0,1/8 in
+"A and B, before sawing",bowl,455.0,143.0,1/8 in
+"A and B, before sawing",bowl,501.0,111.0,1/8 in
+"A and B, before sawing",bowl,501.0,143.0,1/8 in
+"A and B, before sawing",cup,20.2,23.0,1/8 in
+"A and B, before sawing",cup,41.0,59.0,1/8 in
+"A and B, before sawing",cup,61.8,23.0,1/8 in
+"A and B, before sawing",cup,108.2,23.0,1/8 in
+"A and B, before sawing",cup,129.0,59.0,1/8 in
+"A and B, before sawing",cup,149.8,23.0,1/8 in
+"A and B, before sawing",cup,196.2,23.0,1/8 in
+"A and B, before sawing",cup,217.0,59.0,1/8 in
+"A and B, before sawing",cup,237.8,23.0,1/8 in
+"A and B, before sawing",cup,284.2,23.0,1/8 in
+"A and B, before sawing",cup,305.0,59.0,1/8 in
+"A and B, before sawing",cup,325.8,23.0,1/8 in
+"A and B, before sawing",cup,372.2,23.0,1/8 in
+"A and B, before sawing",cup,393.0,59.0,1/8 in
+"A and B, before sawing",cup,413.8,23.0,1/8 in
+"A and B, before sawing",cup,460.2,23.0,1/8 in
+"A and B, before sawing",cup,481.0,59.0,1/8 in
+"A and B, before sawing",cup,501.8,23.0,1/8 in
+"A and B, before sawing",cup hole,41.0,35.0,1-1/2 in hole saw
+"A and B, before sawing",cup hole,129.0,35.0,1-1/2 in hole saw
+"A and B, before sawing",cup hole,217.0,35.0,1-1/2 in hole saw
+"A and B, before sawing",cup hole,305.0,35.0,1-1/2 in hole saw
+"A and B, before sawing",cup hole,393.0,35.0,1-1/2 in hole saw
+"A and B, before sawing",cup hole,481.0,35.0,1-1/2 in hole saw
+"A and B, before sawing",leg bolt,85.0,82.0,1/4 in
+"A and B, before sawing",leg bolt,85.0,152.0,1/4 in
+"A and B, before sawing",leg bolt,445.0,82.0,1/4 in
+"A and B, before sawing",leg bolt,445.0,152.0,1/4 in
+"A and B, before sawing",notch,51.0,127.0,13/32 in
+"A and B, before sawing",notch,82.0,127.0,13/32 in
+"A and B, before sawing",notch,113.0,127.0,13/32 in
+"A and B, before sawing",notch,144.0,127.0,13/32 in
+"A and B, before sawing",notch,175.0,127.0,13/32 in
+"A and B, before sawing",notch,206.0,127.0,13/32 in
+"A and B, before sawing",notch,259.0,127.0,13/32 in
+"A and B, before sawing",notch,305.0,127.0,13/32 in
+"A and B, before sawing",notch,351.0,127.0,13/32 in
+"A and B, before sawing",notch,397.0,127.0,13/32 in
+"A and B, before sawing",notch,443.0,127.0,13/32 in
+"A and B, before sawing",notch,489.0,127.0,13/32 in
+"A and B, before sawing",plate,37.0,90.0,1/8 in
+"A and B, before sawing",plate,37.0,164.0,1/8 in
+"A and B, before sawing",plate,68.0,90.0,1/8 in
+"A and B, before sawing",plate,68.0,164.0,1/8 in
+"A and B, before sawing",plate,99.0,90.0,1/8 in
+"A and B, before sawing",plate,99.0,164.0,1/8 in
+"A and B, before sawing",plate,130.0,90.0,1/8 in
+"A and B, before sawing",plate,130.0,164.0,1/8 in
+"A and B, before sawing",plate,161.0,90.0,1/8 in
+"A and B, before sawing",plate,161.0,164.0,1/8 in
+"A and B, before sawing",plate,192.0,90.0,1/8 in
+"A and B, before sawing",plate,192.0,164.0,1/8 in
+"A and B, before sawing",rope hole,14.0,90.0,1/4 in
+"A and B, before sawing",rope hole,14.0,152.0,1/4 in
+"A and B, before sawing",rope hole,526.0,70.0,1/4 in
+"A and B, before sawing",tie bolt,231.0,102.0,1/4 in
+"A and B, before sawing",tie bolt,231.0,152.0,1/4 in
+"A and B, before sawing",tie bolt,526.0,102.0,1/4 in
+"A and B, before sawing",tie bolt,526.0,152.0,1/4 in
+"bar C",fork slot,65.3,18.7,5/16 in
+"bar C",fork slot,69.0,25.0,5/16 in
+"bar C",fork slot,72.7,31.3,5/16 in
+"bar C",fork slot,117.5,18.7,5/16 in
+"bar C",fork slot,121.2,25.0,5/16 in
+"bar C",fork slot,124.8,31.3,5/16 in
+"bar C",fork slot,169.7,18.7,5/16 in
+"bar C",fork slot,173.4,25.0,5/16 in
+"bar C",fork slot,177.0,31.3,5/16 in
+"bar C",fork slot,221.9,18.7,5/16 in
+"bar C",fork slot,225.6,25.0,5/16 in
+"bar C",fork slot,229.2,31.3,5/16 in
+"bar C",fork slot,274.1,18.7,5/16 in
+"bar C",fork slot,277.8,25.0,5/16 in
+"bar C",fork slot,281.4,31.3,5/16 in
+"bar C",fork slot,326.4,18.7,5/16 in
+"bar C",fork slot,330.0,25.0,5/16 in
+"bar C",fork slot,333.6,31.3,5/16 in
+"bar C",knife slot,31.3,18.7,5/16 in
+"bar C",knife slot,35.0,25.0,5/16 in
+"bar C",knife slot,38.6,31.3,5/16 in
+"bar C",knife slot,100.1,18.7,5/16 in
+"bar C",knife slot,103.8,25.0,5/16 in
+"bar C",knife slot,107.4,31.3,5/16 in
+"bar C",knife slot,152.3,18.7,5/16 in
+"bar C",knife slot,156.0,25.0,5/16 in
+"bar C",knife slot,159.7,31.3,5/16 in
+"bar C",knife slot,204.5,18.7,5/16 in
+"bar C",knife slot,208.2,25.0,5/16 in
+"bar C",knife slot,211.8,31.3,5/16 in
+"bar C",knife slot,256.8,18.7,5/16 in
+"bar C",knife slot,260.4,25.0,5/16 in
+"bar C",knife slot,264.0,31.3,5/16 in
+"bar C",knife slot,308.9,18.7,5/16 in
+"bar C",knife slot,312.6,25.0,5/16 in
+"bar C",knife slot,316.2,31.3,5/16 in
+"bar C",long bolt,52.0,10.0,1/4 in
+"bar C",long bolt,52.0,42.0,1/4 in
+"bar C",long bolt,347.0,10.0,1/4 in
+"bar C",long bolt,347.0,42.0,1/4 in
+"bar C",spoon slot,13.9,18.7,5/16 in
+"bar C",spoon slot,17.6,25.0,5/16 in
+"bar C",spoon slot,21.2,31.3,5/16 in
+"bar C",spoon slot,82.7,18.7,5/16 in
+"bar C",spoon slot,86.4,25.0,5/16 in
+"bar C",spoon slot,90.0,31.3,5/16 in
+"bar C",spoon slot,134.9,18.7,5/16 in
+"bar C",spoon slot,138.6,25.0,5/16 in
+"bar C",spoon slot,142.2,31.3,5/16 in
+"bar C",spoon slot,187.1,18.7,5/16 in
+"bar C",spoon slot,190.8,25.0,5/16 in
+"bar C",spoon slot,194.4,31.3,5/16 in
+"bar C",spoon slot,239.3,18.7,5/16 in
+"bar C",spoon slot,243.0,25.0,5/16 in
+"bar C",spoon slot,246.7,31.3,5/16 in
+"bar C",spoon slot,291.5,18.7,5/16 in
+"bar C",spoon slot,295.2,25.0,5/16 in
+"bar C",spoon slot,298.8,31.3,5/16 in
+"bar D",fork slot,65.3,18.7,5/16 in
+"bar D",fork slot,69.0,25.0,5/16 in
+"bar D",fork slot,72.7,31.3,5/16 in
+"bar D",fork slot,117.5,18.7,5/16 in
+"bar D",fork slot,121.2,25.0,5/16 in
+"bar D",fork slot,124.8,31.3,5/16 in
+"bar D",fork slot,169.7,18.7,5/16 in
+"bar D",fork slot,173.4,25.0,5/16 in
+"bar D",fork slot,177.0,31.3,5/16 in
+"bar D",fork slot,221.9,18.7,5/16 in
+"bar D",fork slot,225.6,25.0,5/16 in
+"bar D",fork slot,229.2,31.3,5/16 in
+"bar D",fork slot,274.1,18.7,5/16 in
+"bar D",fork slot,277.8,25.0,5/16 in
+"bar D",fork slot,281.4,31.3,5/16 in
+"bar D",fork slot,326.4,18.7,5/16 in
+"bar D",fork slot,330.0,25.0,5/16 in
+"bar D",fork slot,333.6,31.3,5/16 in
+"bar D",knife slot,31.3,18.7,5/16 in
+"bar D",knife slot,35.0,25.0,5/16 in
+"bar D",knife slot,38.6,31.3,5/16 in
+"bar D",knife slot,100.1,18.7,5/16 in
+"bar D",knife slot,103.8,25.0,5/16 in
+"bar D",knife slot,107.4,31.3,5/16 in
+"bar D",knife slot,152.3,18.7,5/16 in
+"bar D",knife slot,156.0,25.0,5/16 in
+"bar D",knife slot,159.7,31.3,5/16 in
+"bar D",knife slot,204.5,18.7,5/16 in
+"bar D",knife slot,208.2,25.0,5/16 in
+"bar D",knife slot,211.8,31.3,5/16 in
+"bar D",knife slot,256.8,18.7,5/16 in
+"bar D",knife slot,260.4,25.0,5/16 in
+"bar D",knife slot,264.0,31.3,5/16 in
+"bar D",knife slot,308.9,18.7,5/16 in
+"bar D",knife slot,312.6,25.0,5/16 in
+"bar D",knife slot,316.2,31.3,5/16 in
+"bar D",long bolt,52.0,10.0,1/4 in
+"bar D",long bolt,52.0,42.0,1/4 in
+"bar D",long bolt,347.0,10.0,1/4 in
+"bar D",long bolt,347.0,42.0,1/4 in
+"bar D",spoon slot,13.9,18.7,5/16 in
+"bar D",spoon slot,17.6,25.0,5/16 in
+"bar D",spoon slot,21.2,31.3,5/16 in
+"bar D",spoon slot,82.7,18.7,5/16 in
+"bar D",spoon slot,86.4,25.0,5/16 in
+"bar D",spoon slot,90.0,31.3,5/16 in
+"bar D",spoon slot,134.9,18.7,5/16 in
+"bar D",spoon slot,138.6,25.0,5/16 in
+"bar D",spoon slot,142.2,31.3,5/16 in
+"bar D",spoon slot,187.1,18.7,5/16 in
+"bar D",spoon slot,190.8,25.0,5/16 in
+"bar D",spoon slot,194.4,31.3,5/16 in
+"bar D",spoon slot,239.3,18.7,5/16 in
+"bar D",spoon slot,243.0,25.0,5/16 in
+"bar D",spoon slot,246.7,31.3,5/16 in
+"bar D",spoon slot,291.5,18.7,5/16 in
+"bar D",spoon slot,295.2,25.0,5/16 in
+"bar D",spoon slot,298.8,31.3,5/16 in

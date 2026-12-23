@@ -1,0 +1,120 @@
+pipe,from_header_centre_mm,angle_deg,mm_from_underside_up_the_back,drill,washes
+B1,32.0,90,25.0,1/8 in,cup 1 in
+B1,120.0,90,25.0,1/8 in,cup 2 in
+B1,208.0,90,25.0,1/8 in,cup 3 in
+B1,296.0,90,25.0,1/8 in,cup 4 in
+B1,384.0,90,25.0,1/8 in,cup 5 in
+B1,472.0,90,25.0,1/8 in,cup 6 in
+B2,34.0,75,22.9,1/16 in,plate 1 in
+B2,40.0,60,20.8,1/16 in,plate 1 in
+B2,65.0,75,22.9,1/16 in,plate 2 in
+B2,71.0,60,20.8,1/16 in,plate 2 in
+B2,96.0,75,22.9,1/16 in,plate 3 in
+B2,102.0,60,20.8,1/16 in,plate 3 in
+B2,127.0,75,22.9,1/16 in,plate 4 in
+B2,133.0,60,20.8,1/16 in,plate 4 in
+B2,158.0,75,22.9,1/16 in,plate 5 in
+B2,164.0,60,20.8,1/16 in,plate 5 in
+B2,189.0,75,22.9,1/16 in,plate 6 in
+B2,195.0,60,20.8,1/16 in,plate 6 in
+B2,250.0,90,25.0,1/16 in,bowl 1 in
+B2,256.0,75,22.9,1/16 in,bowl 1 in
+B2,296.0,90,25.0,1/16 in,bowl 2 in
+B2,302.0,75,22.9,1/16 in,bowl 2 in
+B2,342.0,90,25.0,1/16 in,bowl 3 in
+B2,348.0,75,22.9,1/16 in,bowl 3 in
+B2,388.0,90,25.0,1/16 in,bowl 4 in
+B2,394.0,75,22.9,1/16 in,bowl 4 in
+B2,434.0,90,25.0,1/16 in,bowl 5 in
+B2,440.0,75,22.9,1/16 in,bowl 5 in
+B2,480.0,90,25.0,1/16 in,bowl 6 in
+B2,486.0,75,22.9,1/16 in,bowl 6 in
+B3,34.0,105,27.1,1/16 in,plate 1 in
+B3,40.0,120,29.1,1/16 in,plate 1 in
+B3,65.0,105,27.1,1/16 in,plate 2 in
+B3,71.0,120,29.1,1/16 in,plate 2 in
+B3,96.0,105,27.1,1/16 in,plate 3 in
+B3,102.0,120,29.1,1/16 in,plate 3 in
+B3,127.0,105,27.1,1/16 in,plate 4 in
+B3,133.0,120,29.1,1/16 in,plate 4 in
+B3,158.0,105,27.1,1/16 in,plate 5 in
+B3,164.0,120,29.1,1/16 in,plate 5 in
+B3,189.0,105,27.1,1/16 in,plate 6 in
+B3,195.0,120,29.1,1/16 in,plate 6 in
+B3,250.0,85,24.3,1/16 in,bowl 1 in
+B3,256.0,110,27.8,1/16 in,bowl 1 in
+B3,296.0,85,24.3,1/16 in,bowl 2 in
+B3,302.0,110,27.8,1/16 in,bowl 2 in
+B3,342.0,85,24.3,1/16 in,bowl 3 in
+B3,348.0,110,27.8,1/16 in,bowl 3 in
+B3,388.0,85,24.3,1/16 in,bowl 4 in
+B3,394.0,110,27.8,1/16 in,bowl 4 in
+B3,434.0,85,24.3,1/16 in,bowl 5 in
+B3,440.0,110,27.8,1/16 in,bowl 5 in
+B3,480.0,85,24.3,1/16 in,bowl 6 in
+B3,486.0,110,27.8,1/16 in,bowl 6 in
+F,36.0,-10,11.1,1/16 in,plate 1 out
+F,60.0,-55,4.9,1/16 in,cup 1 out
+F,67.0,-10,11.1,1/16 in,plate 2 out
+F,98.0,-10,11.1,1/16 in,plate 3 out
+F,129.0,-10,11.1,1/16 in,plate 4 out
+F,148.0,-55,4.9,1/16 in,cup 2 out
+F,160.0,-10,11.1,1/16 in,plate 5 out
+F,191.0,-10,11.1,1/16 in,plate 6 out
+F,215.0,-3,12.1,1/16 in,cutlery 2
+F,236.0,-55,4.9,1/16 in,cup 3 out
+F,248.0,-6,11.7,1/16 in,cutlery 3
+F,252.0,-20,9.7,1/16 in,bowl 1 out
+F,268.4,-6,11.7,1/16 in,cutlery 4
+F,283.8,-3,12.1,1/16 in,cutlery 5
+F,298.0,-20,9.7,1/16 in,bowl 2 out
+F,302.2,-6,11.7,1/16 in,cutlery 6
+F,320.6,-6,11.7,1/16 in,cutlery 7
+F,324.0,-55,4.9,1/16 in,cup 4 out
+F,336.0,-3,12.1,1/16 in,cutlery 8
+F,344.0,-20,9.7,1/16 in,bowl 3 out
+F,353.4,-6,11.7,1/16 in,cutlery 9
+F,372.8,-6,11.7,1/16 in,cutlery 10
+F,386.2,-3,12.1,1/16 in,cutlery 11
+F,390.0,-20,9.7,1/16 in,bowl 4 out
+F,405.6,-6,11.7,1/16 in,cutlery 12
+F,412.0,-55,4.9,1/16 in,cup 5 out
+F,425.0,-6,11.7,1/16 in,cutlery 13
+F,436.0,-20,9.7,1/16 in,bowl 5 out
+F,440.4,-3,12.1,1/16 in,cutlery 14
+F,457.8,-6,11.7,1/16 in,cutlery 15
+F,477.2,-6,11.7,1/16 in,cutlery 16
+F,482.0,-20,9.7,1/16 in,bowl 6 out
+F,492.6,-3,12.1,1/16 in,cutlery 17
+F,500.0,-55,4.9,1/16 in,cup 6 out
+F,510.0,-6,11.7,1/16 in,cutlery 18
+R,34.0,190,38.9,1/16 in,plate 1 out
+R,65.0,190,38.9,1/16 in,plate 2 out
+R,96.0,190,38.9,1/16 in,plate 3 out
+R,127.0,190,38.9,1/16 in,plate 4 out
+R,158.0,190,38.9,1/16 in,plate 5 out
+R,189.0,190,38.9,1/16 in,plate 6 out
+R,193.6,240,45.8,1/16 in,cutlery 1
+R,209.0,219,42.9,1/16 in,cutlery 2
+R,245.0,237,45.4,1/16 in,cutlery 3
+R,246.0,200,40.2,1/16 in,bowl 1 out
+R,262.4,240,45.8,1/16 in,cutlery 4
+R,277.8,219,42.9,1/16 in,cutlery 5
+R,292.0,200,40.2,1/16 in,bowl 2 out
+R,297.2,237,45.4,1/16 in,cutlery 6
+R,314.6,240,45.8,1/16 in,cutlery 7
+R,330.0,219,42.9,1/16 in,cutlery 8
+R,338.0,200,40.2,1/16 in,bowl 3 out
+R,349.4,237,45.4,1/16 in,cutlery 9
+R,366.8,240,45.8,1/16 in,cutlery 10
+R,380.2,219,42.9,1/16 in,cutlery 11
+R,384.0,200,40.2,1/16 in,bowl 4 out
+R,401.6,237,45.4,1/16 in,cutlery 12
+R,419.0,240,45.8,1/16 in,cutlery 13
+R,430.0,200,40.2,1/16 in,bowl 5 out
+R,434.4,219,42.9,1/16 in,cutlery 14
+R,453.8,237,45.4,1/16 in,cutlery 15
+R,471.2,240,45.8,1/16 in,cutlery 16
+R,476.0,200,40.2,1/16 in,bowl 6 out
+R,486.6,219,42.9,1/16 in,cutlery 17
+R,506.0,237,45.4,1/16 in,cutlery 18
